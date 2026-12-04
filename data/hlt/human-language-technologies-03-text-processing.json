@@ -1,0 +1,210 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "03 - Text Processing",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Qual è il primo match di r\"the*\" nella stringa \"thethe theee\"?",
+      "opzioni": [
+        "thethe",
+        "the",
+        "th",
+        "thethe theee"
+      ],
+      "corretta": "B",
+      "spiegazione": "I contatori legano più delle sequenze: * si applica solo alla e, quindi the* = th seguito da zero o più e. Per ripetere 'the' servirebbe r\"(the)*\"."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Sulla stringa \"<a> x <b>\", cosa trovano rispettivamente r\"<.*>\" e r\"<.*?>\"?",
+      "opzioni": [
+        "<a> e <a>",
+        "<a> x <b> e <a>",
+        "<a> e <a> x <b>",
+        "<a> x <b> e <b>"
+      ],
+      "corretta": "B",
+      "spiegazione": "* è greedy e prende il match più lungo; *? è non-greedy e si ferma al primo > possibile."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "r\"[tT]he\" applicato a \"The theory of the other them: the end.\" cercando l'articolo the: quanti falsi positivi produce?",
+      "opzioni": [
+        "1",
+        "2",
+        "3",
+        "6"
+      ],
+      "corretta": "C",
+      "spiegazione": "Trova 6 match: The, the(ory), the, (o)the(r), the(m), the. I falsi positivi sono theory, other e them: abbassano la precision. Si risolve con r\"\\b[tT]he\\b\"."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Secondo lo standard Penn Treebank, come si tokenizza \"doesn't cost $10\"?",
+      "opzioni": [
+        "doesn't | cost | $10",
+        "does | n't | cost | $ | 10",
+        "does | not | cost | $10",
+        "doesn | 't | cost | $ | 10"
+      ],
+      "corretta": "B",
+      "spiegazione": "Penn Treebank separa i clitici (does + n't) e tutta la punteggiatura e i simboli, dollaro incluso ($ 10). Le parole con trattino invece restano unite."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quale costrutto raggruppa una parte del pattern senza memorizzarla in un gruppo numerato?",
+      "opzioni": [
+        "(pattern)",
+        "(?:pattern)",
+        "(?=pattern)",
+        "(?!pattern)"
+      ],
+      "corretta": "B",
+      "spiegazione": "(?:...) è il gruppo non catturante. (?=...) e (?!...) sono lookahead positivo e negativo, zero-width."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "drive è più vicina a brief o a divers? Con inserimento/cancellazione a costo 1 e sostituzione a costo 2:",
+      "opzioni": [
+        "brief (distanza 3 contro 4)",
+        "divers (distanza 3 contro 4)",
+        "sono equidistanti (3 e 3)",
+        "sono equidistanti (4 e 4)"
+      ],
+      "corretta": "B",
+      "spiegazione": "Con costi unitari sono equidistanti (3 e 3); con sostituzione a 2, drive→brief costa 4 e drive→divers 3. I costi cambiano la risposta."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nel backtrace della tabella di edit distance, una freccia verso la cella sopra (↑) indica:",
+      "opzioni": [
+        "un inserimento del carattere del target",
+        "una cancellazione del carattere della sorgente",
+        "una sostituzione",
+        "un match a costo zero"
+      ],
+      "corretta": "B",
+      "spiegazione": "Le righe seguono la sorgente: salire di una riga consuma un carattere della sorgente, cioè lo cancella. ← = inserimento, ↖ = sostituzione o match."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Anchor e word boundary (^, $, \\b) riconoscono la stringa vuota e non consumano caratteri.",
+      "risposta": true,
+      "spiegazione": "Sono zero-width: in r\"the\\b the\" lo spazio resta disponibile per il match successivo. Lo stesso vale per i lookahead."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Il case folding è utile in sentiment analysis e machine translation perché riduce il vocabolario.",
+      "risposta": false,
+      "spiegazione": "Aiuta information retrieval e speech recognition, ma fa perdere distinzioni (US/us, Fed/fed) utili a sentiment, MT e information extraction."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Nella pipeline Unix, uniq -c conta tutte le righe identiche del file anche se non sono adiacenti.",
+      "risposta": false,
+      "spiegazione": "uniq fonde solo righe identiche adiacenti: per questo prima serve sort."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Il Porter stemmer usa un dizionario per ricondurre ogni parola al suo lemma.",
+      "risposta": false,
+      "spiegazione": "Lo stemming è una versione grezza della lemmatizzazione: regole di riscrittura in cascata, senza dizionario. Errori tipici: organization → organ (over-stemming), European/Europe separati (under-stemming)."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La regex r\"\\b([A-Za-z]+)\\s+[[\\1]]\\b\" trova una parola ripetuta, come \"the the\", grazie a un [[capture group|gruppo catturante|gruppo di cattura]].",
+      "spiegazione": "Le parentesi memorizzano la parola nel gruppo 1, e \\1 chiede di trovarla di nuovo dopo gli spazi."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "re.sub(r\"(\\d{2})/(\\d{2})/(\\d{4})\", r\"\\2-\\1-\\3\", \"10/15/2011\") restituisce [[15-10-2011]].",
+      "spiegazione": "Gruppo 1 = mese, 2 = giorno, 3 = anno: la sostituzione converte la data dal formato US a quello europeo."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La distanza da intention a execution è [[5]] con Levenshtein (tutto a costo 1) e [[8]] con sostituzione a costo 2.",
+      "spiegazione": "Le operazioni sono 1 cancellazione, 1 inserimento e 3 sostituzioni: 5 a costo unitario, 1 + 1 + 3·2 = 8 nella versione del corso."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "I falsi positivi abbassano la [[precision|precisione]], i falsi negativi abbassano la [[recall|richiamo]].",
+      "distrattori": [
+        "accuracy",
+        "perplexity"
+      ],
+      "spiegazione": "r\"[tT]he\" che trova other genera falsi positivi; r\"the\" che perde The a inizio frase genera falsi negativi."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Il case folding trasforma tutte le lettere in {{maiuscolo|minuscolo}}, così Fed e fed diventano lo stesso token.",
+      "spiegazione": "Case folding = mappare ogni lettera al minuscolo."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nell'inizializzazione della tabella, $D[0,j] = j$ perché dalla stringa vuota ai primi j caratteri del target servono j {{cancellazioni|inserimenti}}.",
+      "spiegazione": "$D[i,0] = i$ sono cancellazioni (da i caratteri alla stringa vuota), $D[0,j] = j$ sono inserimenti."
+    },
+    {
+      "tipo": "errore",
+      "testo": "r\"[catdog]\" riconosce {{una parola|un carattere}} fra c, a, t, d, o, g; per cat oppure dog si usa r\"cat|dog\".",
+      "spiegazione": "Le parentesi quadre esprimono una disgiunzione su un singolo carattere; la pipe esprime una disgiunzione fra stringhe."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Gli LLM moderni usano una tokenizzazione {{rule-based|subword}} appresa dai dati, preceduta da una pre-tokenizzazione con regex.",
+      "spiegazione": "La tokenizzazione rule-based (Penn Treebank, NLTK) serve quando i token devono essere parole: parsing, studi linguistici."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nel pre-tokenizer di GPT-2 le merge BPE possono {{attraversare|non attraversare mai}} i confini dei chunk prodotti dalla regex.",
+      "spiegazione": "La regex divide in contrazioni, parole, numeri, punteggiatura e spazi; BPE opera solo dentro ogni chunk."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i comandi della pipeline Unix per contare le parole di un corpus, dalla più frequente",
+      "passi": [
+        "tr -sc 'A-Za-z' '\\n' < sh.txt",
+        "tr A-Z a-z",
+        "sort",
+        "uniq -c",
+        "sort -n -r"
+      ],
+      "spiegazione": "Una parola per riga, case folding, ordinamento (uniq vuole righe adiacenti), conteggio, ordinamento numerico decrescente."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina le fasi dell'algoritmo di minimum edit distance con allineamento",
+      "passi": [
+        "Inizializza la prima riga e la prima colonna: D[i,0] = i, D[0,j] = j",
+        "Riempi la tabella riga per riga con il minimo fra sopra, sinistra e diagonale",
+        "Salva in ogni cella il backpointer verso la cella di provenienza",
+        "Restituisci D[n,m] come distanza",
+        "Segui i backpointer da D[n,m] a D[0,0] per ricostruire l'allineamento"
+      ],
+      "spiegazione": "Programmazione dinamica bottom-up (Wagner-Fischer): ogni cella usa solo celle già calcolate; il backtrace trasforma la distanza in un allineamento."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Scrivi la ricorrenza della minimum edit distance e spiega perché si può risolvere con la programmazione dinamica.",
+      "risposta": "$D[i,j]$ è la distanza fra i primi i caratteri della sorgente e i primi j del target; il risultato è $D[n,m]$. Casi base: $D[i,0]=i$ (cancellazioni), $D[0,j]=j$ (inserimenti). Ricorrenza: $D[i,j]=\\min(D[i-1,j]+1,\\ D[i,j-1]+1,\\ D[i-1,j-1]+c)$, con c = 2 se i caratteri sono diversi (sostituzione) e 0 se uguali (match). Si usa la DP per la sottostruttura ottima: se una stringa intermedia sta sul cammino ottimo, il cammino fino a lei è anch'esso ottimo, altrimenti si potrebbe accorciare quello complessivo. Quindi la distanza si costruisce dalle distanze fra prefissi, memorizzate in una tabella (n+1)×(m+1) riempita riga per riga. Con i backpointer si ricostruisce l'allineamento.",
+      "punti": [
+        "Definizione di D[i,j] e risultato D[n,m]",
+        "Casi base: cancellazioni e inserimenti",
+        "Tre casi: sopra, sinistra, diagonale con costi",
+        "Sottostruttura ottima, sottoproblemi = prefissi",
+        "Backtrace per l'allineamento"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Quando serve una tokenizzazione rule-based e quali sono le convenzioni del Penn Treebank? Perché la segmentazione in frasi è difficile?",
+      "risposta": "Serve quando i token devono essere parole: parser, studi linguistici, applicazioni con una definizione a priori del token. Si definisce uno standard e lo si implementa con regex compilate in automi a stati finiti, molto veloci; le multiword come New York richiedono un dizionario (legame con la NER). Penn Treebank: clitici separati (doesn't → does n't), parole con trattino unite (San Francisco-based), punteggiatura tutta separata, compresi virgolette e dollaro ($ 10). La segmentazione in frasi è difficile per il punto, che può marcare un'abbreviazione (Dr.), un confine di frase o entrambi (Inc. a fine frase): per questo si fa insieme alla tokenizzazione, con un dizionario di abbreviazioni.",
+      "punti": [
+        "Token = parole per parser e studi linguistici",
+        "Standard + regex/automi, dizionario per le multiword",
+        "Penn Treebank: clitici separati, trattini uniti, punteggiatura separata",
+        "Ambiguità del punto (Dr., Inc.)"
+      ]
+    }
+  ]
+}

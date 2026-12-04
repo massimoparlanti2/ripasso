@@ -1,0 +1,312 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "02 - Words and Tokens",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "\"The cat saw the other cat, and the other cat saw the dog.\" Quante word instances (senza punteggiatura) e quanti word types (ignorando le maiuscole) contiene?",
+      "opzioni": [
+        "13 instances, 6 types",
+        "15 instances, 7 types",
+        "13 instances, 7 types",
+        "15 instances, 6 types"
+      ],
+      "corretta": "A",
+      "spiegazione": "13 instances senza punteggiatura (15 con virgola e punto). Types ignorando il case: the, cat, saw, other, and, dog = 6 (7 se The ≠ the). N = instances, |V| = types."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con la legge di Heaps e $\\beta = 0.5$, il corpus passa da $N$ a $9N$ instances. Di quanto cresce il vocabolario?",
+      "opzioni": [
+        "9 volte",
+        "3 volte",
+        "4.5 volte",
+        "81 volte"
+      ],
+      "corretta": "B",
+      "spiegazione": "$|V| = kN^\\beta$, quindi il fattore è $9^{0.5} = 3$. Con 4N si avrebbe $4^{0.5} = 2$."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quanti code point e quanti byte UTF-8 occupa la stringa 日本 (due caratteri cinesi)?",
+      "opzioni": [
+        "2 code point, 4 byte",
+        "2 code point, 6 byte",
+        "6 code point, 6 byte",
+        "2 code point, 8 byte"
+      ],
+      "corretta": "B",
+      "spiegazione": "I caratteri CJK comuni stanno fra U+0800 e U+FFFF: 3 byte ciascuno, quindi 6 byte per 2 code point."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quanti caratteri codifica la sequenza UTF-8 `F0 9F 98 80 21`?",
+      "opzioni": [
+        "5",
+        "4",
+        "2",
+        "1"
+      ],
+      "corretta": "C",
+      "spiegazione": "F0 = 11110000 apre un carattere da 4 byte (9F 98 80 sono continuazioni, iniziano con 10): è un'emoji. 21 inizia con 0, quindi è ASCII ('!'). Totale 2 caratteri."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Corpus BPE: _hug ×10, _pug ×5, _pun ×12, _bun ×4, _hugs ×5. Qual è la prima merge?",
+      "opzioni": [
+        "_ p → _p (17)",
+        "p u → pu (17)",
+        "u g → ug (20)",
+        "u n → un (16)"
+      ],
+      "corretta": "C",
+      "spiegazione": "Le coppie si contano pesando la frequenza delle parole: u g compare in hug (10), pug (5) e hugs (5), totale 20, più di _ p e p u (17)."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con le merge imparate in ordine u g → ug, _ p → _p, u n → un, come viene codificata la parola _bug?",
+      "opzioni": [
+        "_ b ug",
+        "_b ug",
+        "_ bu g",
+        "_ b u g"
+      ],
+      "corretta": "A",
+      "spiegazione": "L'encoder applica le merge nell'ordine di apprendimento: solo u g → ug si applica (non esiste una merge _ b). Risultato: _ b ug."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quali sono conseguenze dell'oversegmentation per una lingua sottorappresentata nel training del tokenizzatore?",
+      "opzioni": [
+        "Sequenze più lunghe, quindi contesti più lunghi e costi maggiori",
+        "Rappresentazioni del significato più povere",
+        "Comparsa di token sconosciuti (OOV)",
+        "Vocabolario del tokenizzatore più piccolo"
+      ],
+      "corretta": [
+        "A",
+        "B"
+      ],
+      "spiegazione": "Le parole si spezzano in tanti pezzi: servono più token (costo, contesto) e i pezzi non corrispondono a parole o morfemi. Non ci sono OOV perché BPE sui byte copre tutto."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Perché il tokenizzatore di GPT-4o divide 224123 in 224 e 123?",
+      "opzioni": [
+        "Perché 224 e 123 sono i token più frequenti del corpus",
+        "Perché la pre-tokenizzazione divide i numeri in gruppi di 3 cifre",
+        "Perché BPE non può fondere cifre adiacenti",
+        "Perché i numeri vengono codificati in UTF-32"
+      ],
+      "corretta": "B",
+      "spiegazione": "Le espressioni regolari della pre-tokenizzazione spezzano i numeri in gruppi di tre cifre prima di BPE, e le merge non attraversano i confini dei chunk."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "In un datasheet, in quale sezione va \"I tweet sono stati raccolti nel 2021 tramite API pubblica, campionando l'1% dello stream\"?",
+      "opzioni": [
+        "Situation",
+        "Motivation",
+        "Collection process",
+        "Distribution"
+      ],
+      "corretta": "C",
+      "spiegazione": "Come e quanto si è campionato, con che consenso e preprocessing: Collection process. Situation riguarda quando/dove/che tipo di testo (es. post spontanei)."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "La lettera a in Times New Roman e in Courier ha lo stesso code point ma glifi diversi.",
+      "risposta": true,
+      "spiegazione": "Il code point (U+0061) identifica il carattere astratto; il glifo è la forma disegnata dal font."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Ogni file ASCII è anche un file UTF-8 valido.",
+      "risposta": true,
+      "spiegazione": "UTF-8 codifica i 128 code point ASCII con un solo byte identico all'ASCII: è retrocompatibile, a differenza di UTF-32."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "L'encoder BPE sceglie quali merge applicare in base alle frequenze delle coppie nel testo da tokenizzare.",
+      "risposta": false,
+      "spiegazione": "Le merge si applicano nell'ordine in cui sono state imparate, in modo greedy: le frequenze del testo nuovo non contano."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Un BPE che lavora sui byte UTF-8 non produce mai token sconosciuti.",
+      "risposta": true,
+      "spiegazione": "Il vocabolario base contiene tutti i 256 byte possibili, quindi qualunque testo è sempre scomponibile in token noti."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Legge di Heaps: $|V| = k N^{\\beta}$, dove $N$ è il numero di word [[instances|instance]] e in pratica $\\beta$ vale circa [[0.5|0.44-0.56|0,5]].",
+      "spiegazione": "Il vocabolario cresce poco più della radice quadrata della lunghezza del testo e non smette mai di crescere."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "In UTF-8 il numero di bit [[1|uno]] iniziali del primo byte indica quanti byte occupa il carattere; i byte di continuazione iniziano con [[10]].",
+      "spiegazione": "0xxxxxxx = 1 byte, 110 = 2, 1110 = 3, 11110 = 4; 10xxxxxx = continuazione."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La normalizzazione Unicode [[NFC]] compone i caratteri (e + accento → é), mentre [[NFD]] li decompone.",
+      "distrattori": [
+        "UTF-8",
+        "ASCII",
+        "NFK"
+      ],
+      "spiegazione": "\"caf\\u00e9\" (4 code point) e \"cafe\\u0301\" (5) appaiono uguali ma sono stringhe diverse finché non si normalizzano."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Dopo $k$ merge, il vocabolario BPE ha dimensione $|V_{\\text{finale}}| = |V_{\\text{caratteri}}| + $ [[k]]; il numero di merge è l'[[iperparametro|hyperparameter|parametro]] dell'algoritmo.",
+      "spiegazione": "Ogni merge aggiunge esattamente un nuovo token al vocabolario iniziale dei caratteri."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "In Python 3 un oggetto str è una sequenza di [[code point|code points]], mentre un file è una sequenza di [[byte|bytes]]: \"café\" ha len 4 ma occupa 5 byte in UTF-8.",
+      "spiegazione": "é = U+00E9 occupa 2 byte (C3 A9). Non esiste un file di testo senza encoding."
+    },
+    {
+      "tipo": "errore",
+      "testo": "OOV significa out of {{world|vocabulary}}: sono le parole mai viste nel training.",
+      "spiegazione": "OOV = Out-Of-Vocabulary. Le subword risolvono il problema: lower = low + er."
+    },
+    {
+      "tipo": "errore",
+      "testo": "UTF-32 usa {{2|4}} byte per ogni carattere, producendo file pieni di byte nulli e non compatibili con ASCII.",
+      "spiegazione": "Servono 21 bit per coprire oltre un milione di code point, quindi UTF-32 usa 4 byte fissi."
+    },
+    {
+      "tipo": "errore",
+      "testo": "In carefully il suffisso -ful è un morfema {{flessivo|derivazionale}}, perché trasforma il nome care nell'aggettivo careful.",
+      "spiegazione": "I morfemi derivazionali cambiano la classe grammaticale; quelli flessivi (es. -s plurale, -ed passato) marcano l'accordo e sono prevedibili."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nella fase avanzata di un corpus il β di Heaps vale circa {{1|0.44}}, perché sono nuove solo parole di contenuto, nomi e termini tecnici.",
+      "spiegazione": "β ≈ 1 (crescita quasi lineare) vale all'inizio, quando compaiono le parole funzionali; poi scende a circa 0.44."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Il turco è una lingua {{fusiva|agglutinante}}: i confini fra i morfemi sono netti e facili da segmentare.",
+      "spiegazione": "Agglutinanti = confini netti (turco). Fusive = un affisso porta più significati, come -s in she reads (3ª persona, singolare, presente)."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nel training BPE le merge possono attraversare i {{morfemi|confini di parola}} solo con estensioni come SuperBPE, che permette token come by the way.",
+      "spiegazione": "Nel BPE standard le merge restano dentro la parola (o il chunk della pre-tokenizzazione); SuperBPE aggiunge un secondo stadio con merge fra parole."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni affisso o elemento al suo tipo",
+      "coppie": [
+        [
+          "-s in cats",
+          "Flessivo: plurale, produttivo e prevedibile"
+        ],
+        [
+          "un- in unhappiness",
+          "Derivazionale: cambia il significato della radice"
+        ],
+        [
+          "-ness in unhappiness",
+          "Derivazionale: da aggettivo a nome"
+        ],
+        [
+          "'ve in I've",
+          "Clitico: forma ridotta che non sta da sola"
+        ],
+        [
+          "l' in l'opéra",
+          "Clitico: articolo attaccato al nome"
+        ]
+      ],
+      "spiegazione": "Flessivi = accordo grammaticale; derivazionali = nuove parole, spesso cambio di classe; clitici = parole ridotte attaccate ad altre."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega il primo byte UTF-8 (in binario) a ciò che indica",
+      "coppie": [
+        [
+          "0xxxxxxx",
+          "Carattere ASCII da 1 byte"
+        ],
+        [
+          "110xxxxx",
+          "Inizio di un carattere da 2 byte"
+        ],
+        [
+          "1110xxxx",
+          "Inizio di un carattere da 3 byte"
+        ],
+        [
+          "11110xxx",
+          "Inizio di un carattere da 4 byte"
+        ],
+        [
+          "10xxxxxx",
+          "Byte di continuazione"
+        ]
+      ],
+      "spiegazione": "Basta guardare i bit iniziali per contare i caratteri senza decodificare: es. E2 82 AC = 1 carattere (€)."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi per codificare a mano un code point in UTF-8",
+      "passi": [
+        "Individua la riga della tabella in base all'intervallo del code point",
+        "Scrivi il code point in binario",
+        "Distribuisci i bit negli slot x, y, z partendo da destra",
+        "Aggiungi i prefissi (110/1110/11110 e 10)",
+        "Converti i byte in esadecimale"
+      ],
+      "spiegazione": "Es. é = U+00E9: seconda riga, y = 00011, x = 101001 → 11000011 10101001 = C3 A9."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi dell'encoder BPE su _newer (merge: 1 n e, 2 ne w, 5 _ new)",
+      "passi": [
+        "_ n e w e r",
+        "_ ne w e r",
+        "_ new e r",
+        "_new e r"
+      ],
+      "spiegazione": "Le merge si applicano in ordine di rank; quando nessuna merge è applicabile ci si ferma: [_new, e, r]."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Perché i language model usano token subword invece di parole o caratteri?",
+      "risposta": "Le parole sono difficili da definire fra lingue (cinese, giapponese, thai non usano spazi) e il loro numero cresce senza limite (legge di Heaps), quindi un modello a parole incontra sempre parole sconosciute (OOV). I morfemi sono difficili da segmentare automaticamente, soprattutto nelle lingue fusive. I caratteri sono ben definiti ma troppo piccoli: poco significato e sequenze lunghissime. I subword appresi dai dati (BPE, unigram) hanno per lo più la dimensione di parole o morfemi, danno un insieme fisso di unità (replicabilità) e permettono di rappresentare qualunque parola nuova come sequenza di unità note (lower = low + er).",
+      "punti": [
+        "Parole: definizione cross-linguistica e crescita illimitata (Heaps, OOV)",
+        "Morfemi difficili da segmentare",
+        "Caratteri troppo piccoli, sequenze lunghe",
+        "Subword data-driven: vocabolario fisso, niente OOV"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Descrivi le due fasi di BPE (training ed encoding) e le principali scelte pratiche dei tokenizzatori moderni.",
+      "risposta": "Training: si parte dal vocabolario dei caratteri; si contano le coppie di simboli adiacenti pesate per la frequenza delle parole, si fonde la più frequente in un nuovo token, lo si aggiunge al vocabolario e lo si sostituisce ovunque; si ripete k volte, quindi |V| = caratteri + k. Le merge restano dentro le parole, con lo spazio attaccato all'inizio (_). Encoding: si applicano le merge imparate a un testo nuovo nell'ordine di apprendimento, in modo greedy, ignorando le frequenze del testo. In pratica: decine di migliaia di merge (vocabolari 50k-200k), BPE sui byte UTF-8 (256 simboli base, mai token sconosciuti), pre-tokenizzazione con regex (spazi, punteggiatura, clitici, numeri a gruppi di 3 cifre).",
+      "punti": [
+        "Merge della coppia più frequente, k volte",
+        "Conteggi pesati per frequenza delle parole, merge dentro le parole",
+        "Encoder: ordine di apprendimento, greedy",
+        "BPE sui byte: niente unknown",
+        "Pre-tokenizzazione"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Confronta UTF-32 e UTF-8 e spiega come UTF-8 permette di distinguere i caratteri senza decodificarli.",
+      "risposta": "UTF-32 usa 4 byte fissi per code point: semplice ma i file sono 4 volte più lunghi dell'ASCII, pieni di byte 00 (letti come fine stringa nei sistemi stile C) e non compatibili con ASCII. UTF-8 è a lunghezza variabile: 1 byte per i 128 code point ASCII (ogni file ASCII è UTF-8 valido), 2 per la maggior parte delle scritture europee, 3 per quasi tutto il CJK, 4 per emoji e caratteri rari. I byte non ASCII sono tutti fra 128 e 255. Il primo byte indica la lunghezza con il numero di 1 iniziali (110 = 2 byte, 1110 = 3, 11110 = 4), i byte di continuazione iniziano con 10: leggendo solo i bit iniziali si contano i caratteri.",
+      "punti": [
+        "UTF-32: 4 byte fissi, byte nulli, non retrocompatibile",
+        "UTF-8: variabile 1-4 byte, compatibile con ASCII",
+        "N° di 1 iniziali = n° di byte",
+        "Continuazione = 10"
+      ]
+    }
+  ]
+}

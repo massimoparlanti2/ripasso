@@ -1,0 +1,309 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "01 - Introduction",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Dato il contesto \"A bottle of …\", cosa restituisce un language model?",
+      "opzioni": [
+        "La singola parola più probabile del vocabolario",
+        "Una distribuzione di probabilità sul vocabolario che somma a 1",
+        "Un punteggio di similarità con le frasi del training set",
+        "L'albero sintattico della frase completata"
+      ],
+      "corretta": "B",
+      "spiegazione": "Il modello stima $P(w_t \\mid w_1,\\dots,w_{t-1})$ su tutto il vocabolario (es. water 0.42, wine 0.31, …). La parola da generare viene poi scelta da questa distribuzione."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Perché un base model, ottenuto solo con il pretraining, non basta per realizzare un assistente?",
+      "opzioni": [
+        "Perché non conosce abbastanza vocaboli",
+        "Perché continua il testo invece di seguire le istruzioni",
+        "Perché non è in grado di generare più di un token",
+        "Perché è stato addestrato su dati etichettati a mano"
+      ],
+      "corretta": "B",
+      "spiegazione": "Il pretraining (next-token prediction su testo non etichettato) produce un modello che continua il testo. Per seguire istruzioni serve l'instruction tuning su coppie istruzione → risposta."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quale stadio di training usa dati del tipo \"istruzione + risposta scelta + risposta scartata\"?",
+      "opzioni": [
+        "Pretraining",
+        "Instruction tuning (SFT)",
+        "Preference alignment",
+        "RL with verifiable rewards"
+      ],
+      "corretta": "C",
+      "spiegazione": "Il preference alignment usa coppie chosen/rejected, giudicate da umani o da un altro modello: è qui che entra la safety. L'SFT usa una sola risposta desiderata."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Da quale stadio di training nascono le chain of thought dei modelli moderni?",
+      "opzioni": [
+        "Pretraining su testo web",
+        "Instruction tuning supervisionato",
+        "Preference alignment con risposte a coppie",
+        "RL with verifiable rewards"
+      ],
+      "corretta": "D",
+      "spiegazione": "L'RL su task a più passi con una risposta verificabile (math, logica, codice, formato) premia le risposte corrette, e da qui emerge il ragionamento passo passo."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nella Named Entity Recognition, quali decisioni vanno prese per ogni mention?",
+      "opzioni": [
+        "Dove inizia e finisce lo span",
+        "Il tipo dell'entità",
+        "Il topic del documento",
+        "Il tag PoS di ogni token"
+      ],
+      "corretta": [
+        "A",
+        "B"
+      ],
+      "spiegazione": "Le due decisioni sono il confine dello span e il tipo (PERSON, ORGANIZATION, …). L'inventario dei tipi dipende dall'applicazione."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nella frase \"Document the process\", quale tag UPOS riceve la parola \"document\"?",
+      "opzioni": [
+        "NOUN",
+        "VERB",
+        "DET",
+        "ADP"
+      ],
+      "corretta": "B",
+      "spiegazione": "Il PoS tagging usa il contesto: la stessa forma è NOUN in \"the document continues\" e VERB in \"document the process\"."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Un benchmark dà un'accuracy molto alta perché alcune domande del test erano presenti nei dati di training. Come si chiama il problema?",
+      "opzioni": [
+        "Legge di Goodhart",
+        "Hallucination",
+        "Data contamination",
+        "Error propagation"
+      ],
+      "corretta": "C",
+      "spiegazione": "La data contamination gonfia l'accuracy perché il test set non è più davvero \"mai visto\". Goodhart riguarda invece l'uso di una metrica come obiettivo."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quale metodo di valutazione si usa quando non esiste un'unica risposta corretta (es. una conversazione)?",
+      "opzioni": [
+        "Accuracy su test set etichettato",
+        "Perplexity su testo non visto",
+        "Judges: valutatori umani con rubric o LLM-as-a-judge",
+        "Word error rate rispetto a un riferimento"
+      ],
+      "corretta": "C",
+      "spiegazione": "I judges (umani con rubric, oppure un LLM validato su un campione di esperti) danno punteggi singoli o confronti a coppie quando la risposta non è unica."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Nell'in-context learning il modello aggiorna i propri pesi in base agli esempi del prompt.",
+      "risposta": false,
+      "spiegazione": "Nell'ICL i pesi non cambiano: cambia solo il contesto, e ciò che il modello \"impara\" sparisce a fine conversazione. È il fine-tuning ad aggiornare i pesi."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Il topic modelling è un metodo non supervisionato: i nomi dei topic vengono assegnati da una persona dopo l'addestramento.",
+      "risposta": true,
+      "spiegazione": "I topic si imparano senza etichette; un umano li nomina dopo, leggendo le parole più probabili."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Il parsing a dipendenze produce un'etichetta per ogni token, come il PoS tagging.",
+      "risposta": false,
+      "spiegazione": "Il parsing produce un albero intero (head, dependent, relazione su ogni arco). È il PoS tagging a dare un'etichetta per token."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Nel prompting few-shot le dimostrazioni servono soprattutto a mostrare il task e il formato dell'output.",
+      "risposta": true,
+      "spiegazione": "Il modello continua il pattern: task e formato si deducono dal contesto, non dal training."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Un language model stima $P(w_t \\mid w_1,\\dots,w_{t-1})$, cioè una [[distribuzione di probabilità|distribuzione]] sul prossimo token; ripetendo la predizione si ottiene la generazione [[autoregressiva]].",
+      "spiegazione": "Si predice un token, lo si aggiunge al contesto e si ripete: così una predizione a un passo diventa una sequenza."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nel topic modelling un topic è una distribuzione sulle [[parole]] e un documento è una [[mixture|miscela]] di topic.",
+      "distrattori": [
+        "documenti",
+        "classi",
+        "partizione"
+      ],
+      "spiegazione": "Esempio della slide: documento = 0.10 / 0.25 / 0.65 sui tre topic, quindi soprattutto il terzo."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Il PoS tagging è il caso più semplice di [[sequence labelling|sequence labeling]]: un'etichetta per token, la stessa struttura di problema della [[NER|named entity recognition]].",
+      "spiegazione": "PoS e NER condividono la struttura \"un'etichetta per ogni token\"."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Legge di [[Goodhart]]: quando una misura diventa un [[obiettivo|target]], smette di essere una buona misura.",
+      "spiegazione": "Se si ottimizza BLEU, il sistema impara a riprodurre le parole del riferimento e non necessariamente a tradurre bene."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La perplexity è $PP(W)=P(w_1\\dots w_N)^{-1/N}$: è normalizzata per la [[lunghezza]] del testo e valori più [[bassi|bassa]] indicano un modello migliore.",
+      "distrattori": [
+        "frequenza",
+        "alti",
+        "vocabolario"
+      ],
+      "spiegazione": "Misura quanto bene il modello predice testo non visto; verrà approfondita con gli n-gram (cap. 3)."
+    },
+    {
+      "tipo": "errore",
+      "testo": "In \"I saw the student with the telescope\" l'ambiguità è {{lessicale|strutturale}}, perché le stesse parole ammettono due alberi sintattici diversi.",
+      "spiegazione": "È ambiguità strutturale (PP-attachment). L'ambiguità lessicale riguarda una singola parola con più significati, come bank."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nel preference alignment il modello riceve un'istruzione e {{una|due}} risposte, una scelta e una scartata, giudicate da umani o da un altro modello.",
+      "spiegazione": "Il dato tipico è la coppia chosen/rejected: servono due risposte."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Il termine language model fu coniato da {{Chomsky|Jelinek}} all'IBM, con i modelli n-gram per il riconoscimento del parlato.",
+      "spiegazione": "Jelinek, nella fase di ritorno dell'empirismo. Chomsky si opponeva ai modelli statistici."
+    },
+    {
+      "tipo": "errore",
+      "testo": "BLEU, chrF e ROUGE sono proxy metrics che misurano l'overlap di token con {{il prompt|un riferimento}}.",
+      "spiegazione": "Sono metriche automatiche ed economiche che confrontano l'output con un testo di riferimento."
+    },
+    {
+      "tipo": "errore",
+      "testo": "In un agente ReAct il ciclo Reason → Action → Observation si ripete fino a {{Stop|Finish}}, e tutta la storia fa parte del contesto.",
+      "spiegazione": "Il ciclo termina con l'azione Finish. Thought, Action e Observation sono testo: l'agente sta ancora predicendo token."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni livello di analisi linguistica a ciò di cui si occupa",
+      "coppie": [
+        [
+          "Tokens",
+          "Identificare le unità del testo"
+        ],
+        [
+          "Morfologia",
+          "Struttura interna della parola (continue + -s)"
+        ],
+        [
+          "Sintassi",
+          "Relazioni grammaticali tra le parole"
+        ],
+        [
+          "Semantica",
+          "Significato, es. continue(document, sentences)"
+        ],
+        [
+          "Discorso",
+          "Collegamenti e riferimenti tra frasi"
+        ]
+      ],
+      "spiegazione": "Una pipeline classica calcola i livelli uno dopo l'altro: un errore a un livello si propaga a quelli successivi."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni stadio di training al tipo di dati che usa",
+      "coppie": [
+        [
+          "Pretraining",
+          "Testo grezzo dal web, senza etichette"
+        ],
+        [
+          "Instruction tuning",
+          "Coppie istruzione → risposta desiderata"
+        ],
+        [
+          "Preference alignment",
+          "Istruzione con risposta scelta e scartata"
+        ],
+        [
+          "RLVR",
+          "Task con risposta corretta verificabile"
+        ]
+      ],
+      "spiegazione": "Ordine: base model → segue istruzioni → più utile e meno dannoso → capacità di reasoning."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina le fasi del modello mentale di un sistema HLT",
+      "passi": [
+        "Input linguistico",
+        "Represent",
+        "Learn",
+        "Infer",
+        "Evaluate"
+      ],
+      "spiegazione": "Rappresenti l'input, impari una funzione dai dati, inferisci un output e lo valuti contro un riferimento. Ogni freccia nasconde scelte di progetto."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi della pipeline di information extraction",
+      "passi": [
+        "Text",
+        "Mentions",
+        "Entities",
+        "Relations",
+        "Events"
+      ],
+      "spiegazione": "Ogni passo rende il testo più strutturato; un errore iniziale (una mention mancata) viene ereditato da tutti i passi successivi."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina le fasi storiche dell'NLP",
+      "passi": [
+        "Fondamenti: Shannon, perceptron (anni '50)",
+        "Svolta simbolica: Chomsky, Minsky & Papert",
+        "Ritorno dell'empirismo: n-gram, neural LM, transformer",
+        "Prompting (dal 2019)"
+      ],
+      "spiegazione": "Si passa dall'analizzare il testo al generarlo."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Descrivi i quattro stadi di addestramento di un LLM moderno, indicando per ciascuno i dati usati e lo scopo.",
+      "risposta": "1) Pretraining: predizione del prossimo token su miliardi di token di testo non etichettato; produce un base model che continua il testo. 2) Instruction tuning (SFT): fine-tuning su coppie istruzione-risposta, così il modello segue le istruzioni. 3) Preference alignment: dati con un'istruzione e due risposte (scelta/scartata) giudicate da umani o da un modello; rende il modello più utile e meno dannoso, ed è dove entra la safety. 4) RL with verifiable rewards: RL su task a più passi con una risposta verificabile (math, codice, logica); sviluppa il reasoning e le chain of thought.",
+      "punti": [
+        "Pretraining senza etichette → base model",
+        "Il base model continua il testo, non segue istruzioni",
+        "SFT su coppie istruzione-risposta",
+        "Preference alignment con chosen/rejected, safety",
+        "RLVR → reasoning e chain of thought"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Distingui ambiguità lessicale e ambiguità strutturale, con un esempio per ciascuna.",
+      "risposta": "L'ambiguità lessicale riguarda una singola parola con più significati, risolti dal contesto: \"bank\" può essere la banca o la riva del fiume. L'ambiguità strutturale si ha quando la stessa sequenza di parole ammette più analisi sintattiche (alberi diversi): in \"I saw the student with the telescope\" il sintagma \"with the telescope\" può dipendere dal verbo (ho usato il telescopio) o dal nome (lo studente ha il telescopio), cioè PP-attachment.",
+      "punti": [
+        "Lessicale = una parola, più significati",
+        "Esempio bank",
+        "Strutturale = più alberi sintattici",
+        "Esempio telescope / PP-attachment"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Quali sono i principali metodi di valutazione di un sistema HLT e quali rischi presentano?",
+      "risposta": "Accuracy: frazione di risposte corrette su un test set etichettato e mai usato in training (es. MMLU); rischio di data contamination. Perplexity: quanto bene il modello predice testo non visto, normalizzata per la lunghezza. Judges: umani con rubric o LLM-as-a-judge validato su esperti, per task senza un'unica risposta corretta. Proxy metrics (BLEU, chrF, ROUGE, WER): economiche, basate sull'overlap con un riferimento; rischio legato alla legge di Goodhart, perché se diventano un obiettivo smettono di misurare la qualità reale.",
+      "punti": [
+        "Accuracy e data contamination",
+        "Perplexity",
+        "Judges umani o LLM",
+        "Proxy metrics basate sull'overlap",
+        "Legge di Goodhart"
+      ]
+    }
+  ]
+}

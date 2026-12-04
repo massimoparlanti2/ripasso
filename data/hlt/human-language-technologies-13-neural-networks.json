@@ -1,0 +1,262 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "13 - Neural Networks",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Una rete con input layer, un hidden layer e un output layer, secondo la convenzione di J&M, è una rete a:",
+      "opzioni": [
+        "1 layer",
+        "2 layer",
+        "3 layer",
+        "Dipende dalla funzione di attivazione"
+      ],
+      "corretta": "B",
+      "spiegazione": "L'input layer non si conta: hidden + output = 2 layer."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Una singola unità calcola la [[pre-attivazione|preattivazione]] $z = w \\cdot x + b$ e poi applica una funzione di attivazione; con attivazione sigmoid l'unità equivale alla [[logistic regression|regressione logistica]].",
+      "spiegazione": "Con step activation è il perceptron di Rosenblatt; con sigmoid è la logistic regression."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Se tutti i pesi di un'unità sono zero, l'unità restituisce $f(b)$ per qualsiasi input.",
+      "risposta": true,
+      "spiegazione": "z = b per ogni x: il bias fissa il default, i pesi fanno 'ascoltare' l'input."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni funzione di attivazione al suo ruolo tipico",
+      "coppie": [
+        [
+          "Sigmoid",
+          "Output di un classificatore binario"
+        ],
+        [
+          "Softmax",
+          "Output: distribuzione su K classi"
+        ],
+        [
+          "ReLU",
+          "Hidden layer, default moderno"
+        ],
+        [
+          "tanh",
+          "Hidden, storica, ancora usata nelle RNN"
+        ],
+        [
+          "GELU",
+          "Hidden nei blocchi MLP dei transformer"
+        ]
+      ],
+      "spiegazione": "L'attivazione di output si sceglie dal task, quella hidden da ciò che si allena bene."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nella rete XOR di Fig. 6.6 ($W=[[1,1],[1,1]]$, $b=[0,-1]$, $u=[1,-2]$, ReLU ovunque), a quale vettore hidden $h$ viene mappato l'input $[1,1]$?",
+      "opzioni": [
+        "$[1,0]$",
+        "$[2,1]$",
+        "$[0,0]$",
+        "$[2,0]$"
+      ],
+      "corretta": "B",
+      "spiegazione": "$h_1=\\text{ReLU}(1+1+0)=2$, $h_2=\\text{ReLU}(1+1-1)=1$; poi $y=\\text{ReLU}(2-2)=0$."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Perché XOR non è calcolabile da una singola unità e come lo risolve un hidden layer?",
+      "risposta": "Una singola unità definisce un iperpiano (una retta in 2D): XOR non è linearmente separabile, quindi nessuna retta separa [0,1],[1,0] da [0,0],[1,1] (Minsky & Papert 1969). Un hidden layer con non-linearità rimappa gli input: nella rete XOR [0,1] e [1,0] finiscono nello stesso punto h=[1,0], e nello spazio h il problema diventa linearmente separabile. Gli hidden layer imparano rappresentazioni che rendono il task facile.",
+      "punti": [
+        "XOR non linearmente separabile",
+        "Singola unità = iperpiano",
+        "Hidden layer rimappa/fonde gli input",
+        "Nello spazio h il problema è lineare"
+      ]
+    },
+    {
+      "tipo": "errore",
+      "testo": "Una rete di 10 layer puramente lineari ha un potere rappresentativo {{maggiore|uguale}} a quello di un singolo layer lineare.",
+      "spiegazione": "Lineare ∘ lineare = lineare: la profondità senza non-linearità aggiunge solo parametri."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Cosa garantisce il teorema di approssimazione universale (Hornik 1989)?",
+      "opzioni": [
+        "Che la discesa del gradiente trova sempre i pesi ottimali",
+        "L'esistenza di una rete a 1 hidden layer che approssima ogni funzione continua su un compatto",
+        "Che un numero polinomiale di unità basta sempre",
+        "Che la rete generalizza da dati finiti"
+      ],
+      "corretta": "B",
+      "spiegazione": "Solo esistenza: nulla su quante unità (anche esponenziali), su come trovare i pesi o sulla generalizzazione."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Classificatore con input $d=300$, $d_h=128$, $K=3$ e batch di $m=64$. Qual è la shape della matrice dei logit $Z$?",
+      "opzioni": [
+        "$3 \\times 64$",
+        "$128 \\times 3$",
+        "$64 \\times 3$",
+        "$64 \\times 128$"
+      ],
+      "corretta": "C",
+      "spiegazione": "Una riga di logit per esempio: $m \\times K$. W e U non cambiano con il batch."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nella notazione del libro la matrice dei pesi hidden $W$ ha shape [[dh × d|d_h x d|dh x d]], mentre la matrice di output $U$ ha shape [[K × dh|K x d_h|K x dh]].",
+      "spiegazione": "Riga j di W = i d pesi dell'unità hidden j; riga k di U = pesi della classe k."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Aggiungere la stessa costante $c$ a tutti i logit non cambia l'output della softmax, e lo stesso vale moltiplicandoli tutti per 2.",
+      "risposta": false,
+      "spiegazione": "softmax(z) = softmax(z − c), ma raddoppiare i logit amplifica le differenze e rende la distribuzione più piccata."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Logit $z=[2,1,-1]$ (positive, negative, neutral), classe vera negative. Quanto vale circa la cross-entropy?",
+      "opzioni": [
+        "0.26",
+        "0.35",
+        "1.35",
+        "1.10"
+      ],
+      "corretta": "C",
+      "spiegazione": "$p \\approx [0.705, 0.259, 0.035]$, $L = -\\ln 0.259 \\approx 1.349$. 1.10 = ln 3 è la loss della distribuzione uniforme."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Per softmax + cross-entropy il gradiente della loss rispetto ai logit è $\\partial L/\\partial z =$ [[p − y|p - y|p-y]], cioè l'errore di predizione; la cross-entropy è detta anche [[negative log likelihood|NLL]].",
+      "spiegazione": "Il gradiente banale è il motivo per cui la coppia softmax/CE è standard."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Moltiplicare un vettore one-hot $1 \\times |V|$ per la matrice di embedding $E$ ($|V| \\times d$) equivale a selezionarne una riga, per questo in pratica si implementa come lookup.",
+      "risposta": true,
+      "spiegazione": "E ha una riga appresa per parola ed è condivisa tra tutte le posizioni dell'input."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Il principale vantaggio di un language model neurale rispetto a un n-gram è che riesce ad assegnare probabilità non nulla agli n-gram {{non visti|simili}} grazie a parole con embedding vicini.",
+      "spiegazione": "Agli n-gram non visti ci pensa già lo smoothing; il vantaggio è la condivisione di evidenza tra parole simili (cat/dog)."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Perché il feedforward neural LM di Bengio concatena gli embedding invece di farne la media?",
+      "opzioni": [
+        "Per ridurre il numero di parametri",
+        "Perché per predire la parola successiva l'ordine delle parole conta",
+        "Perché la media non è differenziabile",
+        "Perché la concatenazione rende il modello indipendente da N"
+      ],
+      "corretta": "B",
+      "spiegazione": "Il pooling è order-invariant ('dog bites man' = 'man bites dog'): va bene per la classificazione, non per la predizione."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "LM a finestra con $N=3$, $d=100$, $d_h=200$, $|V|=10\\,000$. Quale parte ha più parametri?",
+      "opzioni": [
+        "La matrice di embedding E",
+        "Lo hidden layer",
+        "L'output layer",
+        "Sono circa uguali"
+      ],
+      "corretta": "C",
+      "spiegazione": "E = 1M, hidden = 300·200+200 = 60 200, output = 200·10 000 + 10 000 ≈ 2M."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "In un mini-batch di testi di lunghezza diversa conviene fare padding alla lunghezza del documento più lungo dell'intero dataset.",
+      "risposta": false,
+      "spiegazione": "Si fa padding al più lungo del batch e si usa una mask per escludere i pad da pooling, attention e loss."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Grafo $L = c(a+2b)$ con $a=3$, $b=1$, $c=-2$. Quanto vale $\\partial L/\\partial b$?",
+      "opzioni": [
+        "$-2$",
+        "$-4$",
+        "$5$",
+        "$2$"
+      ],
+      "corretta": "B",
+      "spiegazione": "$\\partial L/\\partial e = c = -2$, $\\partial e/\\partial d = 1$, $\\partial d/\\partial b = 2$ ⇒ $-2 \\cdot 1 \\cdot 2 = -4$."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina le istruzioni di un passo di training in PyTorch",
+      "passi": [
+        "optimizer.zero_grad()",
+        "y_hat = model(x)",
+        "loss = criterion(y_hat, y)",
+        "loss.backward()",
+        "optimizer.step()"
+      ],
+      "spiegazione": "zero_grad evita che i gradienti si accumulino; model(x) registra il grafo; backward lo percorre all'indietro; step aggiorna θ."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni problema del training al rimedio standard",
+      "coppie": [
+        [
+          "Gradienti a zig-zag",
+          "Momentum / Adam"
+        ],
+        [
+          "Step size sbagliato all'inizio",
+          "Warm-up del learning rate"
+        ],
+        [
+          "Overfitting",
+          "Weight decay, dropout"
+        ],
+        [
+          "Attivazioni che esplodono",
+          "LayerNorm, init scalata"
+        ],
+        [
+          "Stack molto profondi",
+          "Residual connection"
+        ]
+      ],
+      "spiegazione": "Queste tecniche cambiano poco cosa la rete può rappresentare: decidono se il training trova una buona soluzione."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Con inverted dropout le attivazioni rimaste in training si dividono per $(1-p)$, così al test si usano tutte le unità {{con dropout attivo|senza dropout}}.",
+      "spiegazione": "Dividere per 1 − p mantiene invariato il valore atteso, quindi al test nulla cambia e il dropout è spento."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Cosa succede se tutti i pesi di un MLP sono inizializzati a zero?",
+      "opzioni": [
+        "Il training è solo più lento",
+        "Le unità hidden calcolano la stessa funzione e ricevono lo stesso gradiente per sempre",
+        "Si ha subito overfitting",
+        "Si ottiene automaticamente una ReLU morta su ogni unità"
+      ],
+      "corretta": "B",
+      "spiegazione": "La simmetria non si rompe mai: si usa init casuale scalata (Xavier var 1/n_in, He var 2/n_in)."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "AdamW applica il weight decay in modo disaccoppiato: restringe i pesi di $(1-\\eta\\lambda)$ e applica il passo di Adam a $\\nabla L$ invece che a $\\nabla L_{reg}$.",
+      "risposta": true,
+      "spiegazione": "È lo standard per i language model (β₁ = 0.9, β₂ ≈ 0.999)."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Quali elementi di questa lezione sopravvivono in un LLM moderno e cosa aggiunge il transformer?",
+      "risposta": "Sopravvive quasi tutto: embedding, layer lineari Wx + b e bias, attivazioni non lineari (GELU), blocchi MLP feedforward, logit, softmax, cross-entropy, backpropagation, ottimizzazione a gradiente (AdamW), rappresentazioni apprese, residual e LayerNorm. Il transformer aggiunge l'attention, che calcola quali posizioni precedenti contano invece di usare una finestra fissa, e la scala in dati, parametri e calcolo.",
+      "punti": [
+        "Embedding, MLP, softmax, CE, backprop",
+        "AdamW, residual, LayerNorm",
+        "Attention al posto della finestra fissa",
+        "Scala di dati e parametri"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "11 - Word2vec",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Quanti parametri impara skip-gram con |V| = 50.000 e d = 300?",
+      "opzioni": [
+        "15.000.000",
+        "30.000.000",
+        "50.000 × 50.000",
+        "300"
+      ],
+      "corretta": "B",
+      "spiegazione": "Due embedding per parola (target in W, contesto in C): 2 × 50.000 × 300 = 30 milioni. Non servono etichette: il testo fa da supervisione."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Frase \"the quick brown fox jumps over the lazy dog\", finestra ±2, k = 3. Quante coppie positive e negative dà il target fox?",
+      "opzioni": [
+        "2 positive e 6 negative",
+        "4 positive e 3 negative",
+        "4 positive e 12 negative",
+        "8 positive e 24 negative"
+      ],
+      "corretta": "C",
+      "spiegazione": "Positive: (fox, quick), (fox, brown), (fox, jumps), (fox, over). Ogni positiva ha k = 3 negative: 4 × 3 = 12."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Target coffee = [1, 2, 0], contesto cup = [1, 1, 1]. Quanto vale P(+ | coffee, cup)?",
+      "opzioni": [
+        "σ(3) ≈ 0.953",
+        "σ(2) ≈ 0.881",
+        "3",
+        "σ(−3) ≈ 0.047"
+      ],
+      "corretta": "A",
+      "spiegazione": "Dot product 1 + 2 + 0 = 3; P(+) = σ(3) ≈ 0.953 e P(−) = σ(−3) ≈ 0.047."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con P(cup | coffee) = σ(3) ≈ 0.953 e P(drink | coffee) = σ(2) ≈ 0.881, quanto vale P(+ | coffee, cup, drink) per la finestra?",
+      "opzioni": [
+        "0.917",
+        "0.839",
+        "1.834",
+        "0.953"
+      ],
+      "corretta": "B",
+      "spiegazione": "Assumendo i contesti indipendenti si moltiplicano: 0.953 × 0.881 ≈ 0.839 (log ≈ −0.176)."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Corpus di 1.000 token: the compare 500 volte, aardvark 10. Con $P_\\alpha$ e α = 0.75, cosa succede alle loro probabilità di essere noise word?",
+      "opzioni": [
+        "Restano 0.5 e 0.01",
+        "the scende a circa 0.437, aardvark sale a circa 0.023",
+        "the sale, aardvark scende",
+        "Diventano uguali, distribuzione uniforme"
+      ],
+      "corretta": "B",
+      "spiegazione": "Elevare i conteggi a 0.75 e rinormalizzare toglie probabilità alle parole frequenti e la dà a quelle rare: su 1.000 noise word, the esce circa 437 volte invece di 500, aardvark 23 invece di 10."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Qual è la loss di skip-gram con k = 2 noise word se tutti i dot product valgono 0?",
+      "opzioni": [
+        "0",
+        "ln 2 ≈ 0.693",
+        "3 ln 2 ≈ 2.079",
+        "∞"
+      ],
+      "corretta": "C",
+      "spiegazione": "Ogni probabilità è σ(0) = 0.5, quindi ciascuno dei k + 1 = 3 termini vale −ln 0.5 = ln 2. Con un classificatore perfetto la loss sarebbe 0."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con vettori 2D man = [1, 1], woman = [1, 3], king = [4, 1], quale punto calcola il metodo del parallelogramma per man : woman :: king : ?",
+      "opzioni": [
+        "[4, 3]",
+        "[6, 5]",
+        "[2, 1]",
+        "[4, −1]"
+      ],
+      "corretta": "A",
+      "spiegazione": "b − a + a* = woman − man + king = [1, 3] − [1, 1] + [4, 1] = [4, 3]; la parola più vicina è queen ([4, 3.2])."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quali sono i 3-grammi di caratteri di cats in fastText, con i simboli di confine?",
+      "opzioni": [
+        "cat, ats",
+        "<ca, cat, ats, ts>",
+        "<c, ca, at, ts, s>",
+        "<cat, cats, ats>"
+      ],
+      "corretta": "B",
+      "spiegazione": "Si aggiungono < e > e si prendono tutti i 3-grammi: <ca, cat, ats, ts>. L'ultima opzione sono i 4-grammi."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Lista di vicini di guitar: (chords, strummed, band, solo). Da quale finestra proviene più probabilmente?",
+      "opzioni": [
+        "Finestra corta, ±2",
+        "Finestra lunga, ±10",
+        "Non dipende dalla finestra",
+        "Dalla matrice C dei contesti"
+      ],
+      "corretta": "B",
+      "spiegazione": "Finestre lunghe danno parole correlate per argomento; finestre corte danno parole simili con la stessa PoS (violin, piano, cello, banjo)."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "In word2vec il risultato utile dell'addestramento sono le predizioni del classificatore.",
+      "risposta": false,
+      "spiegazione": "Il compito di classificazione è un pretesto: si buttano le predizioni e si tengono i pesi, cioè gli embedding."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Una noise word estratta a caso può essere, per caso, un vero contesto del target.",
+      "risposta": true,
+      "spiegazione": "Si esclude solo il target stesso. Con decine di migliaia di parole succede raramente, e le poche coppie negative sbagliate sono compensate dalle tante corrette."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Skip-gram, CBOW, fastText e GloVe producono embedding statici: un vettore per parola indipendentemente dal senso.",
+      "risposta": true,
+      "spiegazione": "Mouse ha un solo vettore, roditore o dispositivo. Gli embedding contestuali (BERT) ne danno uno per occorrenza."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Skip-gram stima $P(+ \\mid w, c)$ applicando la [[sigmoide|sigmoid|funzione logistica]] al [[dot product|prodotto scalare]] tra l'embedding del contesto e quello del target.",
+      "spiegazione": "Vettori simili hanno dot product alto; la sigmoide lo porta in (0, 1)."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nel gradiente della loss, il termine per il contesto positivo è la probabilità predetta meno [[1|uno]], mentre per una noise word è la probabilità predetta meno [[0|zero]], moltiplicati per l'altro vettore della coppia.",
+      "spiegazione": "È la forma della regressione logistica: predetto meno vero, per l'input."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "CBOW predice la parola [[target|bersaglio|centrale]] dalla media dei suoi contesti, mentre skip-gram predice i [[contesti|context|parole di contesto]] dalla parola target.",
+      "distrattori": [
+        "successiva",
+        "frase",
+        "n-grammi"
+      ],
+      "spiegazione": "Entrambi semplificano l'hidden layer dei neural language model (Mikolov et al. 2013)."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La valutazione più importante degli embedding è quella [[estrinseca]]; quella [[intrinseca]] misura la correlazione con giudizi umani di similarità.",
+      "spiegazione": "Estrinseca: usare i vettori in un task e vedere se migliora. Intrinseca: WordSim-353, SimLex-999, TOEFL."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nel negative sampling si estraggono k coppie negative per ogni {{frase|coppia positiva}}.",
+      "spiegazione": "Ogni coppia (w, c_pos) ha k coppie (w, c_neg): ci sono k volte più negativi che positivi."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Dopo il training, la rappresentazione più comune di una parola è {{w − c|w + c}}, oppure si tiene solo l'embedding target w.",
+      "spiegazione": "Skip-gram impara un embedding target w e uno di contesto c per ogni parola: si sommano, oppure si butta C."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nel metodo del parallelogramma, cherry : red :: potato : ? restituisce brown solo se si {{includono|escludono}} le parole di input.",
+      "spiegazione": "Altrimenti la parola più vicina è potato stessa o una sua variante (potatoes). Il metodo funziona per parole frequenti e relazioni come capitali e forme flesse."
+    },
+    {
+      "tipo": "errore",
+      "testo": "SimLex-999 misura la {{relatedness|similarità}} tra coppie di parole, come (cup, mug), e non la semplice associazione come (cup, coffee).",
+      "spiegazione": "WordSim-353 invece si concentra di più sulla relatedness."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni embedding a ciò che lo caratterizza",
+      "coppie": [
+        [
+          "Skip-gram",
+          "Predice i contesti dalla parola target"
+        ],
+        [
+          "CBOW",
+          "Predice il target dalla media dei contesti"
+        ],
+        [
+          "fastText",
+          "Parola = sé stessa + n-grammi di caratteri"
+        ],
+        [
+          "GloVe",
+          "Rapporti di probabilità dalla matrice di co-occorrenza globale"
+        ]
+      ],
+      "spiegazione": "fastText aiuta per parole sconosciute e lingue morfologicamente ricche; GloVe è vicino ai conteggi della L10."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni tipo di danno o bias al suo esempio",
+      "coppie": [
+        [
+          "Danno allocativo",
+          "Una ricerca di candidati penalizza i documenti con nomi femminili"
+        ],
+        [
+          "Danno rappresentazionale",
+          "Un sistema sminuisce o ignora un gruppo sociale"
+        ],
+        [
+          "Bias amplification",
+          "I termini di genere diventano più marcati che nel testo"
+        ],
+        [
+          "Stereotipo nelle analogie",
+          "man : programmer :: woman : homemaker"
+        ]
+      ],
+      "spiegazione": "Gli embedding riproducono e amplificano i bias impliciti del testo di training."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi dell'addestramento di skip-gram con negative sampling",
+      "passi": [
+        "Inizializza a caso le matrici W (target) e C (contesto)",
+        "Prendi una coppia positiva (w, c_pos) dalla finestra",
+        "Estrai k noise word con $P_\\alpha$",
+        "Calcola la loss e i gradienti con i valori correnti",
+        "Aggiorna c_pos, le c_neg e w sottraendo η volte i gradienti"
+      ],
+      "spiegazione": "Si ripete scorrendo il corpus; alla fine si butta il classificatore e si tengono gli embedding (w, oppure w + c)."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Spiega come funziona word2vec (skip-gram con negative sampling).",
+      "risposta": "Invece di contare le co-occorrenze, si addestra un classificatore binario a dire se c è un vero contesto della parola target w. Il testo fa da supervisione (self-supervision): ogni parola nella finestra del target forma una coppia positiva; per ognuna si estraggono k noise word dal lessico con $P_\\alpha$ (conteggi elevati a 0.75), che formano coppie negative. Ogni parola ha un embedding target w e uno di contesto c; $P(+ \\mid w, c) = \\sigma(\\mathbf{c} \\cdot \\mathbf{w})$. La loss è la cross-entropy della regressione logistica su un positivo e k negativi, $-[\\log \\sigma(c_{pos} \\cdot w) + \\sum_i \\log \\sigma(-c_{neg_i} \\cdot w)]$, minimizzata con SGD: il target si avvicina al vero contesto e si allontana dalle noise word. Alla fine si buttano le predizioni e si tengono gli embedding densi (w, o w + c).",
+      "punti": [
+        "Classificatore binario invece di conteggi, self-supervision",
+        "Coppie positive dalla finestra, k negative con P_α",
+        "Due embedding per parola, sigmoide del dot product",
+        "Loss cross-entropy e SGD",
+        "Gli embedding sono i pesi"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Quali proprietà semantiche catturano gli embedding e quali limiti e rischi hanno?",
+      "risposta": "Le parole vicine per coseno sono simili o correlate: finestre corte danno parole simili con la stessa PoS, finestre lunghe parole correlate per argomento. Catturano relazioni con il metodo del parallelogramma (king − man + woman ≈ queen, Paris − France + Italy ≈ Rome), ma vanno escluse le parole di input e funziona solo per certe relazioni e parole frequenti. Embedding per decennio mostrano i cambiamenti di significato (gay, broadcast, awful). Riproducono e amplificano gli stereotipi del testo (man : programmer :: woman : homemaker; nomi associati a parole piacevoli o spiacevoli), con rischio di danni allocativi e rappresentazionali. Si valutano soprattutto in modo estrinseco; la valutazione intrinseca (WordSim-353, SimLex-999, TOEFL) usa parole senza contesto. Sono statici: un vettore per parola, qualunque sia il senso.",
+      "punti": [
+        "Similarità e finestra",
+        "Analogie e loro cautele",
+        "Semantica storica",
+        "Bias, danni allocativi e rappresentazionali",
+        "Valutazione estrinseca e intrinseca; embedding statici"
+      ]
+    }
+  ]
+}

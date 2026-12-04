@@ -1,0 +1,246 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "08 - Sequence Labelling",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Come si definiscono le parti del discorso secondo la lezione?",
+      "opzioni": [
+        "Dal significato della parola (oggetti, azioni, proprietà)",
+        "Dal comportamento grammaticale: distribuzione e morfologia",
+        "Dalla frequenza della parola nel corpus",
+        "Dalla posizione della parola nella frase"
+      ],
+      "corretta": "B",
+      "spiegazione": "Il significato è solo una tendenza (beauty è un nome ma non è un oggetto). Conta con cosa si combina la parola (very young ✓, very cat ✗) e gli affissi (happy → happiness)."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nel WSJ solo il 14% circa dei word type è ambiguo. Che percentuale dei token del testo è ambigua?",
+      "opzioni": [
+        "Circa 14%",
+        "Circa 30%",
+        "Circa 55%",
+        "Circa 90%"
+      ],
+      "corretta": "C",
+      "spiegazione": "I type ambigui sono pochi ma comuni (that, back, to): coprono il 55% dei token nel WSJ e il 67% nel Brown."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Qual è l'accuratezza della baseline \"tag più frequente\" sul WSJ, e quella dei tagger supervisionati?",
+      "opzioni": [
+        "80% e 92%",
+        "92% e 97%",
+        "97% e 99%",
+        "85% e 97%"
+      ],
+      "corretta": "B",
+      "spiegazione": "La baseline assegna a ogni parola il tag più frequente nel training (NN alle sconosciute): 92%. HMM, CRF e BERT arrivano a circa 97%, come l'accordo tra annotatori."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "MD compare 13.124 volte nel WSJ, di cui 4.046 come la parola will. Cosa rappresenta 4046/13124 = 0.31?",
+      "opzioni": [
+        "La probabilità che will sia un modale",
+        "Una probabilità di transizione P(MD | will)",
+        "L'emissione P(will | MD): quanto è probabile che un modale sia will",
+        "La probabilità a priori del tag MD"
+      ],
+      "corretta": "C",
+      "spiegazione": "È un'emissione della matrice B. Non dice quale tag è più probabile per will, ma quanto è probabile la parola will dato il tag MD."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Catena di Markov per il meteo con $\\pi$(HOT) = 0.1 e P(HOT → HOT) = 0.6. Quanto vale P(hot hot hot hot)?",
+      "opzioni": [
+        "0.6",
+        "0.0216",
+        "0.1296",
+        "0.06"
+      ],
+      "corretta": "B",
+      "spiegazione": "$0.1 \\times 0.6^3 = 0.0216$: la probabilità iniziale più tre transizioni HOT → HOT."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Qual è la complessità di Viterbi su una frase di L parole con N tag, contro la forza bruta?",
+      "opzioni": [
+        "O(L · N) contro O(N²)",
+        "O(L · N²) contro O(N^L)",
+        "O(N^L) contro O(L · N²)",
+        "O(L²· N) contro O(L^N)"
+      ],
+      "corretta": "B",
+      "spiegazione": "Per ogni passo e ogni stato si guarda ogni predecessore: N² operazioni per passo, lineare in L. La forza bruta enumera N^L sequenze."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nell'esempio della slide The fans watch the race, quale sequenza restituisce Viterbi?",
+      "opzioni": [
+        "DT VB NN DT VB",
+        "DT NN VB DT NN",
+        "DT NN NN DT NN",
+        "DT VB VB DT NN"
+      ],
+      "corretta": "B",
+      "spiegazione": "Alla fine NN (1.215·10^-5) batte VB (4.05·10^-6); il backtrace dà DT NN VB DT NN. Con le sole emissioni si sbaglierebbe (fans → VB, watch → NN)."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con il BIO tagging e 4 tipi di entità (PER, LOC, ORG, GPE), quanti tag servono?",
+      "opzioni": [
+        "4",
+        "8",
+        "9",
+        "12"
+      ],
+      "corretta": "C",
+      "spiegazione": "2n + 1: un B e un I per tipo, più un solo O. Con n = 4 si ottengono 9 tag."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Qual è la word shape di DC10-30, e la sua forma corta?",
+      "opzioni": [
+        "XXdd-dd e Xd-d",
+        "Xxdd-dd e Xd-d",
+        "XXdd-dd e XXd-d",
+        "xxdd-dd e xd-d"
+      ],
+      "corretta": "A",
+      "spiegazione": "Maiuscole → X, minuscole → x, cifre → d, la punteggiatura resta. La forma corta collassa le ripetizioni: Xd-d."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "In un HMM le probabilità di transizione e di emissione si stimano contando su un corpus taggato, come per un bigram language model.",
+      "risposta": true,
+      "spiegazione": "Sono stime MLE: P(VB | MD) = C(MD VB)/C(MD) = 10471/13124 = 0.80."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Nell'algoritmo di Viterbi si sceglie a ogni colonna il tag con il valore più alto, e la sequenza è formata da questi tag.",
+      "risposta": false,
+      "spiegazione": "La sequenza si sceglie solo alla fine, seguendo i backpointer. Nell'esempio NN era la cella migliore a watch, ma NN → DT = 0 e il cammino finale passa per VB."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Un linear-chain CRF permette feature locali che dipendono da $y_i$, $y_{i-1}$, dall'intero input X e dalla posizione i.",
+      "risposta": true,
+      "spiegazione": "È questo che lo rende lineare e permette Viterbi. Un CRF generale può usare tag lontani come $y_{i-4}$, ma richiede un'inferenza più complessa."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Nella NER si valuta con l'accuracy per token, come nel POS tagging.",
+      "risposta": false,
+      "spiegazione": "Si usano precision, recall e F1 sulle entità. Riconoscere Jane invece di Jane Villanueva costa due errori: un falso positivo e un falso negativo."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Un HMM è definito da quattro componenti: gli stati Q, la matrice di [[transizione|transizioni]] A, le probabilità di [[emissione|emissioni]] B e la distribuzione iniziale π.",
+      "spiegazione": "Rispetto a una catena di Markov si aggiungono le osservazioni e la matrice B."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Le due assunzioni dell'HMM sono l'assunzione di [[Markov]] (lo stato dipende solo dal precedente) e l'[[output independence|indipendenza dell'output|indipendenza delle osservazioni]] (la parola dipende solo dal suo tag).",
+      "spiegazione": "Insieme danno il decoding $\\arg\\max \\prod_i P(w_i \\mid t_i) P(t_i \\mid t_{i-1})$."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nel CRF l'inferenza usa ancora [[Viterbi]], ma con [[somme|somma]] di feature pesate al posto dei prodotti di probabilità.",
+      "distrattori": [
+        "beam search",
+        "greedy",
+        "prodotti",
+        "medie"
+      ],
+      "spiegazione": "exp e Z(X) non cambiano l'argmax; il CRF lavora in log-spazio."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nel BIO tagging B indica l'[[inizio|begin]] di uno span, I l'[[interno|inside|dentro]] e O una parola fuori da ogni entità.",
+      "spiegazione": "Così il riconoscimento degli span diventa un'etichetta per parola, come nel POS tagging."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Le parole funzionali come the, on e and appartengono alle classi {{aperte|chiuse}}, i cui membri cambiano raramente.",
+      "spiegazione": "Classi chiuse: poche parole, frequenti e spesso ambigue. Classi aperte: nomi, verbi, aggettivi, avverbi, che crescono di continuo."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Il tagset Universal Dependencies usa ADP invece di PREP perché in molte lingue le adposizioni vanno {{prima|dopo}} del nome, come Tōkyō de in giapponese.",
+      "spiegazione": "In inglese sono preposizioni (in Tokyo), in giapponese e hindi posposizioni: ADP le copre entrambe."
+    },
+    {
+      "tipo": "errore",
+      "testo": "L'HMM è un modello {{discriminativo|generativo}}, che usa la regola di Bayes e la likelihood P(X | Y).",
+      "spiegazione": "Il CRF è discriminativo: calcola P(Y | X) direttamente su tutta la sequenza."
+    },
+    {
+      "tipo": "errore",
+      "testo": "La variante IO del BIO tagging {{aggiunge|perde}} informazione, perché senza B non distingue due entità adiacenti dello stesso tipo.",
+      "spiegazione": "BIOES invece aggiunge E (fine span) e S (span di una sola parola)."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni indizio al tipo di evidenza che fornisce per il tagging",
+      "coppie": [
+        [
+          "will è di solito MD",
+          "Probabilità a priori parola/tag"
+        ],
+        [
+          "Dopo the difficilmente un verbo",
+          "Identità delle parole vicine"
+        ],
+        [
+          "unable: un-",
+          "Prefisso"
+        ],
+        [
+          "importantly: -ly",
+          "Suffisso"
+        ],
+        [
+          "Janet con la maiuscola",
+          "Capitalizzazione e word shape"
+        ]
+      ],
+      "spiegazione": "L'HMM usa solo i primi due; prefissi, suffissi e forma della parola motivano il CRF."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina le fasi dell'algoritmo di Viterbi",
+      "passi": [
+        "Inizializzazione: $v_1(j) = \\pi_j\\, b_j(o_1)$",
+        "Ricorsione: $v_t(j) = \\max_i v_{t-1}(i)\\, a_{ij}\\, b_j(o_t)$ con backpointer",
+        "Terminazione: si prende la cella migliore dell'ultima colonna",
+        "Backtrace: si seguono i backpointer fino all'inizio"
+      ],
+      "spiegazione": "Ogni cella tiene solo il miglior cammino che la raggiunge: un cammino non ottimo in una cella non può diventarlo dopo."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Spiega come funziona un HMM per il POS tagging e come si decodifica con Viterbi.",
+      "risposta": "I tag sono stati nascosti, le parole osservazioni. L'HMM ha stati Q, transizioni A (P(tag | tag precedente)), emissioni B (P(parola | tag)) e distribuzione iniziale π, stimate per MLE contando su un corpus taggato. Assume Markov (il tag dipende solo dal precedente) e output independence (la parola dipende solo dal suo tag). Il decoding cerca argmax P(t | w); con Bayes si toglie P(w) e resta $\\prod_i P(w_i \\mid t_i) P(t_i \\mid t_{i-1})$. Viterbi è programmazione dinamica su un reticolo stati × tempo: $v_t(j) = \\max_i v_{t-1}(i) a_{ij} b_j(o_t)$, con un backpointer per cella; alla fine si prende la cella migliore e si fa il backtrace. Costa O(L·N²) invece di O(N^L).",
+      "punti": [
+        "Stati nascosti = tag, osservazioni = parole",
+        "Q, A, B, π stimati per MLE",
+        "Assunzioni di Markov e output independence",
+        "Decoding con Bayes",
+        "Ricorsione di Viterbi, backpointer, O(L·N²)"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Perché per la NER si preferisce un CRF a un HMM, e come funziona un linear-chain CRF?",
+      "risposta": "Nella NER dominano parole sconosciute, per cui P(parola | tag) non è mai stata contata; gli indizi utili (maiuscole, forma della parola, prefissi e suffissi, parole vicine come Mr. o Inc., gazetteer) in un modello generativo vanno forzati dentro A o B. Il CRF è discriminativo: è un modello log-lineare che calcola P(Y | X) su tutta la sequenza, $\\exp(\\sum_k w_k F_k(X, Y))$ normalizzato su tutte le sequenze possibili. Le feature globali $F_k$ sono somme di feature locali $f_k(y_{i-1}, y_i, X, i)$; nel linear-chain dipendono solo dal tag precedente, e questo permette Viterbi. Le feature si generano da template scelti dal progettista; i pesi si imparano con SGD e regolarizzazione, come nella regressione logistica.",
+      "punti": [
+        "Parole sconosciute e indizi non esprimibili nell'HMM",
+        "CRF discriminativo e log-lineare su tutta la sequenza",
+        "Feature globali come somma di feature locali",
+        "Linear-chain: dipendenza da y_{i-1}, quindi Viterbi",
+        "Template, word shape, gazetteer; training con SGD"
+      ]
+    }
+  ]
+}

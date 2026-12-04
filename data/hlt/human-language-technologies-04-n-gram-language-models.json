@@ -1,0 +1,239 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "04 - N-gram Language Models",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Corpus: <s> I am Sam </s> · <s> Sam I am </s> · <s> I do not like green eggs and ham </s>. Quanto vale la stima MLE di $P(\\text{am} \\mid \\text{I})$?",
+      "opzioni": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "2/9"
+      ],
+      "corretta": "C",
+      "spiegazione": "I compare 3 volte come primo elemento di un bigramma ed è seguito 2 volte da am: 2/3."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con il bigramma addestrato sul corpus \"I am Sam\", quale frase è la più probabile?",
+      "opzioni": [
+        "<s> I am Sam </s> (1/9)",
+        "<s> Sam I am </s> (1/18)",
+        "<s> I am </s> (2/9)",
+        "<s> I do not like Sam </s> (1/27)"
+      ],
+      "corretta": "C",
+      "spiegazione": "P(<s> I am </s>) = 2/3 · 2/3 · 1/2 = 2/9, anche se non è nel corpus: il bigramma ricombina bigrammi visti. La frase con like Sam ha probabilità 0, perché il bigramma like Sam non è mai stato visto."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "La frase <s> I am Sam </s> ha probabilità 1/9 secondo il bigramma (N = 4 contando </s>). Qual è la perplexity?",
+      "opzioni": [
+        "9",
+        "$\\sqrt{3} \\approx 1.73$",
+        "$9^{1/5} \\approx 1.55$",
+        "1/9"
+      ],
+      "corretta": "B",
+      "spiegazione": "$PP = (1/9)^{-1/4} = 9^{1/4} = \\sqrt{3}$. N conta </s> ma non <s>."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Ogni bigramma ha probabilità circa 0.01. Dopo quante parole il prodotto delle probabilità va in underflow sotto $10^{-308}$?",
+      "opzioni": [
+        "Circa 31",
+        "Circa 77",
+        "Circa 154",
+        "Circa 308"
+      ],
+      "corretta": "C",
+      "spiegazione": "$0.01^n = 10^{-2n} < 10^{-308}$ per n > 154. In log-spazio la somma è solo $-4.605 \\cdot n$, un numero normale: per questo si usano le log-probabilità."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Un collega confronta bigramma, trigramma e 4-gram calcolando la perplexity sul test set e tiene il migliore. Cosa c'è di sbagliato?",
+      "opzioni": [
+        "Niente, è la procedura standard",
+        "Usa il test set per scelte di sviluppo: andava usato il development set",
+        "Avrebbe dovuto usare l'accuracy invece della perplexity",
+        "Il 4-gram non si può valutare con la perplexity"
+      ],
+      "corretta": "B",
+      "spiegazione": "I confronti fra varianti si fanno sul dev set; il test set si usa una sola volta alla fine, altrimenti la stima non è più imparziale."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Un unigramma è addestrato su 100 cifre: 91 zeri e una ciascuna delle cifre 1–9. Qual è la perplexity sul test set 1 2 3 4 5 6 7 8 9?",
+      "opzioni": [
+        "1.10",
+        "9",
+        "10",
+        "100"
+      ],
+      "corretta": "D",
+      "spiegazione": "Ogni cifra ha P = 0.01, quindi $PP = (0.01^9)^{-1/9} = 100$. Su dieci zeri invece $PP = 1/0.91 \\approx 1.10$: la perplexity misura la sorpresa media per parola."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Unigramma con intervalli in quest'ordine: the 0.5, a 0.3, cat 0.15, </s> 0.05. Quale parola esce con il numero casuale 0.62?",
+      "opzioni": [
+        "the",
+        "a",
+        "cat",
+        "</s>"
+      ],
+      "corretta": "B",
+      "spiegazione": "Intervalli cumulati: the [0, 0.5), a [0.5, 0.8), cat [0.8, 0.95), </s> [0.95, 1). 0.62 cade in a."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Un modello può avere perplexity minore di 1 su un test set.",
+      "risposta": false,
+      "spiegazione": "La perplexity è l'inverso di una media geometrica di probabilità ≤ 1, quindi è sempre ≥ 1 (= 1 solo se predice ogni parola con certezza)."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "La perplexity di un modello può superare il branching factor del linguaggio.",
+      "risposta": true,
+      "spiegazione": "Se il modello concentra la massa sulle parole sbagliate è più sorpreso del modello uniforme: es. P(blue) = 0.8 su un test set quasi tutto red dà PP ≈ 6.6 con branching factor 3."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Con un tokenizzatore BPE non esistono token sconosciuti, quindi un bigramma su token BPE non assegna mai probabilità zero a un test set.",
+      "risposta": false,
+      "spiegazione": "Gli zeri riguardano le sequenze, non i token: due token noti possono formare un bigramma mai visto, che con l'MLE ha probabilità 0. Lo smoothing serve anche con BPE."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Nel calcolo della perplexity, N conta il simbolo </s> ma non <s>.",
+      "risposta": true,
+      "spiegazione": "</s> viene predetto dal modello e contribuisce alla probabilità; <s> è solo contesto e non viene mai predetto."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Stima MLE del bigramma: $P(w_n \\mid w_{n-1}) = \\dfrac{C(w_{n-1}w_n)}{C(w_{n-1})}$: si divide il conteggio del bigramma per il conteggio della parola [[precedente|contesto]]. Il rapporto si chiama frequenza [[relativa]].",
+      "spiegazione": "Si conta il bigramma e lo si divide per il conteggio del contesto, così le probabilità sommano a 1."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La perplexity è $PP(W) = P(w_1 \\dots w_N)^{-1/N}$, cioè la media [[geometrica]] delle probabilità inverse, ed è l'esponenziale (in base 2) della [[cross-entropia|cross entropia|crossentropia]] per parola.",
+      "distrattori": [
+        "aritmetica",
+        "armonica",
+        "accuracy",
+        "varianza"
+      ],
+      "spiegazione": "Minimizzare la perplexity equivale a massimizzare la probabilità del test set."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Per un modello a trigrammi si aggiungono [[due|2]] simboli <s> all'inizio di ogni frase, mentre il simbolo [[</s>]] rende il modello una vera distribuzione sulle frasi.",
+      "spiegazione": "Il trigramma condiziona sulle 2 parole precedenti, quindi la prima parola ha bisogno di due simboli di contesto. Senza </s> la massa totale sarebbe infinita."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "L'assunzione di [[Markov]] approssima $P(w_n \\mid w_{1:n-1})$ con $P(w_n \\mid w_{n-N+1:n-1})$: un N-gram è una catena di ordine [[N-1|N−1]].",
+      "spiegazione": "Un bigramma guarda solo la parola precedente (ordine 1), un trigramma le ultime due (ordine 2)."
+    },
+    {
+      "tipo": "errore",
+      "testo": "La stima MLE {{minimizza|massimizza}} la verosimiglianza del training set, e proprio per questo assegna probabilità zero agli n-gram mai visti.",
+      "spiegazione": "MLE = Maximum Likelihood Estimation: rende i dati di training il più probabili possibile, e quindi fa overfitting."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Una perplexity più alta indica un modello {{migliore|peggiore}}, perché il modello è più sorpreso dal test set.",
+      "spiegazione": "Più bassa è la perplexity, più alta è la probabilità assegnata al test set, quindi migliore è il modello."
+    },
+    {
+      "tipo": "errore",
+      "testo": "La valutazione {{intrinseca|estrinseca}} misura quanto un language model migliora un'applicazione reale, come lo speech recognition.",
+      "spiegazione": "Estrinseca = in vivo, nell'applicazione; intrinseca = qualità del modello in sé, es. perplexity."
+    },
+    {
+      "tipo": "errore",
+      "testo": "I campioni da 4-gram su Shakespeare sono quasi copiati dal corpus perché la sparsità causa {{underfitting|overfitting}}: quasi ogni contesto compare una volta sola.",
+      "spiegazione": "Con V = 29.066 i 4-gram possibili sono circa $7 \\cdot 10^{17}$: ogni contesto ha di solito una sola continuazione e il modello ricopia il testo."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni concetto alla sua descrizione",
+      "coppie": [
+        [
+          "Chain rule",
+          "Fattorizzazione esatta della congiunta in condizionate"
+        ],
+        [
+          "Markov",
+          "Si condiziona solo sulle ultime N−1 parole"
+        ],
+        [
+          "MLE",
+          "Conteggio dell'n-gram diviso conteggio del contesto"
+        ],
+        [
+          "Perplexity",
+          "Inverso della probabilità del test set, normalizzato per parola"
+        ],
+        [
+          "Smoothing",
+          "Sposta massa di probabilità verso n-gram mai visti"
+        ],
+        [
+          "Dev set",
+          "Insieme per confrontare varianti e iperparametri"
+        ]
+      ],
+      "spiegazione": "Questi sono i sei pilastri della lezione: modello, approssimazione, stima, valutazione, rimedio agli zeri e protocollo sperimentale."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi per generare una frase con un bigramma",
+      "passi": [
+        "Parti dal simbolo <s>",
+        "Ordina le possibili parole successive e assegna a ciascuna un intervallo proporzionale a P(w | precedente)",
+        "Estrai un numero casuale uniforme in [0, 1)",
+        "Scegli la parola nel cui intervallo cade il numero",
+        "Ripeti dalla nuova parola finché esce </s>"
+      ],
+      "spiegazione": "È il sampling tramite CDF: ogni parola esce con frequenza proporzionale alla sua probabilità."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi per calcolare la perplexity di un bigramma su un test set",
+      "passi": [
+        "Aggiungi <s> e </s> a ogni frase e concatena il test set",
+        "Calcola $P(w_i \\mid w_{i-1})$ per ogni bigramma",
+        "Somma le log-probabilità (o moltiplica le probabilità)",
+        "Conta N includendo </s> ma non <s>",
+        "Calcola $PP = P(W)^{-1/N}$"
+      ],
+      "spiegazione": "Se una qualsiasi probabilità è 0, la perplexity non è definita: serve lo smoothing."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Definisci la perplexity, spiega perché si normalizza per N e interpretala come weighted average branching factor.",
+      "risposta": "La perplexity di un modello su un test set W è $PP(W) = P(w_1 \\dots w_N)^{-1/N}$, l'inverso della probabilità del test set normalizzato per numero di parole, cioè la media geometrica delle probabilità condizionate inverse; equivale a $2^{H(W)}$, con H la cross-entropia per parola. Si normalizza per N perché la probabilità diminuisce con la lunghezza del testo. Più bassa è, meglio è. N conta </s> ma non <s>; con una probabilità 0 non è definita; si confrontano solo modelli con lo stesso vocabolario sullo stesso test set. Come branching factor pesato: un modello uniforme su 3 parole ha PP = 3, uguale al branching factor; un modello che concentra la massa sulle parole giuste scende sotto (es. 1.89), uno che la mette sulle parole sbagliate può superarlo.",
+      "punti": [
+        "Formula $P(W)^{-1/N}$ e media geometrica delle inverse",
+        "Normalizzazione per lunghezza, più bassa = migliore",
+        "Legame con la cross-entropia",
+        "Convenzione su N e problema degli zeri",
+        "Branching factor pesato: uniforme = BF, può essere sotto o sopra"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Che cos'è il problema degli zeri negli n-gram, perché peggiora aumentando N e perché non scompare con BPE?",
+      "risposta": "Con l'MLE ogni n-gram mai visto nel training ha probabilità 0; basta un fattore zero perché l'intera frase abbia probabilità 0 e la perplexity del test set non sia definita, anche per sequenze perfettamente plausibili (ruby slippers, spend lunch). Aumentando N gli n-gram possibili crescono come $V^N$, mentre un corpus di N token ne contiene al massimo circa N: per Shakespeare i bigrammi visti sono circa lo 0.1% dei possibili, e quasi ogni contesto di un 4-gram compare una sola volta, quindi il modello ricopia il corpus (overfitting). Con BPE non ci sono token sconosciuti, ma gli zeri riguardano le sequenze: due token noti possono non comparire mai insieme. La soluzione è lo smoothing, che toglie massa agli eventi visti per darla a quelli non visti.",
+      "punti": [
+        "MLE: n-gram non visto = probabilità 0",
+        "Un fattore zero annulla la frase, perplexity non definita",
+        "Sparsità: $V^N$ possibili contro ~N osservati",
+        "Ordine alto = overfitting, il modello copia il corpus",
+        "Zeri ≠ OOV, servono anche con BPE: smoothing"
+      ]
+    }
+  ]
+}

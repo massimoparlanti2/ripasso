@@ -1,0 +1,244 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "10 - Vector Semantics",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Come si classifica la coppia (coffee, cup)?",
+      "opzioni": [
+        "Sinonimi",
+        "Parole simili",
+        "Parole correlate (related)",
+        "Antonimi"
+      ],
+      "corretta": "C",
+      "spiegazione": "Non sono simili, ma sono legate: beviamo il caffè dalla tazza. cat/dog sono simili, couch/sofa sinonimi, hot/cold antonimi."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Mini-corpus, finestra ±2: cat = [5, 1, 1, 1] e dog = [3, 1, 1, 1] sui contesti (the, sat, ate, chased). Quanto vale il coseno?",
+      "opzioni": [
+        "0.75",
+        "0.86",
+        "0.98",
+        "1.00"
+      ],
+      "corretta": "C",
+      "spiegazione": "Dot 15 + 1 + 1 + 1 = 18; lunghezze √28 ≈ 5.29 e √12 ≈ 3.46; 18/18.33 ≈ 0.98. Gatti e cani compaiono in contesti simili."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "cherry = [1, 0, 1], strawberry = [0, 0, 2], information = [1, 1, 0] su (a, computer, pie). Quali sono dot(cherry, strawberry) e cos(cherry, strawberry)?",
+      "opzioni": [
+        "2 e 0.5",
+        "2 e 0.707",
+        "1 e 0.707",
+        "2 e 1.0"
+      ],
+      "corretta": "B",
+      "spiegazione": "Dot = 1·0 + 0·0 + 1·2 = 2; lunghezze √2 e 2; cos = 2/(2√2) ≈ 0.707. Il dot product premia strawberry per il vettore più lungo, il coseno guarda solo la direzione."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con tf = 1 + log10 count, quanto vale il tf di una parola che compare 1.000 volte in un documento?",
+      "opzioni": [
+        "1000",
+        "3",
+        "4",
+        "10"
+      ],
+      "corretta": "C",
+      "spiegazione": "1 + log10 1000 = 1 + 3 = 4. Ogni fattore 10 nel conteggio aggiunge 1 al peso: 100 occorrenze non valgono 100 volte una."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Shakespeare, N = 37 opere: battle compare in 21 opere, good in tutte e 37. Quali sono i loro idf?",
+      "opzioni": [
+        "0.246 e 0",
+        "0.567 e 1",
+        "1.57 e 0.012",
+        "0.246 e 1.57"
+      ],
+      "corretta": "A",
+      "spiegazione": "idf = log10(37/21) ≈ 0.246 e log10(37/37) = 0: good, presente ovunque, non distingue i documenti."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "battle compare 7 volte in Julius Caesar, idf = 0.246. Qual è il suo tf-idf?",
+      "opzioni": [
+        "1.72",
+        "0.246",
+        "0.454",
+        "0.207"
+      ],
+      "corretta": "C",
+      "spiegazione": "tf = 1 + log10 7 ≈ 1.845; tf-idf = 1.845 × 0.246 ≈ 0.454."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Conteggi: count(cherry, pie) = 442, totale riga cherry = 486, totale colonna pie = 512, N = 11.716. Quanto vale PPMI(cherry, pie)?",
+      "opzioni": [
+        "0.91",
+        "4.38",
+        "20.81",
+        "−4.38"
+      ],
+      "corretta": "B",
+      "spiegazione": "$\\log_2 \\frac{442 \\cdot 11716}{486 \\cdot 512} = \\log_2 20.81 \\approx 4.38$: cherry e pie co-occorrono circa 21 volte più del caso."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "PMI(digital, pie) ≈ −4.91. Quanto vale la sua PPMI e perché?",
+      "opzioni": [
+        "−4.91: si tiene il valore",
+        "4.91: si prende il valore assoluto",
+        "0: i valori negativi sono inaffidabili senza un corpus enorme",
+        "Non definita, perché il log è negativo"
+      ],
+      "corretta": "C",
+      "spiegazione": "PPMI = max(PMI, 0). Distinguere una co-occorrenza un po' meno probabile del caso richiede conteggi che la maggior parte delle coppie non ha."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Query sweet love sui documenti Doc 1 (sweet sweet nurse love) e Doc 2 (sweet sorrow), con tf-idf e coseno. Quale documento viene prima?",
+      "opzioni": [
+        "Doc 2, perché sorrow ha idf alto",
+        "Doc 1, perché contiene entrambe le parole e love pesa più di sweet",
+        "Pari merito, entrambi contengono sweet",
+        "Doc 2, perché è più corto"
+      ],
+      "corretta": "B",
+      "spiegazione": "cos(q, Doc 1) ≈ 0.747, cos(q, Doc 2) ≈ 0.078. love (df 2, idf 0.301) pesa più di sweet (df 3, idf 0.125)."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Il coseno è invariante alla scala: cos(cv, w) = cos(v, w) per ogni c > 0.",
+      "risposta": true,
+      "spiegazione": "Numeratore e denominatore si moltiplicano entrambi per c. Il dot product invece no: dot(cv, w) = c · dot(v, w), e favorisce le parole frequenti."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Con vettori di conteggi grezzi il coseno può essere negativo.",
+      "risposta": false,
+      "spiegazione": "I conteggi sono non negativi, quindi il coseno va da 0 (nessun contesto in comune) a 1. −1 è possibile solo con vettori che hanno componenti negative."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "PPMI(information, data) è minore di PPMI(information, result), anche se information co-occorre 3982 volte con data e solo 378 con result.",
+      "risposta": true,
+      "spiegazione": "data è un contesto molto frequente: il caso prevede già circa 3730 co-occorrenze, quindi il rapporto è solo 1.07 (PMI 0.09). Per result il rapporto è 1.22 (PMI 0.28)."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Gli embedding statici assegnano un vettore diverso a ogni occorrenza di una parola.",
+      "risposta": false,
+      "spiegazione": "Statici: un vettore per parola (word2vec, conteggi). Contestuali (BERT): un vettore per occorrenza."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "L'ipotesi [[distribuzionale]] dice che parole che compaiono in [[contesti simili|contesti|ambienti simili]] tendono ad avere significati simili.",
+      "spiegazione": "Joos (1950), Harris (1954), Firth (1957). Esempio: ongchoi compare con rice, garlic e delicious come spinach."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Per tf-idf si usa il logaritmo in base [[10|dieci]], per la PMI il logaritmo in base [[2|due]].",
+      "spiegazione": "tf = 1 + log10 count, idf = log10(N/df); PMI = log2 P(w,c)/(P(w)P(c)), misurata in bit."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nella matrice termine-documento un documento è una [[colonna]], mentre nella matrice parola-contesto una parola è una [[riga]].",
+      "distrattori": [
+        "diagonale",
+        "cella"
+      ],
+      "spiegazione": "Le stesse matrici servono a due scopi: il significato di una parola (riga) e il contenuto di un documento (colonna)."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Per ridurre la PMI dei contesti rari si eleva il conteggio di ogni contesto alla potenza α = [[0.75|0,75|3/4]], oppure si usa lo smoothing [[add-k]] dei conteggi.",
+      "spiegazione": "Con α = 0.75, P(b) = 0.01 diventa 0.03: il contesto raro ha una probabilità più alta e quindi una PMI più bassa."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Il dot product tra due vettori di conteggi favorisce le parole {{rare|frequenti}}, perché hanno vettori più lunghi.",
+      "spiegazione": "Le parole frequenti co-occorrono con più parole e con conteggi più alti: il coseno normalizza per la lunghezza."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Una parola che compare in tutti i documenti della collezione ha idf {{massimo|zero}}.",
+      "spiegazione": "idf = log10(N/N) = log10 1 = 0: la parola non aiuta a distinguere i documenti (good e sweet in Shakespeare)."
+    },
+    {
+      "tipo": "errore",
+      "testo": "La PMI è distorta verso gli eventi {{frequenti|rari}}: una sola co-occorrenza di due parole viste una volta può dare PMI ≈ 19.9.",
+      "spiegazione": "Con N = 10^6, P(w,c) = P(w) = P(c) = 10^-6 → PMI = log2 10^6 ≈ 19.9, molto sopra il 5.51 di strawberry-sugar."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Per confrontare i punteggi di Osgood (valence, arousal, dominance), tutti positivi e in un range stretto, la misura più informativa è {{il coseno|la distanza euclidea}}.",
+      "spiegazione": "Tutti i vettori puntano circa nella stessa direzione (coseni tra 0.85 e 1); conta la posizione, come la bassa valence di heartbreak. Il coseno va bene per i conteggi."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni pesatura al problema che risolve",
+      "coppie": [
+        [
+          "tf (con log)",
+          "100 occorrenze non rendono una parola 100 volte più rilevante"
+        ],
+        [
+          "idf",
+          "Una parola presente in ogni documento non distingue nulla"
+        ],
+        [
+          "PMI",
+          "the co-occorre con tutto: la frequenza non è associazione"
+        ],
+        [
+          "PPMI",
+          "I valori negativi sono inaffidabili e log 0 = −∞"
+        ],
+        [
+          "α = 0.75",
+          "Un contesto raro visto una volta ha PMI troppo alta"
+        ]
+      ],
+      "spiegazione": "Ogni passo corregge il problema del precedente: per i documenti si arriva a tf-idf, per le parole a PPMI con α = 0.75."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina la ricetta per misurare la similarità tra due parole",
+      "passi": [
+        "Scegli una finestra di contesto (es. ±4 parole)",
+        "Riempi la matrice parola-contesto contando le co-occorrenze",
+        "Pesa i conteggi con PPMI (α = 0.75)",
+        "Confronta le righe delle due parole con il coseno"
+      ],
+      "spiegazione": "Per i documenti: matrice termine-documento, tf-idf, coseno tra colonne. Stessa ricetta, contesto diverso."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Spiega tf-idf e il suo uso nell'information retrieval.",
+      "risposta": "Un documento si rappresenta come vettore di conteggi delle sue parole (bag of words) in una matrice termine-documento, dove ogni documento è una colonna. I conteggi grezzi sono dominati dalle parole frequenti presenti ovunque: in Shakespeare good fa sembrare simili commedie e tragedie. tf-idf pesa ogni termine come prodotto di due fattori: tf = 1 + log10 count (0 se assente), che cresce lentamente perché 100 occorrenze non valgono 100 volte una, e idf = log10(N/df), alto per termini presenti in pochi documenti e 0 per termini presenti in tutti. Nell'IR la query è un vettore nello stesso spazio, pesato allo stesso modo, e i documenti si ordinano per coseno con la query.",
+      "punti": [
+        "Matrice termine-documento, documento = colonna",
+        "Problema delle parole frequenti ovunque",
+        "tf con log",
+        "idf = log(N/df), 0 se in tutti",
+        "Query come vettore e ranking per coseno"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Perché si usa la PPMI invece dei conteggi grezzi nella matrice parola-contesto, e quali sono i suoi limiti?",
+      "risposta": "I conteggi grezzi misurano la frequenza, non l'associazione: parole come the co-occorrono con tutto. La PMI confronta la probabilità congiunta osservata P(w,c) con quella attesa se w e c fossero indipendenti, P(w)P(c): log2 del rapporto, 0 se come il caso, positivo se più spesso. I valori negativi sono inaffidabili senza corpus enormi e gli zeri darebbero −∞, quindi la PPMI li porta a 0. Così parole frequenti come information e data hanno PMI bassa nonostante i conteggi enormi, mentre cherry è fortemente associata a pie. Limite: la PMI è distorta verso gli eventi rari (una co-occorrenza singola può dare PMI altissima); si corregge con P_α(c), conteggi elevati a 0.75, oppure con add-k smoothing. Le parole si confrontano poi con il coseno delle righe PPMI.",
+      "punti": [
+        "Frequenza ≠ associazione",
+        "Formula della PMI",
+        "PPMI: negativi e zeri a 0",
+        "Esempi information-data e cherry-pie",
+        "Bias verso eventi rari: α = 0.75 o add-k"
+      ]
+    }
+  ]
+}

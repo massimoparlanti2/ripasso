@@ -1,0 +1,242 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "06 - Logistic Regression",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Quanto vale $\\sigma(\\ln 3)$?",
+      "opzioni": [
+        "1/4",
+        "1/2",
+        "3/4",
+        "3"
+      ],
+      "corretta": "C",
+      "spiegazione": "$\\sigma(\\ln 3) = 1/(1 + e^{-\\ln 3}) = 1/(1 + 1/3) = 3/4$. Di conseguenza $\\sigma(-\\ln 3) = 1/4 = 1 - 3/4$."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Qual è il logit di p = 0.8?",
+      "opzioni": [
+        "$\\ln 0.8 \\approx -0.22$",
+        "$\\ln 4 \\approx 1.39$",
+        "$\\ln 1.25 \\approx 0.22$",
+        "0.8"
+      ],
+      "corretta": "B",
+      "spiegazione": "logit(p) = ln(p/(1−p)) = ln(0.8/0.2) = ln 4. È il log delle odds, e serve z = ln 9 ≈ 2.20 per arrivare a P = 0.9."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Recensione di esempio: z = 0.83 e P(+|x) = 0.70. Se la recensione contenesse anche un punto esclamativo (x5 = 1, peso w5 = 2.0), quanto diventerebbe P(+|x)?",
+      "opzioni": [
+        "0.72",
+        "0.83",
+        "0.94",
+        "0.99"
+      ],
+      "corretta": "C",
+      "spiegazione": "z cresce di w5 · 1 = 2.0: z = 2.83 e σ(2.83) ≈ 0.94."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nella stessa recensione (z = 0.83), cosa succede se c'è una parola del lessico negativo in più (w2 = −5.0)?",
+      "opzioni": [
+        "z = −4.17, P ≈ 0.015: diventa negativa",
+        "z = −0.17, P ≈ 0.46: diventa negativa",
+        "z = 0.33, P ≈ 0.58: resta positiva",
+        "z = 5.83, P ≈ 0.997: resta positiva"
+      ],
+      "corretta": "A",
+      "spiegazione": "z diminuisce di 5: 0.83 − 5 = −4.17, σ(−4.17) ≈ 0.015. Una parola negativa pesa quanto due positive."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "X = [[3, 2], [1, 4], [0, 0]], w = [1, −1], b = 0.5. Quali decisioni produce $\\hat{\\mathbf{y}} = \\sigma(\\mathbf{X}\\mathbf{w} + \\mathbf{b})$?",
+      "opzioni": [
+        "[1, 0, 0]",
+        "[1, 0, 1]",
+        "[1, 1, 1]",
+        "[0, 0, 1]"
+      ],
+      "corretta": "B",
+      "spiegazione": "Xw + b = [1.5, −2.5, 0.5] → ŷ ≈ [0.82, 0.08, 0.62] → [1, 0, 1]. Il terzo esempio, senza feature, è deciso dal solo bias."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Mini-batch con etichette (1, 1, 0) e previsioni ŷ = (0.9, 0.5, 0.1). Qual è il costo (log naturale)?",
+      "opzioni": [
+        "0.105",
+        "0.301",
+        "0.903",
+        "0.693"
+      ],
+      "corretta": "B",
+      "spiegazione": "Loss: −ln 0.9 ≈ 0.105, −ln 0.5 ≈ 0.693, −ln(1 − 0.1) ≈ 0.105. Il costo del mini-batch è la media: 0.903/3 ≈ 0.301."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Passo di gradiente su un esempio negativo: y = 0, x = [2, 5], w1 = w2 = b = 0, η = 0.1. Quali sono i nuovi parametri [w1, w2, b]?",
+      "opzioni": [
+        "[0.1, 0.25, 0.05]",
+        "[−0.1, −0.25, −0.05]",
+        "[−1.0, −2.5, −0.5]",
+        "[0.2, 0.5, 0.1]"
+      ],
+      "corretta": "B",
+      "spiegazione": "ŷ = σ(0) = 0.5, ŷ − y = 0.5. Gradiente = [1.0, 2.5, 0.5]; θ = 0 − 0.1 · gradiente = [−0.1, −0.25, −0.05]. w2 diventa negativo, come previsto."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Naive Bayes con add-one: |V| = 20, le recensioni negative contengono 14 parole. La parola fun compare 0 volte nelle negative. Quanto vale P(fun | −)?",
+      "opzioni": [
+        "0",
+        "1/14",
+        "1/34",
+        "1/20"
+      ],
+      "corretta": "C",
+      "spiegazione": "(count + 1)/(totale parole della classe + |V|) = (0 + 1)/(14 + 20) = 1/34. Senza smoothing sarebbe 0 e annullerebbe tutto il prodotto."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Naive Bayes è un classificatore discriminativo, perché modella direttamente P(c | d).",
+      "risposta": false,
+      "spiegazione": "Naive Bayes è generativo: modella P(c) e P(d | c), cioè come ogni classe genera i documenti. La regressione logistica è discriminativa e modella P(c | d)."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Il punteggio z = w · x + b è sempre compreso tra 0 e 1.",
+      "risposta": false,
+      "spiegazione": "z va da −∞ a +∞, perché i pesi sono reali. Solo σ(z) sta in (0, 1)."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "La loss della regressione logistica è convessa, quindi la discesa del gradiente trova lo stesso minimo da qualunque punto di partenza.",
+      "risposta": true,
+      "spiegazione": "Ha al massimo un minimo. Le reti neurali multistrato hanno invece una loss non convessa, con minimi locali."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Con lo SGD, un passo che migliora la loss sull'esempio corrente può peggiorarla su altri esempi.",
+      "risposta": true,
+      "spiegazione": "Ogni passo stocastico ottimizza un solo esempio: i movimenti sono a scatti e si compensano in media su molti esempi o con i mini-batch."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La sigmoide è $\\sigma(z) = \\dfrac{1}{1 + e^{-z}}$; per la proprietà $1 - \\sigma(z) = \\sigma(-z)$, la probabilità della classe 0 è la sigmoide di [[-z|−z|meno z]]. L'inversa della sigmoide si chiama [[logit]].",
+      "spiegazione": "Quindi P(y = 0 | x) = σ(−z). Il logit ln(p/(1−p)) è la log-odds."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Per la regressione logistica la derivata della cross-entropy rispetto a $w_j$ è l'errore $(\\hat{y} - y)$ moltiplicato per l'[[input|feature|x_j]] $x_j$; rispetto al bias è il solo [[errore|ŷ - y]].",
+      "spiegazione": "L'errore della previsione per il valore dell'input: se ŷ ≈ y il gradiente si annulla."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La soglia di decisione standard è [[0.5|0,5]]: si sceglie la classe 1 se $\\hat{y}$ la supera. Il valore $\\hat{y} = \\sigma(0)$ vale [[0.5|0,5]].",
+      "spiegazione": "z = 0 corrisponde a odds 1:1, cioè probabilità 0.5."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Naive Bayes fa due assunzioni: [[bag of words|bag-of-words]] (la posizione non conta) e [[indipendenza|indipendenza condizionale]] delle parole data la classe.",
+      "spiegazione": "Così la likelihood è un prodotto, e in log-spazio una somma: il classificatore è lineare."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Il logit è il logaritmo della {{probabilità|odds}} p/(1 − p), ed è l'inversa della sigmoide.",
+      "spiegazione": "logit(p) = ln(p/(1 − p)): il rapporto p/(1 − p) sono le odds, quindi z si legge come log-odds."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nell'aggiornamento della discesa del gradiente si {{somma|sottrae}} η volte il gradiente ai parametri.",
+      "spiegazione": "θ ← θ − η ∇L: ci si muove nella direzione opposta al gradiente, dove la loss scende."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Per la regressione logistica i pesi si inizializzano a {{piccoli valori casuali|0}}, mentre per le reti neurali si usano piccoli valori casuali.",
+      "spiegazione": "Con una loss convessa partire da 0 va bene; nelle reti neurali i pesi casuali rompono la simmetria."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Se y = 1 e $\\hat{y} \\to 0$, la cross-entropy loss tende a {{0|infinito}}.",
+      "spiegazione": "−log ŷ cresce senza limite: un errore sicuro è penalizzato fortemente."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni componente del classificatore probabilistico al suo strumento nella regressione logistica",
+      "coppie": [
+        [
+          "Rappresentazione",
+          "Vettore di feature [x1, …, xn]"
+        ],
+        [
+          "Funzione di classificazione",
+          "Sigmoide (o softmax con più classi)"
+        ],
+        [
+          "Funzione obiettivo",
+          "Cross-entropy loss"
+        ],
+        [
+          "Ottimizzazione",
+          "Stochastic gradient descent"
+        ]
+      ],
+      "spiegazione": "Il training impara w e b; al test si calcola P(y | x) e si sceglie l'etichetta più probabile."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni variante della discesa del gradiente alla sua descrizione",
+      "coppie": [
+        [
+          "Stocastico",
+          "Un esempio casuale per passo, movimenti a scatti"
+        ],
+        [
+          "Batch",
+          "Tutto il dataset per passo, direzione ottima ma costosa"
+        ],
+        [
+          "Mini-batch",
+          "Gruppi di m esempi, vettorizzati e in parallelo"
+        ]
+      ],
+      "spiegazione": "m = 1 è lo SGD, m = dimensione del dataset è il batch; il costo di un mini-batch è la media delle loss."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passaggi della derivazione della cross-entropy loss",
+      "passi": [
+        "Scrivi la Bernoulli $p(y \\mid x) = \\hat{y}^y (1 - \\hat{y})^{1-y}$",
+        "Prendi il logaritmo: $y \\log \\hat{y} + (1 - y)\\log(1 - \\hat{y})$",
+        "Cambia segno per ottenere una loss da minimizzare",
+        "Sostituisci $\\hat{y} = \\sigma(\\mathbf{w}\\cdot\\mathbf{x} + b)$"
+      ],
+      "spiegazione": "Massima verosimiglianza condizionata → log-likelihood → negative log-likelihood = cross-entropy loss."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Deriva la cross-entropy loss della regressione logistica a partire dalla massima verosimiglianza condizionata.",
+      "risposta": "Si vogliono w e b che massimizzano la probabilità delle etichette vere date le osservazioni. Con due classi l'etichetta è una Bernoulli: P(y = 1 | x) = ŷ e P(y = 0 | x) = 1 − ŷ, che si scrivono insieme come $p(y \\mid x) = \\hat{y}^y (1 - \\hat{y})^{1-y}$ (l'esponente y spegne un fattore). Si prende il log, che è crescente e trasforma potenze in prodotti: $\\log p(y \\mid x) = y \\log \\hat{y} + (1 - y)\\log(1 - \\hat{y})$. Per avere una quantità da minimizzare si cambia segno: $L_{CE} = -[y \\log \\hat{y} + (1 - y)\\log(1 - \\hat{y})]$, con $\\hat{y} = \\sigma(\\mathbf{w}\\cdot\\mathbf{x} + b)$. È la negative log-likelihood, cioè la cross-entropia tra y e ŷ: vale 0 per una previsione perfetta e tende a infinito per un errore sicuro.",
+      "punti": [
+        "Massima verosimiglianza condizionata",
+        "Bernoulli in una formula sola",
+        "Log-likelihood",
+        "Segno meno: negative log-likelihood",
+        "Comportamento da 0 a infinito"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Confronta Naive Bayes e regressione logistica.",
+      "risposta": "Naive Bayes è generativo: modella il prior P(c) e la likelihood P(d | c) e sceglie argmax P(d | c) P(c). Assume bag of words e indipendenza delle parole data la classe, quindi la likelihood è un prodotto; in log-spazio diventa una somma lineare. Il training è un conteggio: P(c) = N_c/N_doc e P(w | c) con add-one smoothing per evitare gli zeri; è un language model a unigrammi per classe. La regressione logistica è discriminativa: modella direttamente P(c | d) = σ(w · x + b), impara un peso per feature che dice quanto aiuta a distinguere le classi, e si addestra minimizzando la cross-entropy con la discesa del gradiente. Entrambi sono classificatori lineari; i discriminativi sono spesso più accurati e più usati.",
+      "punti": [
+        "Generativo vs discriminativo",
+        "Assunzioni di Naive Bayes, training = contare, add-one",
+        "Regressione logistica: pesi, sigmoide, cross-entropy, SGD",
+        "Entrambi lineari; discriminativi spesso più accurati"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "05 - Smoothing and Entropy",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Corpus \"I am Sam\" con N = 17 token e vocabolario V = 12 (incluse </s> e la parola you, mai vista). Qual è la probabilità Laplace dell'unigramma you?",
+      "opzioni": [
+        "0",
+        "1/17",
+        "1/29",
+        "1/12"
+      ],
+      "corretta": "C",
+      "spiegazione": "Laplace: (c + 1)/(N + V) = (0 + 1)/(17 + 12) = 1/29. Con la MLE sarebbe 0."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Berkeley Restaurant Project: C(want) = 927, C(want to) = 608, V = 1446. Quanto vale P(to | want) con add-one?",
+      "opzioni": [
+        "0.66",
+        "0.39",
+        "0.26",
+        "0.0042"
+      ],
+      "corretta": "C",
+      "spiegazione": "(608 + 1)/(927 + 1446) = 609/2373 = 0.26, contro 0.66 senza smoothing: il bigramma più frequente perde più di metà della sua probabilità."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con add-one, chinese food (C = 82, C(chinese) = 158) ha discount d = 0.10, want to (C(want) = 927) ha d = 0.39. Perché chinese food è scontato molto di più?",
+      "opzioni": [
+        "Perché chinese food è un bigramma raro",
+        "Perché chinese è una parola rara: la sua riga riceve 1446 conteggi fittizi contro 158 reali",
+        "Perché V è più piccolo nella riga di chinese",
+        "Perché food è una parola funzionale"
+      ],
+      "corretta": "B",
+      "spiegazione": "Il fattore C(w_{n-1})/(C(w_{n-1}) + V) vale 0.39 per want ma solo 0.099 per chinese. Più grande è V, peggio è: add-one sposta troppa massa agli zeri."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nello smoothing add-k, cosa succede alle probabilità quando k diventa molto grande?",
+      "opzioni": [
+        "Tornano alla stima MLE",
+        "Tendono tutte a 1/V, la distribuzione uniforme",
+        "Tendono a 0",
+        "Diventano uguali a quelle di Laplace"
+      ],
+      "corretta": "B",
+      "spiegazione": "Per k → 0 si torna alla MLE, per k = 1 si ha Laplace, per k → ∞ i conteggi reali diventano trascurabili e ogni probabilità tende a 1/V. k si sceglie su un dev set."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Corpus \"I am Sam\" (N = 17): interpolazione di bigramma e unigramma con $\\lambda_1 = \\lambda_2 = 1/2$. Quanto vale P(Sam | am), sapendo P(Sam | am) = 1/2 e C(Sam) = 2?",
+      "opzioni": [
+        "0.50",
+        "0.31",
+        "0.15",
+        "0.06"
+      ],
+      "corretta": "B",
+      "spiegazione": "1/2 × 2/17 + 1/2 × 1/2 = 21/68 ≈ 0.31. La MLE dava 0.5, add-one 0.15: l'interpolazione toglie meno ai bigrammi visti."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Stupid backoff con λ = 0.4, trigramma, dopo il contesto Sam I. Il trigramma Sam I do non esiste, C(I do) = 1, C(I) = 3. Quanto vale S(do | Sam I)?",
+      "opzioni": [
+        "1/3",
+        "0.13",
+        "0.4",
+        "0.019"
+      ],
+      "corretta": "B",
+      "spiegazione": "Si scende al bigramma moltiplicando per λ: 0.4 × 1/3 ≈ 0.13. Se mancasse anche il bigramma si scenderebbe all'unigramma con 0.4 × 0.4."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quattro cavalli vincono con probabilità 1/2, 1/4, 1/8, 1/8. Qual è l'entropia del vincitore?",
+      "opzioni": [
+        "2 bit",
+        "1.75 bit",
+        "1.5 bit",
+        "3 bit"
+      ],
+      "corretta": "B",
+      "spiegazione": "H = 1/2·1 + 1/4·2 + 2·1/8·3 = 1.75 bit. Il codice 0, 10, 110, 111 la raggiunge; il codice fisso da 2 bit è peggiore."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Un modello ha una cross-entropia di 7 bit per parola. Qual è la sua perplexity?",
+      "opzioni": [
+        "7",
+        "49",
+        "128",
+        "14"
+      ],
+      "corretta": "C",
+      "spiegazione": "$PP = 2^H = 2^7 = 128$. Viceversa, la perplexity 109 del trigramma WSJ corrisponde a $\\log_2 109 \\approx 6.8$ bit per parola."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Lo stupid backoff restituisce una vera distribuzione di probabilità.",
+      "risposta": false,
+      "spiegazione": "Non sconta gli ordini alti e usa un λ fisso: i punteggi sommano a più di 1 (1.27 nell'esempio della lezione). È un punteggio, non una probabilità."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Per qualunque modello m vale $H(p) \\le H(p, m)$.",
+      "risposta": true,
+      "spiegazione": "La cross-entropia è un limite superiore all'entropia vera, raggiunto solo con m = p: tra due modelli è migliore quello con la cross-entropia più bassa."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Dopo lo smoothing add-one, una frase i cui bigrammi sono tutti presenti nel training diventa più probabile.",
+      "risposta": false,
+      "spiegazione": "Diventa meno probabile: lo smoothing toglie massa ai bigrammi visti per darla ai non visti. Nel BeRP, i want chinese food passa da 0.00019 a circa 2.4 · 10^-6."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Il linguaggio naturale è un processo stazionario, quindi il teorema di Shannon-McMillan-Breiman si applica esattamente.",
+      "risposta": false,
+      "spiegazione": "Gli n-gram sono stazionari, il linguaggio naturale no: le prossime parole possono dipendere da eventi lontani. Il teorema si usa come approssimazione, stimando l'entropia da un campione lungo."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Laplace sui bigrammi: $P(w_n \\mid w_{n-1}) = \\dfrac{C(w_{n-1}w_n) + 1}{C(w_{n-1}) + V}$. Al denominatore si aggiunge [[V]] perché ci sono V bigrammi che iniziano con $w_{n-1}$ e a ognuno si aggiunge [[1|uno]].",
+      "spiegazione": "Senza il +V le probabilità di una riga sommerebbero a più di 1."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nello smoothing add-k, con k = [[0|zero]] si ottiene la stima MLE e con k = [[1|uno]] si ottiene lo smoothing di Laplace.",
+      "spiegazione": "$P = \\dfrac{C(w_{n-1}w_n) + k}{C(w_{n-1}) + kV}$; valori di k piccoli spostano meno massa verso i non visti."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nell'interpolazione i pesi λ si scelgono su un corpus [[held-out|held out|heldout]], per esempio con l'algoritmo [[EM|expectation-maximization]].",
+      "distrattori": [
+        "di test",
+        "di training",
+        "Viterbi",
+        "BPE"
+      ],
+      "spiegazione": "Si fissano le probabilità n-gram e si scelgono i λ che massimizzano la probabilità dell'held-out (Jelinek e Mercer 1980)."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La perplexity è $2$ elevato alla [[cross-entropia|cross entropia]] misurata in [[bit]] per parola.",
+      "spiegazione": "$H(W) = -\\frac{1}{N}\\log_2 P(w_1 \\dots w_N)$ e $PP(W) = 2^{H(W)} = P(w_1 \\dots w_N)^{-1/N}$."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Con il vocabolario aperto, in training le parole viste {{almeno|meno di}} 2 volte vengono sostituite con il token <UNK>.",
+      "spiegazione": "Si fissa V (es. le parole viste almeno 2 volte) e tutte le altre diventano <UNK>, di cui si stimano le probabilità come per ogni altra parola."
+    },
+    {
+      "tipo": "errore",
+      "testo": "L'entropia di una variabile aleatoria è massima quando la distribuzione è {{concentrata|uniforme}} su tutti i valori possibili.",
+      "spiegazione": "Il massimo è $\\log_2 |\\chi|$, con la distribuzione uniforme; il minimo è 0, quando un esito è certo."
+    },
+    {
+      "tipo": "errore",
+      "testo": "La cross-entropia H(p, m) è un limite {{inferiore|superiore}} all'entropia vera H(p).",
+      "spiegazione": "Non può mai scendere sotto H(p): più il modello è accurato, più H(p, m) si avvicina a H(p)."
+    },
+    {
+      "tipo": "errore",
+      "testo": "L'interpolazione usa {{solo l'ordine più alto|sempre tutti gli ordini}}, mentre il backoff usa l'ordine più alto che ha conteggi.",
+      "spiegazione": "L'interpolazione mescola trigramma, bigramma e unigramma con pesi λ che sommano a 1."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nello stupid backoff Brants et al. (2007) usano un fattore fisso λ = {{0.5|0.4}}, indipendente dal contesto.",
+      "spiegazione": "λ = 0.4 funziona bene; la ricorsione termina nell'unigramma S(w) = count(w)/N."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni metodo alla sua caratteristica",
+      "coppie": [
+        [
+          "Laplace",
+          "Aggiunge 1 a ogni conteggio e V al denominatore"
+        ],
+        [
+          "Add-k",
+          "Aggiunge un conteggio frazionario scelto su un dev set"
+        ],
+        [
+          "Interpolazione",
+          "Media pesata di tutti gli ordini, pesi su held-out"
+        ],
+        [
+          "Backoff con discount",
+          "Ordine più alto con conteggi, massa risparmiata dagli ordini alti"
+        ],
+        [
+          "Stupid backoff",
+          "Ordine più alto con conteggi, λ fisso, nessuna normalizzazione"
+        ]
+      ],
+      "spiegazione": "Laplace e add-k ridistribuiscono conteggi; interpolazione e backoff usano meno contesto quando mancano i conteggi."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi per gestire le parole sconosciute con <UNK>",
+      "passi": [
+        "Fissa in anticipo il vocabolario V (es. parole viste almeno 2 volte)",
+        "Sostituisci con <UNK> ogni parola di training fuori da V",
+        "Stima le probabilità di <UNK> come per ogni altra parola",
+        "Nel test, sostituisci con <UNK> ogni parola fuori da V",
+        "Calcola le probabilità usando quelle di <UNK>"
+      ],
+      "spiegazione": "Esempio: I like green tomatoes diventa I like green <UNK>. Con BPE il problema non si pone: nessun token è sconosciuto."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Spiega lo smoothing di Laplace, perché funziona male per il language modeling e quali alternative esistono.",
+      "risposta": "Laplace aggiunge 1 a ogni conteggio e V al denominatore: $P(w_n \\mid w_{n-1}) = (C(w_{n-1}w_n) + 1)/(C(w_{n-1}) + V)$. Elimina gli zeri ma sposta troppa massa verso gli n-gram mai visti: nel BeRP P(to | want) scende da 0.66 a 0.26 e il conteggio riscalato di chinese food passa da 82 a 8.2 (discount 0.10), perché le parole rare ricevono V conteggi fittizi contro pochi reali; più cresce V, peggio è. Add-k aggiunge un conteggio frazionario k, scelto su un dev set, e sposta meno massa, ma resta poco adatto. L'interpolazione mescola tutti gli ordini con λ scelti su held-out (EM), il backoff usa l'ordine più alto con conteggi (con discount per restare una distribuzione), lo stupid backoff usa un λ fisso e dà un punteggio. Laplace resta utile come baseline e per la text classification.",
+      "punti": [
+        "Formula con +1 e +V",
+        "Troppa massa agli zeri: esempi BeRP, conteggi riscalati e discount",
+        "Le parole rare sono le più colpite",
+        "Add-k con k su dev set",
+        "Interpolazione, backoff, stupid backoff"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Definisci entropia e cross-entropia e spiega il legame con la perplexity.",
+      "risposta": "L'entropia $H(X) = -\\sum p(x)\\log_2 p(x)$ misura l'informazione in bit: è la sorpresa attesa e un limite inferiore alla lunghezza media del codice ottimale (gara dei cavalli: 2 bit invece di 3). Vale 0 per un esito certo e al massimo $\\log_2 |\\chi|$ con la distribuzione uniforme. Per una lingua serve l'entropia per parola su sequenze infinite; per il teorema di Shannon-McMillan-Breiman, se il processo è stazionario ed ergodico, basta una sola sequenza lunga. La cross-entropia $H(p, m)$ misura quanti bit servono usando il modello m per dati generati da p: vale $H(p) \\le H(p, m)$, e il modello più accurato ha la cross-entropia più bassa. Su un test set si approssima con $H(W) = -\\frac{1}{N}\\log_2 P(w_1 \\dots w_N)$, e la perplexity è $2^{H(W)}$: H bit per parola equivalgono a una scelta uniforme tra $2^H$ parole. Negli LLM la cross-entropia è la loss di training.",
+      "punti": [
+        "Formula dell'entropia, bit, limite inferiore al codice",
+        "Massimo con la distribuzione uniforme",
+        "Shannon-McMillan-Breiman: una sequenza lunga",
+        "Cross-entropia come limite superiore",
+        "PP = 2^H, cross-entropia = loss degli LLM"
+      ]
+    }
+  ]
+}

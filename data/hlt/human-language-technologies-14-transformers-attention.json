@@ -1,0 +1,262 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "14 - Transformers: Attention",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Qual è la differenza principale tra un embedding word2vec e la rappresentazione prodotta da un transformer?",
+      "opzioni": [
+        "word2vec usa vettori più lunghi",
+        "word2vec dà un vettore per parola, il transformer un vettore per token nel suo contesto",
+        "Il transformer non usa una matrice di embedding",
+        "word2vec è contestuale, il transformer è statico"
+      ],
+      "corretta": "B",
+      "spiegazione": "Embedding statici: chicken ha sempre lo stesso vettore. Embedding contestuali: il vettore dipende dalla frase."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Un LM causale che ha letto 'The chicken didn't cross the road because it' può usare la parola 'wide' per costruire la rappresentazione di 'it'.",
+      "risposta": false,
+      "spiegazione": "La causal attention usa solo il token corrente e quelli precedenti: wide arriva dopo."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nella versione semplificata dell'attention lo score tra $x_i$ e $x_j$ è il [[prodotto scalare|dot product]], i pesi si ottengono con una [[softmax]] e l'output è una [[somma pesata]] dei vettori $x_j$ con $j \\le i$.",
+      "spiegazione": "Confronta, normalizza, somma: nessun parametro appreso."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Attention semplificata con $x_1=[1,2]$, $x_2=[0,1]$. Per calcolare $a_2$, quale vettore riceve il peso maggiore?",
+      "opzioni": [
+        "$x_2$, perché un vettore è sempre più simile a sé stesso",
+        "$x_1$, perché $x_2 \\cdot x_1 = 2 > x_2 \\cdot x_2 = 1$",
+        "Pesi uguali, 0.5 e 0.5",
+        "$x_2$, perché è il token corrente"
+      ],
+      "corretta": "B",
+      "spiegazione": "Score 2 e 1 → pesi 0.731 e 0.269: un token non guarda sempre soprattutto sé stesso."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni ruolo dell'attention head alla sua funzione",
+      "coppie": [
+        [
+          "Query",
+          "L'elemento corrente, confrontato con i precedenti"
+        ],
+        [
+          "Key",
+          "Un input precedente, confrontato per ottenere il peso"
+        ],
+        [
+          "Value",
+          "Ciò che viene pesato e sommato per l'output"
+        ],
+        [
+          "$W^O$",
+          "Riporta l'output della head a dimensione d"
+        ]
+      ],
+      "spiegazione": "Come una ricerca: query contro tutte le key, si restituiscono i value dei migliori match, pesati."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi per calcolare l'output $a_3$ di una attention head",
+      "passi": [
+        "Calcola key, query e value con $W^K$, $W^Q$, $W^V$",
+        "Confronta la query di $x_3$ con le key di $x_1, x_2, x_3$",
+        "Dividi gli score per $\\sqrt{d_k}$",
+        "Softmax: pesi $\\alpha_{3j}$",
+        "Somma i value pesati",
+        "Moltiplica per $W^O$ per tornare a $[1 \\times d]$"
+      ],
+      "spiegazione": "Gli 8 passi della figura di J&M raggruppati: proiezioni, score, scaling, softmax, somma pesata, proiezione d'uscita."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nello scaled dot-product attention lo score $q_i \\cdot k_j$ viene diviso per la {{dimensione|radice quadrata della dimensione}} $d_k$ delle key, per evitare che la softmax saturi.",
+      "spiegazione": "Il prodotto scalare ha varianza ≈ d_k, quindi std √d_k: dividendo per √d_k la std torna ≈ 1."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Perché nello scaled dot-product si divide per $\\sqrt{d_k}$?",
+      "risposta": "Con componenti indipendenti di varianza 1, il prodotto scalare di q e k è una somma di d_k termini: ha media 0 e varianza d_k, quindi deviazione standard √d_k (8 per d_k = 64). Score così grandi rendono la softmax quasi one-hot (es. [8,0] → 0.9997, 0.0003): può dare problemi numerici e la softmax satura, con gradienti minuscoli che rallentano il training. Dividere per √d_k riporta la std a circa 1, qualunque sia d_k.",
+      "punti": [
+        "Varianza del dot product ≈ d_k",
+        "Softmax quasi one-hot con score grandi",
+        "Saturazione → gradienti piccoli",
+        "Dopo lo scaling std ≈ 1"
+      ]
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con $d = 512$, $d_k = d_v = 64$, quali sono le shape di $W^Q$ e di $W^O$ in una singola head?",
+      "opzioni": [
+        "$W^Q$: $[64 \\times 512]$, $W^O$: $[512 \\times 64]$",
+        "$W^Q$: $[512 \\times 64]$, $W^O$: $[64 \\times 512]$",
+        "$W^Q$: $[512 \\times 512]$, $W^O$: $[64 \\times 64]$",
+        "$W^Q$: $[1 \\times 64]$, $W^O$: $[1 \\times 512]$"
+      ],
+      "corretta": "B",
+      "spiegazione": "$W^Q$, $W^K$: $[d \\times d_k]$; $W^V$: $[d \\times d_v]$; $W^O$: $[d_v \\times d]$. Input e output restano $[1 \\times d]$."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Head con $W^O$ identità: $q_3 = [1,2]$, chiavi $k_1=[1,1]$, $k_2=[0,1]$, $k_3=[1,2]$. Quali sono gli score prima della divisione per $\\sqrt{2}$?",
+      "opzioni": [
+        "2, 1, 3",
+        "3, 2, 5",
+        "1, 2, 5",
+        "3, 1, 4"
+      ],
+      "corretta": "B",
+      "spiegazione": "$1\\cdot1+2\\cdot1=3$, $0+2=2$, $1+4=5$; poi ÷√2 e softmax danno α = 0.178, 0.088, 0.734."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Con $d_v = d/A$, la multi-head attention ha circa lo stesso numero di parametri di una singola head con $d_k = d_v = d$.",
+      "risposta": true,
+      "spiegazione": "In entrambi i casi 4d² pesi: W^Q, W^K, W^V equivalgono complessivamente a tre matrici d×d, più W^O d×d. Cambia la possibilità di guardare il contesto per scopi diversi, non il costo."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nella multi-head attention gli output delle A head, ciascuno $[1 \\times d_v]$, vengono [[concatenati|concatenate]] in un vettore $[1 \\times A d_v]$, che la matrice [[W^O|WO|W_O]] riporta a $[1 \\times d]$.",
+      "spiegazione": "Così l'output ha la stessa dimensione dell'input e si può sommare al residual stream."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Quanti pesi (senza bias) ha la multi-head attention di un layer del transformer originale ($d = 512$, $A = 8$)?",
+      "opzioni": [
+        "262 144",
+        "1 048 576",
+        "2 097 152",
+        "4 194 304"
+      ],
+      "corretta": "B",
+      "spiegazione": "$4d^2 = 4 \\cdot 512^2 = 1\\,048\\,576$. 2 097 152 è la FFN (2·512·2048)."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Nella maschera causale $M$ sommata a $QK^\\top$, cosa contengono le posizioni con $j > i$?",
+      "opzioni": [
+        "0",
+        "1",
+        "$-\\infty$",
+        "$+\\infty$"
+      ],
+      "corretta": "C",
+      "spiegazione": "$-\\infty$ sopra la diagonale, 0 altrove: la softmax trasforma $e^{-\\infty}$ in peso 0, quindi nessuna informazione dai token futuri."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "In forma matriciale, con la maschera causale, il primo token ha peso $\\alpha_{11} = 1$ e quindi il suo output è esattamente $v_1$ (prima di $W^O$).",
+      "risposta": true,
+      "spiegazione": "Può guardare solo sé stesso: la softmax di un solo score è 1."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Se la lunghezza del contesto N raddoppia, il numero di score di attention per head e per layer:",
+      "opzioni": [
+        "Raddoppia",
+        "Quadruplica",
+        "Resta uguale",
+        "Cresce di un fattore $\\sqrt{2}$"
+      ],
+      "corretta": "B",
+      "spiegazione": "$QK^\\top$ è $N \\times N$: costo quadratico in N. Raddoppiare d invece non cambia il numero di score."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "In una sequenza di N token la causal attention di una head calcola [[N(N+1)/2|N(N + 1)/2]] score utili, contro $N^2$ se ogni token potesse guardare tutti.",
+      "spiegazione": "Il token i ha i score (j = 1…i): 1 + 2 + … + N. In forma matriciale si calcola comunque tutta QKᵀ e poi si maschera."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni componente del blocco transformer alla sua caratteristica",
+      "coppie": [
+        [
+          "Multi-head attention",
+          "Unico componente che mescola i token"
+        ],
+        [
+          "Feedforward",
+          "Position-wise, $d_{ff} = 4d$, la maggior parte dei parametri"
+        ],
+        [
+          "Layer norm",
+          "z-score sul vettore di un singolo token"
+        ],
+        [
+          "Residual stream",
+          "Ogni componente somma il suo output al vettore $x_i$"
+        ]
+      ],
+      "spiegazione": "FFN e layer norm lavorano su un token alla volta; solo l'attention legge gli altri token."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina le operazioni di un blocco transformer prenorm",
+      "passi": [
+        "LayerNorm($x_i$)",
+        "MultiHeadAttention",
+        "Somma con $x_i$ (residuo)",
+        "LayerNorm",
+        "FFN",
+        "Somma col residuo: $h_i$"
+      ],
+      "spiegazione": "$t^1$…$t^5$ e $h_i = t^5_i + t^3_i$: le layer norm stanno prima di attention e FFN."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nel transformer la maggior parte dei parametri di ogni blocco si trova nella {{multi-head attention|feedforward}}, che ha circa $8d^2$ pesi contro $4d^2$.",
+      "spiegazione": "FFN: 2·d·d_ff = 8d² con d_ff = 4d; attention 4d². La FFN sembra codificare gran parte della conoscenza fattuale."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Layer norm di $x = [3, -1, 2, 0]$: quanto valgono $\\mu$ e $\\sigma$?",
+      "opzioni": [
+        "$\\mu = 1$, $\\sigma = \\sqrt{2.5} \\approx 1.58$",
+        "$\\mu = 1$, $\\sigma = \\sqrt{3.5} \\approx 1.87$",
+        "$\\mu = 0$, $\\sigma = 1$",
+        "$\\mu = 1.5$, $\\sigma = 2$"
+      ],
+      "corretta": "A",
+      "spiegazione": "Scarti 2, −2, 1, −1 → varianza 10/4 = 2.5. √3.5 è l'RMS usato da RMSNorm."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "La layer norm dà lo stesso vettore normalizzato $\\hat{x}$ per $x$ e per $10x + 5$.",
+      "risposta": true,
+      "spiegazione": "Media e deviazione standard vengono rimosse: è invariante a scala e offset del vettore del token (prima di γ e β)."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Cosa distingue RMSNorm dalla LayerNorm?",
+      "opzioni": [
+        "Normalizza sul batch invece che sul token",
+        "Divide per la radice della media dei quadrati senza sottrarre la media",
+        "Non ha parametri appresi né si applica ai token",
+        "Sottrae la media ma non divide per nulla"
+      ],
+      "corretta": "B",
+      "spiegazione": "RMSNorm: $x / \\sqrt{\\frac{1}{d}\\sum x_j^2}$; l'output non ha più media 0."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Nei LLM moderni la FFN è spesso [[gated]] con attivazione [[SwiGLU]]: un ramo fa da valore, l'altro da gate che decide quanto passa.",
+      "spiegazione": "SwiGLU = Swish(xW) ⊗ (xV); d_ff un po' minore di 4d per compensare i parametri del gate."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Descrivi il residual stream e il ruolo dei componenti del blocco transformer.",
+      "risposta": "Per ogni posizione i c'è uno stream di vettori d-dimensionali che parte dall'embedding x_i. Ogni componente legge dallo stream e somma il suo output: h_i = x_i + MHA(LN(x_i), …) + FFN(LN(t³_i)). L'attention è l'unico componente che porta informazione da altri token (può spostare informazione dallo stream di A a quello di B); FFN e layer norm sono position-wise. Poiché x_i e h_i hanno dimensione d, i blocchi si impilano: nei blocchi bassi lo stream rappresenta il token corrente, in quelli alti tende a rappresentare il token successivo.",
+      "punti": [
+        "Stream d-dimensionale per posizione",
+        "Ogni componente somma il suo output",
+        "Solo l'attention mescola i token",
+        "Stessa dimensione → blocchi impilabili"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "materia": "Human Language Technologies",
+  "lezione": "07 - Multinomial Logistic Regression",
+  "domande": [
+    {
+      "tipo": "multipla",
+      "domanda": "Quanto vale softmax(z) per z = [2, 1, 0]?",
+      "opzioni": [
+        "[0.667, 0.333, 0]",
+        "[0.665, 0.245, 0.090]",
+        "[0.5, 0.3, 0.2]",
+        "[0.474, 0.316, 0.210]"
+      ],
+      "corretta": "B",
+      "spiegazione": "$e^2 \\approx 7.389$, $e^1 \\approx 2.718$, $e^0 = 1$, somma ≈ 11.107: [0.665, 0.245, 0.090], che somma a 1."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Rispetto a softmax([2, 1, 0]), cosa dà softmax([5, 4, 3])?",
+      "opzioni": [
+        "Lo stesso vettore",
+        "Un vettore più appuntito sul primo elemento",
+        "Un vettore più uniforme",
+        "Valori che non sommano più a 1"
+      ],
+      "corretta": "A",
+      "spiegazione": "Aggiungere una costante c a tutti i punteggi moltiplica numeratore e denominatore per $e^c$: contano solo le differenze tra i punteggi."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "W = [[2.0, −1.5], [−1.0, 2.5], [0.2, 0.3]], b = [0.5, 0.0, 1.0] (classi +, −, 0), x = [3, 2]. Quale vettore di punteggi z = Wx + b si ottiene, e quale classe vince?",
+      "opzioni": [
+        "z = [3.5, 2.0, 2.2], vince positivo",
+        "z = [3.0, 2.0, 1.2], vince positivo",
+        "z = [3.5, 2.0, 2.2], vince neutro",
+        "z = [2.5, 3.0, 2.2], vince negativo"
+      ],
+      "corretta": "A",
+      "spiegazione": "z = [6 − 3 + 0.5, −3 + 5 + 0, 0.6 + 0.6 + 1.0] = [3.5, 2.0, 2.2]; softmax ≈ [0.669, 0.149, 0.182]: positivo."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con la stessa previsione ŷ ≈ [0.669, 0.149, 0.182], qual è la cross-entropy loss se la classe corretta è neutro?",
+      "opzioni": [
+        "0.40",
+        "0.18",
+        "1.70",
+        "1.90"
+      ],
+      "corretta": "C",
+      "spiegazione": "Con target one-hot resta solo −log della probabilità della classe corretta: −ln 0.182 ≈ 1.70. Se fosse positivo: −ln 0.669 ≈ 0.40."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Un classificatore di spam su 1.000 email (40 spam) etichetta 30 email come spam, di cui 24 lo sono davvero. Quali sono precision e recall?",
+      "opzioni": [
+        "P = 0.60, R = 0.80",
+        "P = 0.80, R = 0.60",
+        "P = 0.80, R = 0.978",
+        "P = 0.024, R = 0.60"
+      ],
+      "corretta": "B",
+      "spiegazione": "tp = 24, fp = 6, fn = 16, tn = 954. P = 24/30 = 0.80, R = 24/40 = 0.60, F1 ≈ 0.686, accuracy 0.978."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Un sistema ha P = 0.9 e R = 0.1. Quanto vale F1?",
+      "opzioni": [
+        "0.50",
+        "0.18",
+        "0.10",
+        "0.09"
+      ],
+      "corretta": "B",
+      "spiegazione": "F1 = 2PR/(P + R) = 0.18/1.0 = 0.18. La media aritmetica sarebbe 0.50: la media armonica sta vicino al valore più piccolo."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Paired bootstrap con b = 10.000 test set virtuali: 320 hanno $\\delta(x^{(i)}) \\ge 2\\delta(x)$. Cosa si conclude?",
+      "opzioni": [
+        "p = 0.32: non significativo",
+        "p = 0.032: significativo a .05 ma non a .01",
+        "p = 0.032: significativo sia a .05 sia a .01",
+        "p = 0.0032: significativo a .01"
+      ],
+      "corretta": "B",
+      "spiegazione": "p = 320/10.000 = 0.032 < .05, quindi si rifiuta H₀ a quella soglia; ma 0.032 > .01, quindi non alla soglia più severa."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Con 1.000 documenti e 5-fold cross-validation su tutti i dati, quanti modelli si addestrano e su quanti documenti ciascuno?",
+      "opzioni": [
+        "5 modelli da 1.000 documenti",
+        "5 modelli da 800 documenti, testati su 200",
+        "1 modello da 800 documenti, testato 5 volte",
+        "10 modelli da 900 documenti"
+      ],
+      "corretta": "B",
+      "spiegazione": "Ogni modello si addestra su 4 fold (800) e si testa sul quinto (200); il punteggio finale è la media dei 5. Ogni documento è test esattamente una volta."
+    },
+    {
+      "tipo": "multipla",
+      "domanda": "Un classificatore multinomiale ha 6 feature di input e 3 classi. Quanti pesi e quanti bias ha?",
+      "opzioni": [
+        "6 pesi e 1 bias",
+        "6 pesi e 3 bias",
+        "18 pesi e 3 bias",
+        "18 pesi e 1 bias"
+      ],
+      "corretta": "C",
+      "spiegazione": "W è 3 × 6: 18 pesi, uno per ogni coppia (feature, classe), cioè le feature f(x, y); più un bias per classe."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Con K = 2 classi, la softmax si riduce alla sigmoide della differenza dei punteggi: softmax(z)₁ = σ(z₁ − z₂).",
+      "risposta": true,
+      "spiegazione": "Dividendo per $e^{z_1}$: $1/(1 + e^{-(z_1 - z_2)})$. È una regressione logistica binaria con w = w₁ − w₂ e b = b₁ − b₂."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Un'accuracy del 99.99% garantisce che il classificatore sia utile.",
+      "risposta": false,
+      "spiegazione": "Con classi sbilanciate (100 tweet sulla torta su un milione) il classificatore che dice sempre \"no\" ha accuracy 99.99% ma recall 0."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Un p-value sopra la soglia dimostra che A e B sono ugualmente buoni.",
+      "risposta": false,
+      "spiegazione": "Dice solo che non possiamo affermare che A sia migliore: la differenza potrebbe essere fortuna. Il p-value è la probabilità del risultato assumendo H₀, non dell'ipotesi."
+    },
+    {
+      "tipo": "vero_falso",
+      "affermazione": "Nella classificazione one-of, la precision microaveraged è sempre uguale alla recall microaveraged.",
+      "risposta": true,
+      "spiegazione": "Ogni documento sbagliato è un falso positivo per la classe scelta e un falso negativo per la sua classe gold: nella matrice aggregata fp = fn, quindi entrambe valgono l'accuracy."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Con target one-hot, la cross-entropy per K classi si riduce a meno il log della probabilità della classe [[corretta|giusta|vera]]; il gradiente rispetto a $w_{k,i}$ è l'errore sulla classe k moltiplicato per la feature [[x_i|xi]].",
+      "spiegazione": "$\\partial L/\\partial w_{k,i} = (\\hat{y}_k - y_k)\\, x_i$, la stessa forma del caso binario."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "L'F-measure è una media [[armonica]] pesata di precision e recall; con β [[maggiore di 1|> 1|>1]] favorisce la recall.",
+      "distrattori": [
+        "aritmetica",
+        "geometrica",
+        "minore di 1",
+        "uguale a 1"
+      ],
+      "spiegazione": "$F_\\beta = (\\beta^2 + 1)PR/(\\beta^2 P + R)$; β = 1 dà F1, β < 1 favorisce la precision."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "Il [[macroaverage|macro-average|macro]] calcola la metrica per ogni classe e poi fa la media, mentre il [[microaverage|micro-average|micro]] aggrega tutte le decisioni in un'unica matrice ed è dominato dalla classe frequente.",
+      "spiegazione": "Nell'esempio del libro: precision macro 0.60, micro 0.73, perché la classe spam è frequente e facile."
+    },
+    {
+      "tipo": "completamento",
+      "testo": "La regolarizzazione [[L1|lasso]] porta molti pesi esattamente a zero, mentre la [[L2|ridge]] preferisce tanti pesi piccoli.",
+      "spiegazione": "L1 corrisponde a un prior di Laplace, più appuntito in 0; L2 a un prior gaussiano. Il bias non si regolarizza."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nella confusion matrix della lezione le {{righe|colonne}} sono le gold labels e le righe sono l'output del sistema.",
+      "spiegazione": "Colonne = gold, righe = sistema: la recall di una classe si legge sulla sua colonna, la precision sulla sua riga."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nel paired bootstrap i documenti dei test set virtuali si estraggono da x {{senza|con}} reinserimento.",
+      "spiegazione": "Con reinserimento: alcuni documenti compaiono più volte, altri mai. Paired perché per ogni documento si tengono i risultati di A e di B."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Nell'aggiornamento con gradiente, la riga di W della classe corretta si {{allontana da|avvicina a}} x, mentre le righe delle classi sbagliate se ne allontanano.",
+      "spiegazione": "Per la classe corretta ŷ − y < 0, quindi i suoi pesi crescono verso x; per le sbagliate ŷ − y > 0 e i pesi scendono."
+    },
+    {
+      "tipo": "errore",
+      "testo": "Con regolarizzazione L2, ogni passo moltiplica il peso per $(1 - 2\\eta\\alpha)$: con η = 0.1 e α = 0.5 il fattore è {{0.5|0.9}}.",
+      "spiegazione": "1 − 2 · 0.1 · 0.5 = 0.9: il peso si restringe del 10% a ogni passo (weight decay)."
+    },
+    {
+      "tipo": "abbinamento",
+      "domanda": "Collega ogni concetto alla sua definizione",
+      "coppie": [
+        [
+          "Precision",
+          "Frazione dei positivi del sistema che sono davvero positivi"
+        ],
+        [
+          "Recall",
+          "Frazione dei veri positivi che il sistema trova"
+        ],
+        [
+          "Effect size δ(x)",
+          "Differenza di metrica tra A e B sul test set"
+        ],
+        [
+          "p-value",
+          "Probabilità di un δ almeno così grande se H₀ è vera"
+        ],
+        [
+          "Model card",
+          "Documento con dati, uso previsto e prestazioni per gruppi"
+        ]
+      ],
+      "spiegazione": "Precision e recall misurano il classificatore; δ e p-value servono a confrontarne due; la model card serve a documentarlo."
+    },
+    {
+      "tipo": "ordina",
+      "domanda": "Ordina i passi del paired bootstrap test",
+      "passi": [
+        "Calcola δ(x) sul test set x",
+        "Crea b test set virtuali pescando documenti da x con reinserimento",
+        "Calcola δ su ogni test set virtuale",
+        "Conta la frazione con δ almeno 2δ(x): è il p-value",
+        "Confronta il p-value con la soglia (.05 o .01)"
+      ],
+      "spiegazione": "I test set virtuali sono centrati su δ(x): contare δ ≥ 2δ(x) equivale a spostare la distribuzione su 0, come vuole l'ipotesi nulla."
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Perché l'accuracy non basta con classi sbilanciate, e cosa si usa al suo posto? Come si estende la valutazione a più di due classi?",
+      "risposta": "L'accuracy conta tutte le decisioni corrette, quindi con una classe rara è dominata dai veri negativi: su un milione di tweet con 100 sulla torta, il classificatore che dice sempre no ha accuracy 99.99% ma non trova niente. Precision (tp/(tp + fp)) e recall (tp/(tp + fn)) si concentrano sui veri positivi; l'F-measure li combina con una media armonica pesata, $F_\\beta = (\\beta^2 + 1)PR/(\\beta^2 P + R)$, che resta vicina al valore più basso; F1 è la più usata. Con più classi si calcolano precision e recall per classe dalla confusion matrix K × K e si aggregano con il macroaverage (media delle metriche per classe, rappresenta bene le classi piccole) o con il microaverage (un'unica matrice aggregata, dominata dalla classe frequente).",
+      "punti": [
+        "Esempio di classi sbilanciate",
+        "Precision e recall centrate sui veri positivi",
+        "F-measure come media armonica, F1",
+        "Metriche per classe con K classi",
+        "Macro vs micro"
+      ]
+    },
+    {
+      "tipo": "aperta",
+      "domanda": "Spiega overfitting e regolarizzazione, e confronta L1 e L2.",
+      "risposta": "L'overfitting si ha quando il modello impara troppo bene il training set, rumore incluso: una parola rara vista solo in una recensione positiva sembra perfettamente predittiva e riceve un peso enorme, e il modello generalizza male. La regolarizzazione aggiunge all'obiettivo una penalità sui pesi: si massimizza la log-probabilità delle etichette meno α R(θ), così un peso grande sopravvive solo se migliora davvero il fit; α regola il prezzo e il bias non si penalizza. L2 (ridge) usa la somma dei quadrati: penalizza molto i pesi grandi e quasi nulla quelli piccoli, produce tanti pesi piccoli, è facile da ottimizzare e restringe ogni peso di un fattore (1 − 2ηα) a ogni passo (weight decay). L1 (lasso) usa la somma dei valori assoluti: anche i pesi piccoli costano, quindi molti diventano esattamente 0, con modelli sparsi e più interpretabili. Dal punto di vista bayesiano sono prior sui pesi: gaussiano per L2, di Laplace per L1.",
+      "punti": [
+        "Definizione di overfitting con esempio",
+        "Obiettivo regolarizzato con α",
+        "L2: pesi piccoli, weight decay",
+        "L1: sparsità",
+        "Vista bayesiana: prior gaussiano e di Laplace"
+      ]
+    }
+  ]
+}
