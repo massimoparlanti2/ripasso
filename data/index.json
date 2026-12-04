@@ -1,16 +1,16 @@
 {
   "file": [
-  "hlt/01-introduction.json",
-  "hlt/02-words-and-tokens.json",
-  "hlt/03-text-processing.json",
-  "hlt/04-n-gram-language-models.json",
-  "hlt/05-smoothing-and-entropy.json",
-  "hlt/06-logistic-regression.json",
-  "hlt/08-sequence-labelling.json",
-  "hlt/10-vector-semantics.json",
-  "hlt/11-word2vec.json",
-  "hlt/13-neural-networks.json",
-  "hlt/14-transformers-attention.json",
-  "hlt/07-multinomial-logistic-regression.json"
+  "hlt/human-language-technologies-01-introduction.json",
+  "hlt/human-language-technologies-02-words-and-tokens.json",
+  "hlt/human-language-technologies-03-text-processing.json",
+  "hlt/human-language-technologies-04-n-gram-language-models.json",
+  "hlt/human-language-technologies-05-smoothing-and-entropy.json",
+  "hlt/human-language-technologies-06-logistic-regression.json",
+  "hlt/human-language-technologies-08-sequence-labelling.json",
+  "hlt/human-language-technologies-10-vector-semantics.json",
+  "hlt/human-language-technologies-11-word2vec.json",
+  "hlt/human-language-technologies-13-neural-networks.json",
+  "hlt/human-language-technologies-14-transformers-attention.json",
+  "hlt/human_language_technologies_07_multinomial_logistic_regression.json"
 ]
 }
