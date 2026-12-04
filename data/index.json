@@ -1,6 +1,16 @@
 {
   "file": [
-    "hlt/18-post-training-lora.json",
-    "competitive-programming/00-esempio.json"
-  ]
+  "hlt/01-introduction.json",
+  "hlt/02-words-and-tokens.json",
+  "hlt/03-text-processing.json",
+  "hlt/04-n-gram-language-models.json",
+  "hlt/05-smoothing-and-entropy.json",
+  "hlt/06-logistic-regression.json",
+  "hlt/08-sequence-labelling.json",
+  "hlt/10-vector-semantics.json",
+  "hlt/11-word2vec.json",
+  "hlt/13-neural-networks.json",
+  "hlt/14-transformers-attention.json",
+  "hlt/07-multinomial-logistic-regression.json"
+]
 }
