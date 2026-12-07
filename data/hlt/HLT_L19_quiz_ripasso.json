@@ -1,0 +1,206 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "19 - Post-training: Preferences",
+ "domande": [
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Nei dati di preferenza la risposta scelta deve essere una risposta ottima.",
+   "risposta": false,
+   "spiegazione": "Deve solo essere migliore della rifiutata."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Un ranking di 5 output d\u00e0 quante coppie di preferenza?",
+   "opzioni": [
+    "25",
+    "5",
+    "10",
+    "4"
+   ],
+   "corretta": "C",
+   "spiegazione": "N(N\u22121)/2 = 5\u00b74/2 = 10. Se si sceglie solo il migliore: N \u2212 1 = 4."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Nel modello di Bradley-Terry $P(o_i \\succ o_j \\mid x) = $ [[\\sigma(z_i - z_j)|sigma(z_i - z_j)|\u03c3(z_i \u2212 z_j)]].",
+   "spiegazione": "Contano solo le differenze: i punteggi sono definiti a meno di una costante."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "La loss del reward model \u00e8 $L_R = -\\mathbb E[\\log \\sigma(r(x,o_w) - $ [[r(x,o_l)|r(x, o_l)]]$)]$.",
+   "spiegazione": "Una binary cross-entropy con target 1 per ogni coppia."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Una coppia con r(o_w) = 0.5 e r(o_l) = 2.5 (ordinata male) ha loss circa:",
+   "opzioni": [
+    "2.13",
+    "0.31",
+    "0.12",
+    "0.69"
+   ],
+   "corretta": "A",
+   "spiegazione": "Differenza \u22122, \u03c3 = 0.12, \u2212ln 0.12 \u2248 2.13. Riceve la spinta maggiore: 1 \u2212 \u03c3 = 0.88."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Come si costruisce un reward model da un LLM?",
+   "opzioni": [
+    "Si usa la perplexity",
+    "Si aggiunge un decoder",
+    "Si sostituisce la LM head con un layer lineare che produce un numero",
+    "Si congela tutto e si usa la softmax"
+   ],
+   "corretta": "C",
+   "spiegazione": "Ziegler 2019."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni elemento dell'RL per un LLM al suo corrispondente",
+   "coppie": [
+    [
+     "Azione",
+     "Il token scelto"
+    ],
+    [
+     "Stato",
+     "Prompt pi\u00f9 token generati finora"
+    ],
+    [
+     "Policy",
+     "L'LLM"
+    ],
+    [
+     "Reward",
+     "Il punteggio del reward model alla fine dell'output"
+    ]
+   ],
+   "spiegazione": "Molte azioni, una sola reward alla fine."
+  },
+  {
+   "tipo": "errore",
+   "testo": "Nell'obiettivo RLHF la penalit\u00e0 KL serve a {{far esplorare di pi\u00f9 il modello|tenere il modello vicino alla policy di riferimento}}.",
+   "spiegazione": "Senza KL il modello dimentica il pretraining e sfrutta gli errori del reward model."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Reward 3, 2, 1, 0 con probabilit\u00e0 0.2, 0.3, 0.3, 0.2: la reward attesa \u00e8",
+   "opzioni": [
+    "6",
+    "2.35",
+    "1.0",
+    "1.5"
+   ],
+   "corretta": "D",
+   "spiegazione": "3\u00b70.2 + 2\u00b70.3 + 1\u00b70.3 + 0 = 1.5. Dopo il training (0.55, 0.30, 0.10, 0.05) sale a 2.35."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Sottrarre una baseline b dal reward in REINFORCE riduce la varianza del gradiente.",
+   "risposta": true,
+   "spiegazione": "Si usa il vantaggio r \u2212 b: meno rumore, stessa direzione attesa."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Quanti modelli servono in memoria per PPO?",
+   "opzioni": [
+    "Uno",
+    "Due",
+    "Quattro",
+    "Tre"
+   ],
+   "corretta": "C",
+   "spiegazione": "Policy, riferimento, reward model, value model."
+  },
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina i passi di RLHF secondo InstructGPT",
+   "passi": [
+    "SFT su risposte scritte da persone",
+    "Addestramento del reward model sui ranking",
+    "RL con PPO e penalit\u00e0 KL"
+   ],
+   "spiegazione": "Ouyang 2022: InstructGPT da 1.3B era preferito a GPT-3 da 175B."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "DPO ha bisogno di un reward model esplicito e di campionare dalla policy durante il training.",
+   "risposta": false,
+   "spiegazione": "Nessun reward model, nessun campionamento: una loss supervisionata sulle coppie, due modelli."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "In DPO il reward implicito di un output \u00e8 $\\beta$ per il logaritmo del rapporto tra $\\pi_\\theta(o\\mid x)$ e la policy di [[riferimento|reference|\\pi_{ref}]].",
+   "spiegazione": "Conta il cambiamento relativo rispetto al riferimento."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Cosa caratterizza l'RLVR?",
+   "opzioni": [
+    "Un reward model appreso dalle preferenze",
+    "Un reward calcolato da un programma che verifica la risposta",
+    "Nessun reward",
+    "Il reward dato da annotatori a ogni token"
+   ],
+   "corretta": "B",
+   "spiegazione": "Matematica, codice, vincoli formali: reward 1 se corretto, 0 altrimenti."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "In GRPO il vantaggio di una risposta \u00e8 la differenza tra il suo reward e la [[media]] del gruppo, divisa per la [[deviazione standard|std]] del gruppo.",
+   "spiegazione": "Nessun value model: il gruppo di G risposte dice cosa aspettarsi."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "In GRPO, se tutte le risposte del gruppo hanno lo stesso reward, i vantaggi sono tutti 0.",
+   "risposta": true,
+   "spiegazione": "Sono utili le domande che il modello azzecca solo a volte."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Cos'\u00e8 la sicofantia?",
+   "opzioni": [
+    "Rifiutare troppe richieste",
+    "Dare ragione all'utente invece di correggerlo",
+    "Ripetere il prompt",
+    "Rispondere troppo lentamente"
+   ],
+   "corretta": "B",
+   "spiegazione": "Persone e preference model a volte preferiscono una risposta convincente che d\u00e0 ragione: le preferenze dicono cosa piace, non cosa \u00e8 vero."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni fase al suo obiettivo",
+   "coppie": [
+    [
+     "Pretraining",
+     "Token successivo su trilioni di token"
+    ],
+    [
+     "SFT",
+     "Token successivo, solo sulla risposta"
+    ],
+    [
+     "Preferenze",
+     "Reward model + PPO, oppure DPO"
+    ],
+    [
+     "RLVR",
+     "Reward 1 o 0 da un verificatore, es. GRPO"
+    ]
+   ],
+   "spiegazione": "Il pretraining d\u00e0 la conoscenza, il post-training il comportamento."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Confronta PPO e DPO.",
+   "risposta": "PPO (RLHF classico) addestra prima un reward model sulle preferenze, poi ottimizza la policy campionando output, con reward meno penalit\u00e0 KL verso il riferimento e un value model come baseline: quattro modelli in memoria (policy, riferimento, reward, value), costoso e delicato. DPO usa direttamente le coppie scelto/rifiutato con una loss supervisionata: la loss del reward model in cui il reward implicito \u00e8 \u03b2 log(\u03c0_\u03b8/\u03c0_ref). Niente reward model esplicito, niente campionamento durante il training, due modelli: pi\u00f9 semplice, economico e stabile.",
+   "punti": [
+    "PPO: reward model + RL + KL",
+    "PPO: quattro modelli",
+    "DPO: loss supervisionata su coppie, reward implicito",
+    "DPO: due modelli, niente campionamento"
+   ]
+  }
+ ]
+}

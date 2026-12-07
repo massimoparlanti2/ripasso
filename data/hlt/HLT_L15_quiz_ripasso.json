@@ -1,0 +1,209 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "15 - Transformers: Decoding",
+ "domande": [
+  {
+   "tipo": "multipla",
+   "domanda": "Che forma ha la matrice di embedding $E$?",
+   "opzioni": [
+    "$d\\times d_k$",
+    "$|V|\\times d$",
+    "$d\\times d$",
+    "$N\\times|V|$"
+   ],
+   "corretta": "B",
+   "spiegazione": "Una riga di d numeri per ogni token del vocabolario."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Selezionare una riga di $E$ equivale a moltiplicare un vettore one-hot $1\\times|V|$ per $E$.",
+   "risposta": true,
+   "spiegazione": "Il one-hot ha un solo 1 nella posizione dell'id: il prodotto restituisce quella riga. In pratica \u00e8 una lookup."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Con $|V| = 50\\,000$ e $d = 512$, quanti pesi ha $E$?",
+   "opzioni": [
+    "25.6 M",
+    "256 M",
+    "51.2 M",
+    "2.6 M"
+   ],
+   "corretta": "A",
+   "spiegazione": "50 000 \u00d7 512 = 25.6 milioni."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Senza informazione di posizione, l'output del punto finale al primo layer \u00e8 identico in 'dog bites man .' e 'man bites dog .'.",
+   "risposta": true,
+   "spiegazione": "Gli embedding non dipendono dalla posizione e l'attention \u00e8 una somma pesata: \u00e8 cieca all'ordine."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Con le posizioni assolute apprese, l'input \u00e8 $X_i = E[\\mathrm{id}(i)] + $ [[E_pos[i]|position embedding|embedding di posizione]]: token embedding pi\u00f9 position embedding.",
+   "spiegazione": "La matrice E_pos (N_max \u00d7 d) \u00e8 appresa come E."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Qual \u00e8 un limite delle posizioni assolute apprese?",
+   "opzioni": [
+    "Non esiste nessuna riga oltre la lunghezza massima N_max",
+    "Non si possono sommare agli embedding",
+    "Non hanno parametri",
+    "Richiedono una rotazione di query e key"
+   ],
+   "corretta": "A",
+   "spiegazione": "Inoltre le posizioni finali compaiono in pochi esempi e restano poco addestrate."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Nelle posizioni sinusoidali $PE(p,2i) = \\sin(p/10000^{2i/d})$ e $PE(p,2i+1) = $ [[cos|\\cos(p/10000^{2i/d})|coseno]].",
+   "spiegazione": "Coppie seno/coseno della stessa frequenza; nessun parametro, definite per qualsiasi posizione."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Con le posizioni sinusoidali il prodotto scalare PE(p)\u00b7PE(q) dipende solo dalla distanza p \u2212 q.",
+   "risposta": true,
+   "spiegazione": "PE(p)\u00b7PE(q) = \u03a3 cos(\u03c9_k (p \u2212 q))."
+  },
+  {
+   "tipo": "errore",
+   "testo": "RoPE ruota {{i value|query e key}} di un angolo proporzionale alla posizione, cos\u00ec lo score dipende solo dalla distanza m \u2212 n.",
+   "spiegazione": "I value non vengono ruotati; la rotazione avviene in ogni layer, dentro l'attention."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Quale formula descrive la language modeling head con weight tying?",
+   "opzioni": [
+    "$u = h W^O$, $y = \\mathrm{softmax}(u)$",
+    "$u = E h$, $y = \\mathrm{ReLU}(u)$",
+    "$u = h E$, $y = \\sigma(u)$",
+    "$u = h_N^L E^\\top$, $y = \\mathrm{softmax}(u)$"
+   ],
+   "corretta": "D",
+   "spiegazione": "Unembedding con E trasposta (1\u00d7d per d\u00d7|V|) d\u00e0 i logit, poi la softmax."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "In inferenza la LM head si applica a ogni posizione della sequenza.",
+   "risposta": false,
+   "spiegazione": "In inferenza serve solo l'ultimo token N per predire N+1; in training si predice a ogni posizione."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Un LM causale stile GPT rispetto al transformer originale \u00e8:",
+   "opzioni": [
+    "Un encoder-decoder con cross-attention",
+    "Encoder-only",
+    "La met\u00e0 decoder, senza encoder n\u00e9 cross-attention",
+    "Un encoder bidirezionale"
+   ],
+   "corretta": "C",
+   "spiegazione": "Decoder-only: il transformer originale era encoder-decoder per la traduzione."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Dopo 'So long and thanks for' i logit 1.2, 0.9, 0.1, \u22120.5 danno probabilit\u00e0 circa:",
+   "opzioni": [
+    "0.70, 0.20, 0.07, 0.03",
+    "0.40, 0.30, 0.20, 0.10",
+    "0.44, 0.33, 0.15, 0.08",
+    "0.25, 0.25, 0.25, 0.25"
+   ],
+   "corretta": "C",
+   "spiegazione": "softmax: e^1.2 = 3.32, e^0.9 = 2.46, e^0.1 = 1.11, e^-0.5 = 0.61; somma 7.49."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Il greedy decoding trova sempre la sequenza pi\u00f9 probabile.",
+   "risposta": false,
+   "spiegazione": "Esempio: greedy d\u00e0 yes yes EOS (0.20), mentre ok ok EOS vale 0.28. La beam search tiene le k ipotesi migliori."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Nel temperature sampling si calcola $y = \\mathrm{softmax}(u/\\tau)$: con $\\tau < 1$ la distribuzione diventa pi\u00f9 [[piccata|appuntita]], con $\\tau \\to 0$ si ottiene il [[greedy]].",
+   "spiegazione": "\u03c4 > 1 rende la distribuzione pi\u00f9 piatta, verso l'uniforme; l'ordine dei token non cambia mai."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Con top-p e p = 0.9, probabilit\u00e0 0.44, 0.33, 0.15, 0.08: quali token restano?",
+   "opzioni": [
+    "I primi due",
+    "Tutti",
+    "I primi tre",
+    "Solo il primo"
+   ],
+   "corretta": "C",
+   "spiegazione": "Cumulate 0.44, 0.77, 0.92: il pi\u00f9 piccolo insieme con massa \u2265 0.9 ha tre token, poi si rinormalizza (0.48, 0.36, 0.16)."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni metodo di decoding al suo comportamento",
+   "coppie": [
+    [
+     "Greedy",
+     "Sceglie l'argmax: deterministico e ripetitivo"
+    ],
+    [
+     "Random sampling",
+     "Campiona da tutta la distribuzione, anche dalla coda"
+    ],
+    [
+     "Top-k",
+     "Tiene i k migliori, rinormalizza, campiona"
+    ],
+    [
+     "Top-p",
+     "Tiene il nucleo con massa \u2265 p, si adatta alla confidenza"
+    ],
+    [
+     "Temperatura",
+     "Divide i logit per \u03c4 prima della softmax"
+    ]
+   ],
+   "spiegazione": "Tutti partono dalla stessa distribuzione y: cambia solo come si sceglie."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Dopo top-k o top-p le probabilit\u00e0 rimaste vanno rinormalizzate prima di campionare.",
+   "risposta": true,
+   "spiegazione": "Altrimenti non sommerebbero a 1."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Qual \u00e8 il problema principale di top-k?",
+   "opzioni": [
+    "Non pu\u00f2 mai coincidere con il greedy",
+    "Non rinormalizza",
+    "\u00c8 deterministico",
+    "k \u00e8 fisso mentre la forma della distribuzione cambia da contesto a contesto"
+   ],
+   "corretta": "D",
+   "spiegazione": "Lo stesso k = 5 pu\u00f2 tenere il 97% della massa in un contesto sicuro e il 35% in uno aperto."
+  },
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina i passi per generare un token con un transformer decoder-only",
+   "passi": [
+    "Tokenizza il testo e seleziona le righe di E",
+    "Aggiungi l'informazione di posizione",
+    "Passa per gli L blocchi transformer",
+    "Applica l'unembedding all'ultimo token per ottenere i logit",
+    "Softmax e scelta del token con il metodo di decoding",
+    "Aggiungi il token all'input e ripeti"
+   ],
+   "spiegazione": "Decoding autoregressivo: calcola y, scegli un token, aggiungilo all'input, ripeti."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Confronta greedy, random sampling e top-p: perch\u00e9 nella pratica si usa un compromesso?",
+   "risposta": "Il greedy \u00e8 deterministico e produce testo generico e ripetitivo, e il primo token pi\u00f9 probabile non garantisce la sequenza pi\u00f9 probabile. Il random sampling campiona da tutta la distribuzione: la coda di migliaia di token improbabili ha una massa complessiva grande (es. 0.30), quindi spesso escono token strani. Top-p campiona solo dal nucleo con massa \u2265 p, che si allarga quando il modello \u00e8 incerto e si restringe quando \u00e8 sicuro: bilancia qualit\u00e0 (token probabili) e diversit\u00e0.",
+   "punti": [
+    "Greedy: deterministico, ripetitivo, non ottimo sulla sequenza",
+    "Random: la coda ha massa complessiva grande",
+    "Top-p: nucleo adattivo",
+    "Bilancio qualit\u00e0/diversit\u00e0"
+   ]
+  }
+ ]
+}

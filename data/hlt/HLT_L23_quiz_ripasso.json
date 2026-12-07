@@ -1,0 +1,211 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "23 - Retrieval, RAG, Agents",
+ "domande": [
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni problema del prompting per i fatti alla sua descrizione",
+   "coppie": [
+    [
+     "Allucinazioni",
+     "Risposte plausibili ma non fedeli ai fatti"
+    ],
+    [
+     "Non calibrati",
+     "Risposte sbagliate con totale sicurezza"
+    ],
+    [
+     "Dati privati",
+     "Email e documenti aziendali non sono nel pretraining"
+    ],
+    [
+     "Statici",
+     "Non sanno nulla di ci\u00f2 che \u00e8 successo dopo il training"
+    ]
+   ],
+   "spiegazione": "La soluzione \u00e8 il RAG."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "In tf-idf $\\mathrm{tf}_{t,d} = 1 + \\log_{10}\\mathrm{count}(t,d)$ e $\\mathrm{idf}_t = $ [[\\log_{10}(N/\\mathrm{df}_t)|log10(N/df_t)|log(N/df)]].",
+   "spiegazione": "Il punteggio query-documento \u00e8 il coseno tra i vettori tf-idf."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Una parola presente in tutti i documenti ha idf 0.",
+   "risposta": true,
+   "spiegazione": "log10(N/N) = 0: non distingue nulla."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "In BM25, cosa controlla il parametro k?",
+   "opzioni": [
+    "Il learning rate",
+    "Il numero di documenti restituiti",
+    "La normalizzazione per lunghezza",
+    "Quanto conta il conteggio: il peso cresce e poi satura"
+   ],
+   "corretta": "D",
+   "spiegazione": "k = 0: solo presenza; k grande: quasi proporzionale al conteggio grezzo."
+  },
+  {
+   "tipo": "errore",
+   "testo": "In BM25 con b = 1 la lunghezza del documento {{viene ignorata|scala completamente il peso}}.",
+   "spiegazione": "b = 0 la ignora; in un documento pi\u00f9 corto della media lo stesso conteggio pesa di pi\u00f9."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Cosa contiene un indice invertito?",
+   "opzioni": [
+    "Le query passate",
+    "Gli embedding dei documenti",
+    "Per ogni documento, le sue parole",
+    "Per ogni termine, la document frequency e la posting list dei documenti che lo contengono"
+   ],
+   "corretta": "D",
+   "spiegazione": "Per una query si leggono solo le liste dei suoi termini."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Giudizi R N N R R, 5 rilevanti nella collezione: P@5 e R@5 valgono",
+   "opzioni": [
+    "0.4 e 0.6",
+    "1.0 e 0.6",
+    "0.6 e 0.6",
+    "0.6 e 1.0"
+   ],
+   "corretta": "C",
+   "spiegazione": "3 rilevanti nei primi 5: 3/5 e 3/5."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "La recall@k non diminuisce mai al crescere di k.",
+   "risposta": true,
+   "spiegazione": "Si possono solo aggiungere rilevanti; la precision invece sale e scende."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "L'average precision \u00e8 la media delle [[precisioni|precision]] ai ranghi dove compaiono i documenti rilevanti; la MAP \u00e8 la media degli AP sulle [[query]].",
+   "spiegazione": "AP \u00e8 pi\u00f9 alta quando i rilevanti vengono prima."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Qual \u00e8 il vocabulary mismatch?",
+   "opzioni": [
+    "Tokenizer diversi",
+    "Lingue diverse",
+    "Documenti troppo lunghi",
+    "Query e documento esprimono lo stesso significato con parole diverse, e il retrieval sparso non li collega"
+   ],
+   "corretta": "D",
+   "spiegazione": "Furnas 1987: i vettori densi confrontano significati, non parole."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni encoder alla sua caratteristica",
+   "coppie": [
+    [
+     "Cross-encoder",
+     "Query e documento insieme in un encoder: accurato ma costoso"
+    ],
+    [
+     "Bi-encoder",
+     "Due vettori separati e prodotto scalare: documenti codificati una volta"
+    ]
+   ],
+   "spiegazione": "In una pipeline si usa il bi-encoder (o BM25) come primo stadio e il cross-encoder come reranker."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Con il prodotto scalare non normalizzato i vettori pi\u00f9 lunghi possono vincere anche se puntano altrove.",
+   "risposta": true,
+   "spiegazione": "Normalizzando a lunghezza 1 il prodotto scalare coincide con il coseno."
+  },
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina gli stadi di una pipeline di ricerca",
+   "passi": [
+    "Primo stadio veloce (BM25 o bi-encoder) su tutta la collezione",
+    "Top 100",
+    "Reranking con cross-encoder",
+    "Top 3 nel prompt dell'LLM"
+   ],
+   "spiegazione": "Accuratezza dove serve, velocit\u00e0 sull'intera collezione."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Perch\u00e9 si dividono i documenti lunghi in chunk sovrapposti o con il titolo?",
+   "opzioni": [
+    "Per aumentare la perplexity",
+    "Perch\u00e9 gli encoder hanno contesti limitati e un chunk isolato pu\u00f2 perdere il riferimento",
+    "Per usare meno GPU",
+    "Per ridurre l'idf"
+   ],
+   "corretta": "B",
+   "spiegazione": "Es. BERT: 512 token."
+  },
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina l'algoritmo di base del RAG",
+   "passi": [
+    "Recupera i top-k passaggi per la query",
+    "Costruisci un prompt con i passaggi numerati e la domanda",
+    "Chiama l'LLM e genera la risposta citando le fonti"
+   ],
+   "spiegazione": "Nessun training: un LLM instruction-tuned e un prompt."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Il RAG richiede di riaddestrare l'LLM su ogni nuova collezione di documenti.",
+   "risposta": false,
+   "spiegazione": "La conoscenza arriva con il contesto, non nei pesi."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni elemento del ciclo ReAct a chi lo produce",
+   "coppie": [
+    [
+     "Thought",
+     "L'LLM"
+    ],
+    [
+     "Action",
+     "L'LLM"
+    ],
+    [
+     "Observation",
+     "Il programma che esegue lo strumento"
+    ]
+   ],
+   "spiegazione": "L'LLM non esegue mai nulla: scrive solo testo."
+  },
+  {
+   "tipo": "errore",
+   "testo": "In un agente, quando l'LLM scrive Search[Front Row], {{l'LLM esegue la ricerca|il programma esegue la ricerca}} e aggiunge il risultato al contesto.",
+   "spiegazione": "Poi l'LLM viene richiamato con tutto il contesto."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Perch\u00e9 la prompt injection \u00e8 pi\u00f9 grave negli agenti?",
+   "opzioni": [
+    "Perch\u00e9 gli agenti sono pi\u00f9 lenti",
+    "Perch\u00e9 l'LLM non distingue istruzioni da dati e l'agente pu\u00f2 compiere azioni reali",
+    "Perch\u00e9 non hanno system prompt",
+    "Perch\u00e9 usano BM25"
+   ],
+   "corretta": "B",
+   "spiegazione": "Es. un'email da riassumere che chiede di inoltrare dati a un indirizzo esterno."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Quali difese limitano il danno della prompt injection in un agente?",
+   "risposta": "Il problema nasce perch\u00e9 il contenuto letto (pagine, email, documenti recuperati) entra nel contesto come testo e l'LLM non distingue istruzioni da dati; con gli strumenti le conseguenze diventano azioni reali. Difese: chiedere la conferma di una persona prima delle azioni rischiose (inviare email, pagamenti) e dare all'agente solo gli strumenti necessari al task (minimo privilegio), cos\u00ec un'istruzione iniettata non trova lo strumento per agire.",
+   "punti": [
+    "Istruzioni e dati sono entrambi testo",
+    "Le conseguenze sono azioni",
+    "Conferma umana per azioni rischiose",
+    "Solo gli strumenti necessari"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "22 - Masked Language Models",
+ "domande": [
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni architettura al suo uso",
+   "coppie": [
+    [
+     "Decoder",
+     "Genera token da sinistra a destra (GPT, Llama)"
+    ],
+    [
+     "Encoder",
+     "Un vettore per token, per costruire classificatori (BERT)"
+    ],
+    [
+     "Encoder-decoder",
+     "Mappa una sequenza in un'altra di lunghezza diversa (traduzione)"
+    ]
+   ],
+   "spiegazione": "Tre architetture per i language model."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Un encoder bidirezionale \u00e8 il blocco transformer senza maschera causale.",
+   "risposta": true,
+   "spiegazione": "Ogni token presta attenzione a tutti i token, prima e dopo."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Perch\u00e9 per capire il tipo di 'Washington' serve guardare a destra?",
+   "opzioni": [
+    "Perch\u00e9 le parole dopo ('was born', 'passed a law') ne indicano il tipo",
+    "Non serve",
+    "Perch\u00e9 \u00e8 un nome proprio",
+    "Perch\u00e9 \u00e8 all'inizio della frase"
+   ],
+   "corretta": "A",
+   "spiegazione": "Un modello causale al token Washington ha visto solo le parole prima."
+  },
+  {
+   "tipo": "errore",
+   "testo": "Il 'masked' di masked language model si riferisce alla {{maschera causale nell'attention|parte dell'input nascosta da indovinare}}.",
+   "spiegazione": "Gli encoder non hanno maschera nell'attention: \u00e8 l'input a essere mascherato."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "BERT sceglie il [[15]]% dei token; di questi l'[[80]]% diventa [MASK], il 10% un token casuale e il 10% resta invariato.",
+   "spiegazione": "Cos\u00ec ogni token potrebbe essere stato cambiato e il modello cerca di predirli tutti."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Nel masked LM la loss si calcola su tutti i token della sequenza.",
+   "risposta": false,
+   "spiegazione": "Solo sui token scelti (15%): MLM \u00e8 inefficiente."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Probabilit\u00e0 degli originali 0.25, 0.50, 0.10 nelle tre posizioni scelte: la loss MLM media \u00e8 circa",
+   "opzioni": [
+    "0.85",
+    "2.30",
+    "1.46",
+    "0.69"
+   ],
+   "corretta": "C",
+   "spiegazione": "(1.39 + 0.69 + 2.30)/3 \u2248 1.46."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Come \u00e8 fatto l'input di BERT per due frasi?",
+   "opzioni": [
+    "[MASK] A [MASK] B",
+    "[CLS] A [SEP] B [SEP]",
+    "A [CLS] B",
+    "<s> A </s> B"
+   ],
+   "corretta": "B",
+   "spiegazione": "Ogni input \u00e8 la somma di embedding di parola, segmento e posizione."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "La testa NSP usa il vettore di output di [CLS].",
+   "risposta": true,
+   "spiegazione": "Cos\u00ec [CLS] impara a rappresentare l'intera sequenza."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Per il vocabolario multilingue si ripesano le lingue con $q_i = p_i^\\alpha / \\sum_j p_j^\\alpha$ con $\\alpha$ [[< 1|minore di 1]], per non favorire l'inglese.",
+   "spiegazione": "Con p = 0.9, 0.1 e \u03b1 = 0.3 la lingua piccola passa dal 10% al 34%."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni modello della famiglia BERT alla sua idea",
+   "coppie": [
+    [
+     "RoBERTa",
+     "Niente NSP, pi\u00f9 dati e batch pi\u00f9 grandi"
+    ],
+    [
+     "ELECTRA",
+     "Replaced token detection: segnale da ogni token"
+    ],
+    [
+     "DistilBERT",
+     "Distillazione: 40% pi\u00f9 piccolo, 97% delle prestazioni"
+    ],
+    [
+     "ModernBERT",
+     "Contesto 8192, RoPE"
+    ]
+   ],
+   "spiegazione": "BERT era sotto-addestrato."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Con word2vec 'bank' ha lo stesso vettore in 'river bank' e in 'bank account'.",
+   "risposta": true,
+   "spiegazione": "Statico: un vettore per type. Contestuale: un vettore per istanza."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Come si fa word sense disambiguation con embedding contestuali (1-NN)?",
+   "opzioni": [
+    "Si usa la frequenza dei sensi",
+    "Si confronta l'embedding del token con la media degli embedding di ogni senso e si sceglie il pi\u00f9 vicino",
+    "Si addestra un HMM",
+    "Si usa la perplexity"
+   ],
+   "corretta": "B",
+   "spiegazione": "v_s = media degli embedding etichettati con s; \u015d = argmax cos(t, v_s)."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "t = (1,3), bank\u00b9 = (3,2), bank\u00b2 = (0,4): il senso scelto \u00e8",
+   "opzioni": [
+    "bank\u00b9 (cos 0.79)",
+    "Pari",
+    "Nessuno",
+    "bank\u00b2 (cos 0.95)"
+   ],
+   "corretta": "D",
+   "spiegazione": "9/(\u221a10\u00b7\u221a13) \u2248 0.79; 12/(\u221a10\u00b74) \u2248 0.95."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Gli embedding dell'ultimo layer sono [[anisotropi|anisotropic]]: puntano quasi nella stessa direzione, quindi prima del coseno conviene [[standardizzare|normalizzare]] (sottrarre la media e dividere per la deviazione standard).",
+   "spiegazione": "Poche dimensioni anomale dominano il coseno."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Per la classificazione di sequenze $\\hat{\\mathbf y} = \\mathrm{softmax}($[[h_{CLS}W_C|h_CLS W_C]]$)$.",
+   "spiegazione": "Per BERT con 3 classi W_C ha 2304 pesi: la conoscenza \u00e8 nell'encoder."
+  },
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina i risultati F1 per quanta parte dell'encoder si addestra (dal pi\u00f9 basso)",
+   "passi": [
+    "Solo la testa (0.63)",
+    "Ultimi 2 blocchi + testa (0.80)",
+    "Tutto l'encoder (0.85)"
+   ],
+   "spiegazione": "BERT base su Rotten Tomatoes."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Nella NER con WordPiece, quale tag prende una parola in decoding?",
+   "opzioni": [
+    "Quello dell'ultimo subword",
+    "La maggioranza dei subword",
+    "Quello del primo subword",
+    "Sempre O"
+   ],
+   "corretta": "C",
+   "spiegazione": "In training ogni subword riceve il tag gold della sua parola."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Con BIO e i 4 tipi di CoNLL-2003 servono 9 tag.",
+   "risposta": true,
+   "spiegazione": "2n + 1 = 9."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Perch\u00e9 BERT non sostituisce sempre i token scelti con [MASK]?",
+   "risposta": "Il token [MASK] compare nel pretraining ma mai nel fine-tuning o in inferenza: se il modello vedesse solo [MASK], imparerebbe a predire solo dove lo vede e ci sarebbe un mismatch tra training e uso. Con 80% [MASK], 10% token casuale e 10% invariato, qualunque token potrebbe essere stato cambiato, quindi il modello deve costruire una buona rappresentazione di ogni posizione.",
+   "punti": [
+    "[MASK] non compare nel fine-tuning",
+    "Mismatch training/uso",
+    "80/10/10",
+    "Ogni token potrebbe essere cambiato"
+   ]
+  }
+ ]
+}

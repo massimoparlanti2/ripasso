@@ -1,0 +1,217 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "25 - Structured State Spaces",
+ "domande": [
+  {
+   "tipo": "multipla",
+   "domanda": "Qual \u00e8 la domanda della lezione sugli state space model?",
+   "opzioni": [
+    "Come avere il training parallelo del transformer e lo stato fisso della RNN",
+    "Come eliminare la softmax",
+    "Come aumentare il vocabolario",
+    "Come rendere l'attention pi\u00f9 accurata"
+   ],
+   "corretta": "A",
+   "spiegazione": "RNN: stato fisso ma training sequenziale; transformer: parallelo ma O(L\u00b2) e KV cache crescente."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Per un modello da 8B tipo Llama-3 in bf16 la KV cache a 128K token occupa circa 16 GiB.",
+   "risposta": true,
+   "spiegazione": "128 KiB per token: 1 GiB a 8K, 16 GiB a 128K, 128 GiB a 1M."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Qual \u00e8 l'idea chiave degli SSM rispetto alle RNN classiche?",
+   "opzioni": [
+    "Usare la softmax",
+    "Eliminare lo stato",
+    "Togliere la non linearit\u00e0 dalla ricorrenza e tenerla tra i layer",
+    "Aggiungere pi\u00f9 non linearit\u00e0"
+   ],
+   "corretta": "C",
+   "spiegazione": "Una ricorrenza lineare si srotola in una convoluzione o in uno scan parallelo."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Un SSM a tempo continuo \u00e8 $\\mathbf h'(t) = \\mathbf A\\mathbf h(t) + \\mathbf Bx(t)$, $y(t) = $ [[\\mathbf C\\mathbf h(t)|C h(t)|Ch(t)]] (pi\u00f9 eventualmente $Dx(t)$).",
+   "spiegazione": "A: evoluzione dello stato; B: ingresso; C: lettura."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Un autovalore di A con parte reale negativa vicina a zero significa:",
+   "opzioni": [
+    "Dimentica subito",
+    "Decadimento lento: memoria lunga",
+    "Oscillazione senza decadimento",
+    "Lo stato esplode"
+   ],
+   "corretta": "B",
+   "spiegazione": "Memoria lunga \u27fa autovalori vicini all'asse immaginario; Im \u2260 0 d\u00e0 oscillazione."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Con lo zero-order hold $\\bar{\\mathbf A} = $ [[\\exp(\\Delta\\mathbf A)|exp(\u0394A)|e^{\u0394A}]].",
+   "spiegazione": "Gli autovalori discreti hanno modulo e^{\u0394Re \u03bb} < 1 per ogni \u0394 > 0: stabile per costruzione."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "La discretizzazione di Eulero in avanti \u00e8 stabile per ogni passo \u0394.",
+   "risposta": false,
+   "spiegazione": "Con a = \u22121 e \u0394 = 2.5, \u0100 = 1 \u2212 2.5 = \u22121.5: la ricorrenza esplode."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega il valore di \u0394 al comportamento della memoria",
+   "coppie": [
+    [
+     "\u0394 piccolo",
+     "Lo stato resta quasi invariato, l'input entra poco: memoria lunga"
+    ],
+    [
+     "\u0394 grande",
+     "Il vecchio stato si dimentica e viene sostituito dall'input"
+    ]
+   ],
+   "spiegazione": "Mamba render\u00e0 \u0394 dipendente dal token: \u00e8 la selezione."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "SSM scalare con $\\bar A = 0.5$, $\\bar B = 1$, $C = 1$, input (1, 0, 2, 0). Le uscite sono:",
+   "opzioni": [
+    "1, 0.5, 2.25, 1.125",
+    "1, 0.5, 2, 1",
+    "1, 1.5, 3.5, 3.5",
+    "1, 0, 2, 0"
+   ],
+   "corretta": "A",
+   "spiegazione": "Kernel (1, 0.5, 0.25, 0.125): la ricorrenza e la convoluzione danno lo stesso risultato."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Il kernel di convoluzione di un SSM \u00e8 $\\bar{\\mathbf K} = (\\mathbf C\\bar{\\mathbf B}, \\mathbf C\\bar{\\mathbf A}\\bar{\\mathbf B}, \\dots,$ [[\\mathbf C\\bar{\\mathbf A}^{L-1}\\bar{\\mathbf B}|C \u0100^{L\u22121} B\u0304]]$)$.",
+   "spiegazione": "Lo stesso coefficiente per un input k passi indietro, qualunque sia t: tempo-invariante."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni vista di un layer SSM al suo uso",
+   "coppie": [
+    [
+     "Ricorrente",
+     "Generazione: O(N) per token, memoria costante"
+    ],
+    [
+     "Convoluzionale (FFT)",
+     "Training: tutte le uscite insieme, O(L log L)"
+    ],
+    [
+     "Scan parallelo",
+     "Training anche quando i coefficienti cambiano nel tempo"
+    ]
+   ],
+   "spiegazione": "S4 usa la convoluzione; S5, LRU e Mamba lo scan."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Lo scan parallelo richiede che la ricorrenza sia tempo-invariante.",
+   "risposta": false,
+   "spiegazione": "Richiede solo la linearit\u00e0: la composizione di mappe affini \u00e8 associativa, anche se a_t e b_t cambiano."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Quanti round servono allo scan parallelo per L = 1024?",
+   "opzioni": [
+    "1024",
+    "512",
+    "32",
+    "10"
+   ],
+   "corretta": "D",
+   "spiegazione": "log2(1024) = 10."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Cosa rappresenta lo stato di HiPPO-LegS?",
+   "opzioni": [
+    "I coefficienti della migliore approssimazione polinomiale (Legendre) di tutta la storia dell'input",
+    "La KV cache",
+    "Gli ultimi N token",
+    "Un istogramma dei token"
+   ],
+   "corretta": "A",
+   "spiegazione": "Memoria come approssimazione online di funzioni; LegS pesa uniformemente tutto il passato."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni misura di HiPPO a cosa ricorda",
+   "coppie": [
+    [
+     "LegT",
+     "Una finestra scorrevole di lunghezza \u03b8"
+    ],
+    [
+     "LagT",
+     "Passato che decade esponenzialmente"
+    ],
+    [
+     "LegS",
+     "Tutta la storia, uniformemente"
+    ]
+   ],
+   "spiegazione": "S4 usa LegS."
+  },
+  {
+   "tipo": "errore",
+   "testo": "S4 calcola il kernel in modo efficiente diagonalizzando direttamente la matrice HiPPO, che {{\u00e8 ben condizionata|ha una matrice di cambio base con elementi enormi (circa 10^25 per N = 64)}}.",
+   "spiegazione": "Per questo S4 usa la forma Normal Plus Low Rank (NPLR)."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "S4 \u00e8 stato il primo modello a superare il caso su Path-X (96.4%).",
+   "risposta": true,
+   "spiegazione": "Tutti i transformer efficienti erano al 50%."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni modello alla sua semplificazione",
+   "coppie": [
+    [
+     "S4D",
+     "A diagonale complessa, senza termine di rango basso"
+    ],
+    [
+     "S5",
+     "Un solo SSM MIMO con stato condiviso, calcolato con lo scan"
+    ],
+    [
+     "LRU",
+     "Parte da una RNN: niente tanh, diagonale, autovalori vicini a 1"
+    ]
+   ],
+   "spiegazione": "Basta una ricorrenza lineare diagonale ben inizializzata e normalizzata."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Perch\u00e9 un SSM tempo-invariante non pu\u00f2 ignorare i riempitivi 'um', 'uh'?",
+   "opzioni": [
+    "Perch\u00e9 ha troppi parametri",
+    "Perch\u00e9 usa la softmax",
+    "Perch\u00e9 pesa un token in base alla distanza, non al contenuto",
+    "Perch\u00e9 non ha stato"
+   ],
+   "corretta": "C",
+   "spiegazione": "Lo stesso filtro per ogni token: servono gli SSM selettivi (Mamba)."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Spiega le due viste, ricorrente e convoluzionale, di un SSM lineare e quando si usa ciascuna.",
+   "risposta": "Un SSM discreto h_t = \u0100 h_{t\u22121} + B\u0304 x_t, y_t = C h_t \u00e8 una ricorrenza lineare. Srotolandola da h = 0 si ottiene y_t = \u03a3_k C \u0100^k B\u0304 x_{t\u2212k}: una convoluzione con il kernel K\u0304 = (CB\u0304, C\u0100B\u0304, \u2026, C\u0100^{L\u22121}B\u0304), uguale per tutte le posizioni perch\u00e9 il sistema \u00e8 tempo-invariante. In training si usa la vista convoluzionale, calcolando tutte le uscite insieme con la FFT in O(L log L). In generazione si usa la vista ricorrente: un passo alla volta con stato di dimensione N, costo e memoria costanti per token (S4 genera 60 volte pi\u00f9 veloce di un transformer).",
+   "punti": [
+    "Ricorrenza lineare",
+    "Srotolata = convoluzione con kernel K\u0304",
+    "Training: FFT",
+    "Generazione: ricorrenza, O(1) per token"
+   ]
+  }
+ ]
+}

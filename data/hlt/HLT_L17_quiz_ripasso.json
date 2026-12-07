@@ -1,0 +1,196 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "17 - Pretraining",
+ "domande": [
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Il pretraining di un LLM richiede dati etichettati a mano.",
+   "risposta": false,
+   "spiegazione": "\u00c8 self-supervised: la sequenza dei token \u00e8 la sua stessa supervisione, ogni token del corpus \u00e8 un esempio."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "La cross-entropy loss per il token successivo \u00e8 $L_{CE} = -\\log \\hat{\\mathbf y}_t[$[[w_{t+1}|token successivo|w_t+1]]$]$, mediata sulle posizioni della sequenza.",
+   "spiegazione": "Con y one-hot, la somma su V si riduce al log della probabilit\u00e0 assegnata al token vero."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Se il modello assegna probabilit\u00e0 0.44 al token vero, la loss (log naturale) vale circa:",
+   "opzioni": [
+    "0.82",
+    "1.11",
+    "0.44",
+    "2.53"
+   ],
+   "corretta": "A",
+   "spiegazione": "\u2212ln 0.44 \u2248 0.82."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Cos'\u00e8 il teacher forcing?",
+   "opzioni": [
+    "Dare sempre al modello la storia corretta, ignorando la sua predizione",
+    "Aggiornare solo l'ultimo layer",
+    "Mascherare il 15% dei token",
+    "Usare un modello maestro per generare i dati"
+   ],
+   "corretta": "A",
+   "spiegazione": "La loss confronta la predizione con il token vero, e il token vero prosegue come input."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Grazie alla maschera causale, in un solo passaggio si valutano tutte le N posizioni della finestra.",
+   "risposta": true,
+   "spiegazione": "I target sono noti e nessuna posizione vede il proprio target: training parallelo."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Come si riempiono le finestre di contesto con documenti brevi?",
+   "opzioni": [
+    "Si ripete lo stesso documento",
+    "Si aggiunge padding fino a N",
+    "Si concatenano documenti separati da un token di fine testo",
+    "Si scartano"
+   ],
+   "corretta": "C",
+   "spiegazione": "Cos\u00ec tutti gli N token servono al training."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Un base model segue affidabilmente le istruzioni dell'utente.",
+   "risposta": false,
+   "spiegazione": "Continua il testo; seguire istruzioni \u00e8 il compito dell'instruction tuning."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Il numero di parametri di un transformer si approssima con $12\\,L\\,d^2 + $ [[|V|d|V d|vocabolario per d]], con weight tying.",
+   "spiegazione": "4d\u00b2 per l'attention pi\u00f9 8d\u00b2 per la FFN per layer, pi\u00f9 la matrice di embedding."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "La KV cache in inferenza memorizza:",
+   "opzioni": [
+    "I logit",
+    "Solo key e value",
+    "Gli score q\u00b7k",
+    "Query, key e value"
+   ],
+   "corretta": "B",
+   "spiegazione": "Gli score si ricalcolano a ogni passo con la nuova query; key e value dei token precedenti si riprendono dalla cache."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Per token, quanti numeri occupa la KV cache su L layer di dimensione d?",
+   "opzioni": [
+    "$12Ld^2$",
+    "$4Ld^2$",
+    "$Ld$",
+    "$2Ld$"
+   ],
+   "corretta": "D",
+   "spiegazione": "Una key e un value per layer: 2d numeri, su L layer 2Ld. GPT-3: 2.36 M numeri, 4.7 MB a 2 byte."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Le scaling laws (Kaplan 2020) dicono che la loss scende come una legge di potenza in parametri, dati e compute.",
+   "risposta": true,
+   "spiegazione": "Una retta in scala log-log, prevedibile."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Il compute di training si approssima con $C \\approx$ [[6ND|6 N D]], e secondo Chinchilla servono circa [[20]] token per parametro.",
+   "spiegazione": "A budget fisso, modello e dati crescono insieme come \u221aC."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Llama 3.1 8B \u00e8 addestrato molto oltre il punto di Chinchilla per errore di progettazione.",
+   "risposta": false,
+   "spiegazione": "\u00c8 voluto: circa 1900 token per parametro per avere un modello piccolo ed economico in inferenza."
+  },
+  {
+   "tipo": "errore",
+   "testo": "Chinchilla (70B, 1.4T token) ha fatto meglio di Gopher (280B) con {{un budget di calcolo molto pi\u00f9 grande|lo stesso budget di calcolo}}: molti modelli precedenti erano troppo grandi per i loro dati.",
+   "spiegazione": "Il punto \u00e8 la diversa ripartizione dello stesso budget tra parametri e token."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "La perplexity \u00e8 $\\mathrm{PP} = \\exp($[[cross-entropia media|loss media|cross-entropy media]]$)$.",
+   "spiegazione": "PP = P(w_1:T)^(\u22121/T); loss pi\u00f9 bassa = perplexity pi\u00f9 bassa."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Si pu\u00f2 confrontare la perplexity di due modelli con tokenizer diversi.",
+   "risposta": false,
+   "spiegazione": "PP dipende dal numero di token: stesso testo, P = 0.001, d\u00e0 5.6 con 4 token e 3.2 con 6."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Cos'\u00e8 la data contamination?",
+   "opzioni": [
+    "Il test set entra nei dati di training, e la metrica sovrastima",
+    "Errori di tokenizzazione",
+    "Dati di training tossici",
+    "Duplicati nel training"
+   ],
+   "corretta": "A",
+   "spiegazione": "I modelli si addestrano sul web, dove stanno molti test. Rimedio: rilasciare i dati o riportarne la sovrapposizione."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni elemento della valutazione al suo significato",
+   "coppie": [
+    [
+     "MMLU",
+     "Domande a scelta multipla su 57 aree"
+    ],
+    [
+     "GSM8k",
+     "Problemi di matematica passo per passo"
+    ],
+    [
+     "LLM-as-a-judge",
+     "Un LLM valuta le risposte con un prompt accurato"
+    ],
+    [
+     "Legge di Goodhart",
+     "Ottimizzare una metrica ne ottimizza propriet\u00e0 accidentali"
+    ]
+   ],
+   "spiegazione": "Benchmark, giudici e proxy metric hanno limiti diversi."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Quale effetto collaterale hanno i filtri di tossicit\u00e0 sui dati di pretraining?",
+   "opzioni": [
+    "Segnalano spesso testi non tossici in dialetti minoritari, aggiungendo skew",
+    "Eliminano il copyright",
+    "Aumentano la tossicit\u00e0",
+    "Nessuno"
+   ],
+   "corretta": "A",
+   "spiegazione": "Inoltre modelli addestrati su dati filtrati riconoscono peggio la tossicit\u00e0 (Longpre 2024)."
+  },
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina le quattro fasi di training di un LLM",
+   "passi": [
+    "Pretraining",
+    "Instruction tuning",
+    "Preference alignment",
+    "RL con ricompense verificabili"
+   ],
+   "spiegazione": "Questo capitolo \u00e8 la fase 1: dal modello casuale al base model."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Spiega cos'\u00e8 la KV cache e quanto costa in memoria per GPT-3.",
+   "risposta": "In inferenza si genera un token alla volta: per il nuovo token servono query, key e value, ma key e value dei token precedenti sono gi\u00e0 stati calcolati. Si salvano e si riprendono dalla memoria; gli score si ricalcolano perch\u00e9 cambia la query. Per token e per layer servono una key e un value, 2d numeri; su L layer 2Ld. GPT-3 (L = 96, d = 12 288): 2.36 milioni di numeri, 4.7 MB a 2 byte per token, circa 9.7 GB per una finestra di 2048 token. Meno calcolo, pi\u00f9 memoria; da qui GQA.",
+   "punti": [
+    "Si salvano key e value, non le query",
+    "2Ld numeri per token",
+    "GPT-3: 4.7 MB per token",
+    "Trade-off calcolo/memoria"
+   ]
+  }
+ ]
+}

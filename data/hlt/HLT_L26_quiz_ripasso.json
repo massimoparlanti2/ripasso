@@ -1,0 +1,231 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "26 - Selective State Spaces",
+ "domande": [
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Gli SSM tempo-invarianti battono l'attention su Long Range Arena ma perdono sul language modeling.",
+   "risposta": true,
+   "spiegazione": "Su LRA vincono di circa 30 punti, sul linguaggio perdono circa 4 punti di perplexity: manca la selettivit\u00e0."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni task sintetico alla sua descrizione",
+   "coppie": [
+    [
+     "Copying a distanza fissa",
+     "Risolvibile da un filtro fisso"
+    ],
+    [
+     "Selective copying",
+     "Token da copiare sparsi tra token di rumore"
+    ],
+    [
+     "Induction heads",
+     "\u2026X Y\u2026X \u2192 Y"
+    ],
+    [
+     "MQAR",
+     "Coppie chiave-valore interrogate pi\u00f9 volte in ordine qualunque"
+    ]
+   ],
+   "spiegazione": "Solo il primo \u00e8 risolvibile da un modello tempo-invariante."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Secondo Zoology, da dove viene l'82% del gap di perplexity con l'attention?",
+   "opzioni": [
+    "Dalla lunghezza delle sequenze",
+    "Dalla tokenizzazione",
+    "Dai token che richiedono associative recall (bigrammi gi\u00e0 visti nel contesto)",
+    "Dalle parole rare"
+   ],
+   "corretta": "C",
+   "spiegazione": "Arora et al. 2024."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "In Mamba (S6) $\\mathbf B_t = \\mathbf W_B\\mathbf x_t$, $\\mathbf C_t = \\mathbf W_C\\mathbf x_t$ e $\\Delta_t = $ [[\\mathrm{softplus}(\\mathbf W_\\Delta\\mathbf x_t + b)|softplus(W_\u0394 x_t + b)]].",
+   "spiegazione": "Softplus tiene \u0394 > 0, cos\u00ec ZOH resta stabile; A resta un parametro."
+  },
+  {
+   "tipo": "errore",
+   "testo": "Con la selezione Mamba {{continua a usare la convoluzione con FFT|perde la convoluzione e usa lo scan parallelo}}.",
+   "spiegazione": "La ricorrenza resta lineare nello stato, quindi lo scan funziona."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Con N = 1, A = \u22121, B = 1, la ricorrenza di Mamba diventa h_t = (1 \u2212 g_t) h_{t\u22121} + g_t x_t, con un gate che dipende solo da x_t.",
+   "risposta": true,
+   "spiegazione": "Teorema 1 di Mamba: \u00e8 un gate come nelle GRU, ma non dipende da h_{t\u22121}, quindi la ricorrenza resta lineare."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Per un riempitivo come 'um', che valore di \u0394_t impara Mamba?",
+   "opzioni": [
+    "Negativo",
+    "Uguale per tutti i token",
+    "Grande: resetta lo stato",
+    "Vicino a 0: conserva lo stato e ignora il token"
+   ],
+   "corretta": "D",
+   "spiegazione": "Parole di contenuto: \u0394 grande, lo stato si resetta su di esse."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni grandezza di Mamba al suo ruolo",
+   "coppie": [
+    [
+     "$\\mathbf B_t$",
+     "Dove scrivere nello stato (chiave)"
+    ],
+    [
+     "$\\mathbf C_t$",
+     "Da dove leggere (query)"
+    ],
+    [
+     "$x_t$",
+     "Cosa si scrive (valore)"
+    ],
+    [
+     "$\\Delta_t$",
+     "Quanto conservare o resettare"
+    ]
+   ],
+   "spiegazione": "Mamba-2 rende esatta l'analogia con l'attention."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Perch\u00e9 Mamba non scrive \u0100 e B\u0304 nella memoria della GPU?",
+   "opzioni": [
+    "Perch\u00e9 sono sparsi",
+    "Perch\u00e9 sono costanti",
+    "Perch\u00e9 esistono per ogni token: un tensore N volte pi\u00f9 grande dell'input; li costruisce on chip in uno scan fuso",
+    "Perch\u00e9 usa la FFT"
+   ],
+   "corretta": "C",
+   "spiegazione": "Hardware-aware: scan fuso 20\u201340\u00d7 pi\u00f9 veloce di un'implementazione standard."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "A cosa serve la Conv1d causale (kernel 4) nel blocco Mamba?",
+   "opzioni": [
+    "A sostituire l'MLP",
+    "A dare accesso diretto ai token appena precedenti, utile per il recall",
+    "A calcolare la softmax",
+    "A ridurre il vocabolario"
+   ],
+   "corretta": "B",
+   "spiegazione": "Ha il ruolo dello shift SSM di H3."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Il blocco Mamba ha bisogno di positional encoding.",
+   "risposta": false,
+   "spiegazione": "La ricorrenza conosce l'ordine."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Linear attention con decadimento: $\\mathbf S_t = $ [[a_t|a_t \\mathbf S_{t-1}]]$\\,\\mathbf S_{t-1} + \\mathbf k_t\\mathbf v_t^\\top$, con lettura $\\mathbf o_t = \\mathbf S_t^\\top\\mathbf q_t$.",
+   "spiegazione": "Con a_t = 1 si torna alla linear attention, che non dimentica mai."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Con $a_2 = 0.5$ e $a_3 = 0.8$, l'elemento $\\Gamma_{31}$ della maschera di decadimento vale:",
+   "opzioni": [
+    "1.3",
+    "0.5",
+    "0.4",
+    "0.8"
+   ],
+   "corretta": "C",
+   "spiegazione": "\u0393_31 = a_3 \u00b7 a_2 = 0.4."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni elemento di Mamba-2 al suo corrispondente nell'attention (SSD)",
+   "coppie": [
+    [
+     "$\\mathbf C_t$",
+     "Query"
+    ],
+    [
+     "$\\mathbf B_t$",
+     "Key"
+    ],
+    [
+     "$\\mathbf x_t$",
+     "Value"
+    ],
+    [
+     "$a_t$",
+     "Maschera di decadimento \u0393"
+    ]
+   ],
+   "spiegazione": "Con decadimento scalare per head un SSM selettivo \u00e8 linear attention mascherata."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Mamba-2 permette uno stato pi\u00f9 grande (N = 64\u2013256) quasi allo stesso costo, e uno stato pi\u00f9 grande migliora il recall.",
+   "risposta": true,
+   "spiegazione": "SSD usa moltiplicazioni di matrici sui tensor core."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Nei modelli ibridi, quale frazione di layer di attention risulta circa ottimale?",
+   "opzioni": [
+    "Circa 10%",
+    "50%",
+    "90%",
+    "0%"
+   ],
+   "corretta": "A",
+   "spiegazione": "Con 6 layer di attention su 48 la perplexity scende da 8.60 a 8.26; di pi\u00f9 non aiuta."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Un modello ricorrente con stato fisso pu\u00f2 risolvere MQAR con un numero arbitrario di coppie.",
+   "risposta": false,
+   "spiegazione": "Limite inferiore: servono \u03a9(N) bit di stato per N coppie."
+  },
+  {
+   "tipo": "errore",
+   "testo": "La delta rule aggiorna lo stato {{sommando sempre k_t v_t^T come la linear attention|leggendo il valore attuale, confrontandolo con v_t e correggendo}}, quindi sovrascrive un'associazione invece di sovrapporla.",
+   "spiegazione": "S_t = S_{t\u22121} + \u03b2 k_t (v_t \u2212 S_{t\u22121}^T k_t)^T: un passo di SGD su una loss di regressione."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni architettura ibrida alla sua composizione",
+   "coppie": [
+    [
+     "Jamba",
+     "1 attention ogni 7 Mamba-1, pi\u00f9 MoE"
+    ],
+    [
+     "Samba",
+     "Mamba-1 pi\u00f9 sliding-window attention"
+    ],
+    [
+     "Nemotron-H 8B",
+     "Mamba-2 con 4 layer di attention su 52"
+    ],
+    [
+     "Kimi Linear",
+     "3 KDA per 1 attention piena"
+    ]
+   ],
+   "spiegazione": "La maggior parte dei layer \u00e8 una ricorrenza lineare; pochi layer di attention per il recall esatto."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Cosa aggiunge la selettivit\u00e0 di Mamba rispetto a S4 e quale prezzo comporta?",
+   "risposta": "In S4 B, C e \u0394 sono parametri uguali per ogni token: il modello \u00e8 tempo-invariante e pesa i token per distanza, non per contenuto, quindi non pu\u00f2 ignorare riempitivi n\u00e9 fare associative recall. Mamba rende B_t, C_t e \u0394_t funzioni del token: \u0394_t fa da gate (piccolo conserva lo stato, grande lo resetta), B_t sceglie dove scrivere e C_t da dove leggere. Su selective copying passa dal 18% al 97% e generalizza le induction heads a sequenze molto pi\u00f9 lunghe. Il prezzo \u00e8 la perdita della convoluzione: niente kernel unico e niente FFT. Ma la ricorrenza resta lineare, quindi resta lo scan parallelo, implementato in modo hardware-aware.",
+   "punti": [
+    "S4 tempo-invariante, pesa per distanza",
+    "B, C, \u0394 dipendenti dal token",
+    "\u0394 come gate, B scrive, C legge",
+    "Si perde la convoluzione, resta lo scan"
+   ]
+  }
+ ]
+}

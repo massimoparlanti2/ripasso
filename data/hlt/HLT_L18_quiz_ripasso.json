@@ -1,0 +1,199 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "18 - Post-training: Instructions",
+ "domande": [
+  {
+   "tipo": "multipla",
+   "domanda": "Perch\u00e9 un base model va post-addestrato?",
+   "opzioni": [
+    "Perch\u00e9 non conosce la lingua",
+    "Perch\u00e9 l'obiettivo di pretraining \u00e8 disallineato da ci\u00f2 che serve alle persone: segue male le istruzioni e pu\u00f2 essere dannoso",
+    "Perch\u00e9 \u00e8 troppo piccolo",
+    "Perch\u00e9 non ha una LM head"
+   ],
+   "corretta": "B",
+   "spiegazione": "Due problemi: non utile e dannoso."
+  },
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina le fasi del post-training",
+   "passi": [
+    "Instruction tuning (SFT)",
+    "Preference alignment (RLHF, DPO)",
+    "RLVR"
+   ],
+   "spiegazione": "Tutte partono dal modello della fase precedente."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Nell'instruction tuning si usa un obiettivo diverso dal pretraining.",
+   "risposta": false,
+   "spiegazione": "Stesso obiettivo: cross-entropia sul token successivo, ma calcolata solo sui token della risposta."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Nell'SFT la loss si calcola solo sui token della [[risposta|risposta dell'assistente]]; l'istruzione fa da contesto.",
+   "spiegazione": "Il modello non deve imparare a scrivere l'istruzione, che \u00e8 data."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Istruzione con \u2212ln totale 7.24, risposta 'buona notte </s>' con probabilit\u00e0 0.40, 0.80, 0.90. La loss media sulla sola risposta \u00e8 circa:",
+   "opzioni": [
+    "1.06",
+    "1.25",
+    "0.42",
+    "0.92"
+   ],
+   "corretta": "C",
+   "spiegazione": "(0.92 + 0.22 + 0.11)/3 \u2248 0.42; su tutti gli 8 token sarebbe 8.49/8 \u2248 1.06."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "A cosa servono i marcatori del chat template (es. <|user|>, <|assistant|>)?",
+   "opzioni": [
+    "A separare i layer",
+    "A comprimere il testo",
+    "A indicare chi parla; in inferenza il prompt finisce con <|assistant|>",
+    "A mascherare i token"
+   ],
+   "corretta": "C",
+   "spiegazione": "Il modello scrive la risposta e si ferma quando genera </s>."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni fonte di dati di istruzione alla sua descrizione",
+   "coppie": [
+    [
+     "Scritti da persone",
+     "Annotatori scrivono istruzioni e risposte"
+    ],
+    [
+     "Convertiti con template",
+     "Dataset NLP esistenti trasformati in istruzione e risposta"
+    ],
+    [
+     "Generati da LLM",
+     "Es. domande dannose parafrasate con risposte sicure controllate"
+    ]
+   ],
+   "spiegazione": "500 istruzioni di sicurezza riducono molto la nocivit\u00e0 (Bianchi 2024)."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Per valutare l'instruction tuning si esclude un intero cluster di task simili, non un solo task.",
+   "risposta": true,
+   "spiegazione": "Molti task sono simili (25 dataset di entailment in Super-NaturalInstructions): si testa su task davvero mai visti."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Quanta memoria serve per il full fine-tuning di un modello da 7B con Adam in precisione mista?",
+   "opzioni": [
+    "3.5 GB",
+    "14 GB",
+    "112 GB",
+    "28 GB"
+   ],
+   "corretta": "C",
+   "spiegazione": "Circa 16 byte per parametro: 7B \u00d7 16 = 112 GB, pi\u00f9 di una GPU da 80 GB."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "In LoRA $W$ resta congelata e l'output \u00e8 $h = xW + $ [[xAB|x A B]], con $A$ di forma $k\\times r$ e $B$ di forma $r\\times d$.",
+   "spiegazione": "Si addestrano solo A e B; r \u226a k, d."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "All'inizio del training LoRA, AB = 0, quindi il modello parte esattamente come quello pre-addestrato.",
+   "risposta": true,
+   "spiegazione": "A casuale e B = 0."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Per una matrice $4096\\times4096$ con LoRA di rango 8, i parametri addestrabili sono:",
+   "opzioni": [
+    "8 192",
+    "65 536",
+    "32 768",
+    "16 777 216"
+   ],
+   "corretta": "B",
+   "spiegazione": "r(k + d) = 8 \u00d7 8192 = 65 536, lo 0.39% del full fine-tuning."
+  },
+  {
+   "tipo": "errore",
+   "testo": "LoRA ha un costo aggiuntivo in inferenza perch\u00e9 {{bisogna calcolare sempre xAB separatamente|AB si pu\u00f2 sommare a W una volta sola}}.",
+   "spiegazione": "AB ha la forma di W: si sostituisce W con W + AB e l'inferenza costa uguale."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Cos'\u00e8 QLoRA?",
+   "opzioni": [
+    "LoRA con rango 1",
+    "Una forma di quantizzazione delle attivazioni",
+    "Modello base congelato quantizzato a 4 bit e matrici LoRA a 16 bit",
+    "LoRA solo su W^Q"
+   ],
+   "corretta": "C",
+   "spiegazione": "Dettmers 2023: un modello da 65B su una GPU da 48 GB."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "La quantizzazione 4-bit NormalFloat mette pi\u00f9 livelli dove i pesi sono pi\u00f9 densi.",
+   "risposta": true,
+   "spiegazione": "I pesi sono circa normali: 16 livelli non uniformi."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni modo di fare fine-tuning di un 7B alla memoria richiesta",
+   "coppie": [
+    [
+     "Full fine-tuning",
+     "112 GB"
+    ],
+    [
+     "LoRA, pesi a 16 bit",
+     "14 GB"
+    ],
+    [
+     "QLoRA, pesi a 4 bit",
+     "3.5 GB"
+    ]
+   ],
+   "spiegazione": "16, 2 e 0.5 byte per parametro."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Qual \u00e8 la differenza tra zero-shot e few-shot prompting?",
+   "opzioni": [
+    "Il few-shot include alcune dimostrazioni etichettate nel prompt",
+    "Il few-shot aggiorna i pesi",
+    "Nessuna",
+    "Lo zero-shot usa un system prompt"
+   ],
+   "corretta": "A",
+   "spiegazione": "Le dimostrazioni mostrano il task invece di descriverlo."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "L'in-context learning aggiorna i pesi del modello.",
+   "risposta": false,
+   "spiegazione": "Cambiano solo contesto e attivazioni; a fine conversazione ci\u00f2 che \u00e8 stato appreso si perde."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Il [[system prompt]] \u00e8 un'istruzione anteposta in silenzio a ogni testo dell'utente, con ruolo, tono e contesto.",
+   "spiegazione": "Pu\u00f2 essere lungo migliaia di token e ha un proprio marcatore nel template."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Spiega come funziona LoRA e perch\u00e9 \u00e8 conveniente.",
+   "risposta": "LoRA congela la matrice pre-addestrata W (k\u00d7d) e scrive l'aggiornamento come prodotto di due matrici piccole A (k\u00d7r) e B (r\u00d7d), con r \u226a k, d: h = xW + xAB. Si addestrano solo A e B (all'inizio B = 0, quindi si parte dal modello originale). I parametri passano da kd a r(k + d): per 4096\u00d74096 e r = 8, da 16.8 M a 65 536. Niente gradienti n\u00e9 stato di Adam per i pesi congelati, quindi molta meno memoria; nessun costo in inferenza perch\u00e9 AB si somma a W; moduli intercambiabili per dominio.",
+   "punti": [
+    "W congelata, aggiornamento AB a basso rango",
+    "r(k+d) invece di kd parametri",
+    "Meno memoria",
+    "Nessun costo in inferenza, moduli intercambiabili"
+   ]
+  }
+ ]
+}

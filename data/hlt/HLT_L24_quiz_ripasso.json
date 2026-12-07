@@ -1,0 +1,213 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "24 - RNNs and LSTMs",
+ "domande": [
+  {
+   "tipo": "multipla",
+   "domanda": "Qual \u00e8 il costo di generazione per token di una RNN rispetto a un transformer?",
+   "opzioni": [
+    "Transformer O(1)",
+    "Uguale",
+    "RNN O(L\u00b2)",
+    "RNN O(1) per token con stato fisso; transformer cresce con la posizione"
+   ],
+   "corretta": "D",
+   "spiegazione": "Il prezzo della RNN \u00e8 il training sequenziale."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "In una RNN semplice $\\mathbf h_t = g(\\mathbf U\\mathbf h_{t-1} + $ [[\\mathbf W\\mathbf x_t|W x_t|Wx_t]]$)$ e $\\mathbf y_t = \\mathrm{softmax}(\\mathbf V\\mathbf h_t)$.",
+   "spiegazione": "Gli stessi U, V, W a ogni passo."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "In una RNN srotolata su 20 passi ci sono 20 insiemi diversi di parametri.",
+   "risposta": false,
+   "spiegazione": "I pesi sono condivisi nel tempo: 20 copie nel grafo, stessi parametri."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Nella backpropagation through time i gradienti di U, V, W:",
+   "opzioni": [
+    "Si calcolano solo all'ultimo passo",
+    "Si sommano su tutti i passi",
+    "Si mediano solo sul primo passo",
+    "Non servono"
+   ],
+   "corretta": "B",
+   "spiegazione": "Forward in ordine temporale, backward a ritroso, gradienti sommati."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Durante il training di un RNN LM si usa il [[teacher forcing]]: al passo successivo l'input \u00e8 la parola corretta, non quella predetta.",
+   "spiegazione": "Target = parola successiva del corpus, loss cross-entropy."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Perch\u00e9 il weight tying conta molto in un RNN LM con $|V| = 50\\,000$ e $d = 512$?",
+   "opzioni": [
+    "Perch\u00e9 U \u00e8 grande",
+    "Perch\u00e9 riduce la lunghezza delle sequenze",
+    "Perch\u00e9 E e V hanno 25.6 M parametri ciascuna, mentre W + U solo 0.5 M",
+    "Perch\u00e9 rende la RNN bidirezionale"
+   ],
+   "corretta": "C",
+   "spiegazione": "Si usa E trasposta al posto di V: meno parametri e perplexity migliore."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni task alla sua architettura RNN",
+   "coppie": [
+    [
+     "Sequence labeling",
+     "Una softmax sui tag a ogni passo"
+    ],
+    [
+     "Sequence classification",
+     "Ultimo stato (o pooling) + FFN + softmax"
+    ],
+    [
+     "Language modeling",
+     "Il token successivo a ogni passo"
+    ],
+    [
+     "Encoder-decoder",
+     "Una sequenza d'uscita di lunghezza diversa"
+    ]
+   ],
+   "spiegazione": "Quattro architetture della lezione."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Una RNN bidirezionale pu\u00f2 generare testo parola per parola.",
+   "risposta": false,
+   "spiegazione": "La parte backward ha bisogno delle parole future, che in generazione non esistono."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Un fattore di gradiente 0.5 per passo, dopo 20 passi, porta il gradiente a circa:",
+   "opzioni": [
+    "Invariato",
+    "Un milionesimo",
+    "Un millesimo",
+    "Un decimo"
+   ],
+   "corretta": "B",
+   "spiegazione": "0.5^10 \u2248 1/1000, 0.5^20 \u2248 1/1 000 000: vanishing."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni problema al suo rimedio",
+   "coppie": [
+    [
+     "Exploding gradient",
+     "Gradient clipping"
+    ],
+    [
+     "Vanishing gradient",
+     "Cambiare architettura: gate (LSTM, GRU)"
+    ]
+   ],
+   "spiegazione": "Pascanu et al. 2013."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Gradient clipping con $\\theta = 1$ su $\\mathbf g = [3,4]$ d\u00e0:",
+   "opzioni": [
+    "[0.6, 0.8]",
+    "[1, 1]",
+    "[0.3, 0.4]",
+    "[3, 4]"
+   ],
+   "corretta": "A",
+   "spiegazione": "Norma 5 > 1: g \u2190 g/5, stessa direzione, norma 1."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni gate della LSTM al suo compito",
+   "coppie": [
+    [
+     "Forget gate",
+     "Cosa scartare del contesto"
+    ],
+    [
+     "Input (add) gate",
+     "Cosa memorizzare della nuova informazione"
+    ],
+    [
+     "Output gate",
+     "Quale parte del contesto esporre in h_t"
+    ]
+   ],
+   "spiegazione": "Ognuno \u00e8 uno strato con sigmoide che moltiplica elemento per elemento."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Nella LSTM $\\mathbf c_t = \\mathbf f_t\\odot\\mathbf c_{t-1} + $ [[\\mathbf i_t\\odot\\mathbf g_t|i_t \u2299 g_t|i_t*g_t]] e $\\mathbf h_t = \\mathbf o_t\\odot\\tanh(\\mathbf c_t)$.",
+   "spiegazione": "Da c_{t\u22121} a c_t solo un prodotto e una somma."
+  },
+  {
+   "tipo": "errore",
+   "testo": "La LSTM risolve il vanishing gradient perch\u00e9 da c_{t\u22121} a c_t {{passa per una matrice di pesi e una tanh|ci sono solo un prodotto per f_t e una somma}}.",
+   "spiegazione": "Con f_t \u2248 1 contesto e gradiente passano quasi invariati per molti passi."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Quanti parametri (senza bias) ha uno strato LSTM con $d_{in} = 100$ e $d_h = 200$?",
+   "opzioni": [
+    "240 000",
+    "60 000",
+    "120 000",
+    "180 000"
+   ],
+   "corretta": "A",
+   "spiegazione": "4(100\u00b7200 + 200\u00b7200) = 240 000; una GRU ne ha 3 \u00d7 60 000 = 180 000."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Nella GRU l'update gate z_t fa insieme il lavoro di forget gate e input gate.",
+   "risposta": true,
+   "spiegazione": "h_t = z_t \u2299 h_{t\u22121} + (1 \u2212 z_t) \u2299 g_t: i due pesi sommano a 1."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Qual \u00e8 il collo di bottiglia dell'encoder-decoder senza attention?",
+   "opzioni": [
+    "Mancano i token speciali",
+    "Non si pu\u00f2 fare teacher forcing",
+    "Tutta la sorgente deve passare per un solo vettore, l'ultimo stato dell'encoder",
+    "Il decoder \u00e8 troppo lento"
+   ],
+   "corretta": "C",
+   "spiegazione": "L'inizio di una frase lunga pu\u00f2 essere rappresentato male."
+  },
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina i passi dell'attention di Bahdanau al passo i del decoder",
+   "passi": [
+    "Score: prodotto scalare tra $h^d_{i-1}$ e ogni $h^e_j$",
+    "Pesi: softmax sugli score",
+    "Contesto $c_i$: media pesata degli stati dell'encoder",
+    "$c_i$ entra nel calcolo di $h^d_i$"
+   ],
+   "spiegazione": "Un contesto diverso per ogni parola d'uscita."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Nel reservoir computing si addestra solo il readout, mentre la parte ricorrente resta casuale e fissa.",
+   "risposta": true,
+   "spiegazione": "Niente BPTT: una regressione lineare sul readout; echo state property."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Spiega perch\u00e9 una RNN semplice ha difficolt\u00e0 con le dipendenze a lunga distanza.",
+   "risposta": "Con BPTT il gradiente che arriva da k passi indietro \u00e8 un prodotto di k fattori, ognuno dato dalla matrice ricorrente U e dalla derivata della non linearit\u00e0 (per tanh tra 0 e 1). Se i fattori sono sotto 1 il prodotto svanisce esponenzialmente (0.5 per passo: un milionesimo dopo 20 passi), quindi una parola lontana non d\u00e0 gradiente e la rete non impara a usarla (vanishing). Se sono sopra 1 esplode. In pratica gli stati restano locali. L'exploding si cura con il clipping, il vanishing con architetture con gate come LSTM e GRU.",
+   "punti": [
+    "Prodotto di k fattori",
+    "Vanishing ed exploding",
+    "Esempio numerico",
+    "Rimedi: clipping, gate"
+   ]
+  }
+ ]
+}

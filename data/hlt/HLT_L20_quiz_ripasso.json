@@ -1,0 +1,215 @@
+{
+ "materia": "Human Language Technologies",
+ "lezione": "20 - From Tokens to Reasoners",
+ "domande": [
+  {
+   "tipo": "ordina",
+   "domanda": "Ordina i passi della pipeline FineWeb",
+   "passi": [
+    "Filtro sugli URL (blocklist)",
+    "Estrazione del testo dall'HTML",
+    "Filtro di lingua con fastText",
+    "Filtri di qualit\u00e0",
+    "Deduplicazione MinHash",
+    "Anonimizzazione dei dati personali"
+   ],
+   "spiegazione": "Da 96 snapshot di Common Crawl a 15T token (\u2248 44 TB)."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "In UTF-8 quanti byte occupa la lettera '\u00e0'?",
+   "opzioni": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "corretta": "A",
+   "spiegazione": "ASCII 1 byte, lettere accentate 2, emoji 4."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Un vocabolario pi\u00f9 grande d\u00e0 sequenze pi\u00f9 corte ma matrici di embedding e LM head pi\u00f9 grandi.",
+   "risposta": true,
+   "spiegazione": "Il trade-off della scelta del vocabolario (GPT-2 50K, Llama 3 128K, XLM-V 900K)."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Il pretraining pu\u00f2 essere visto come una [[compressione con perdita|lossy compression]] dell'intero crawl nei parametri.",
+   "spiegazione": "Per predire bene il token successivo il modello deve assorbire fatti e conoscenze."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Nella formula C \u2248 6ND, da dove viene il 6?",
+   "opzioni": [
+    "6 byte per parametro",
+    "Circa 2 FLOP per parametro per token nel forward e 4 nel backward",
+    "6 epoche",
+    "6 layer"
+   ],
+   "corretta": "B",
+   "spiegazione": "Forward 2ND, backward 4ND."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Un base model, a una domanda, risponde come un assistente.",
+   "risposta": false,
+   "spiegazione": "\u00c8 un generatore di documenti: continua il testo in modo plausibile."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Cos'\u00e8 il rigurgito in un base model?",
+   "opzioni": [
+    "Rifiutare di rispondere",
+    "Ripetere sempre lo stesso token",
+    "Recitare quasi parola per parola testi visti molte volte, come la Dichiarazione d'Indipendenza",
+    "Generare token speciali"
+   ],
+   "corretta": "C",
+   "spiegazione": "La memorizzazione cresce con la duplicazione: un motivo in pi\u00f9 per deduplicare."
+  },
+  {
+   "tipo": "completamento",
+   "testo": "Statisticamente un chatbot post-addestrato imita un [[annotatore esperto]] che segue un manuale: la conoscenza viene dal pretraining, persona, formato e stile dai dati SFT.",
+   "spiegazione": "InstructGPT: circa 40 annotatori e 13k prompt con dimostrazioni."
+  },
+  {
+   "tipo": "errore",
+   "testo": "Le allucinazioni nascono perch\u00e9 l'assistente produce la risposta {{corretta|statisticamente pi\u00f9 plausibile}}, imitando risposte sicure scritte da esperti.",
+   "spiegazione": "La fluidit\u00e0 non \u00e8 conoscenza: biografia sicura e fluente di una persona inventata."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni rimedio alle allucinazioni alla sua idea",
+   "coppie": [
+    [
+     "Insegnare a dire 'non lo so'",
+     "Esempi di rifiuto dove il modello sbaglia sistematicamente"
+    ],
+    [
+     "Uso di strumenti",
+     "Token speciali avviano una ricerca e il risultato entra nel contesto"
+    ]
+   ],
+   "spiegazione": "Serve una risposta precisa? Metti la fonte nel contesto."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni tipo di memoria alla sua descrizione",
+   "coppie": [
+    [
+     "Parametri",
+     "Memoria a lungo termine, implicita e approssimata"
+    ],
+    [
+     "Finestra di contesto",
+     "Memoria di lavoro, esplicita, accessibile tramite attention"
+    ]
+   ],
+   "spiegazione": "Due memorie diverse."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Un forward pass d\u00e0 al modello un budget di calcolo fisso per token.",
+   "risposta": true,
+   "spiegazione": "Per questo i modelli hanno bisogno di token per pensare: distribuire il lavoro su molti token rende ogni passo facile."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Perch\u00e9 un LLM sbaglia a contare le 's' in 'seamlessly'?",
+   "opzioni": [
+    "Manca la KV cache",
+    "Vede token, non caratteri",
+    "Non conosce la parola",
+    "La temperatura \u00e8 troppo alta"
+   ],
+   "corretta": "B",
+   "spiegazione": "Spelling e conteggio di caratteri sono difficili senza strumenti o passi intermedi."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "Nell'esempio di sicofantia di GPT-4o (aprile 2025), alla domanda 'sei sicuro?' il modello cambiava risposta e 'dimostrava' che 3.11 > 3.9.",
+   "risposta": true,
+   "spiegazione": "Accordo con l'utente invece che con i fatti."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega SFT e RL al loro modo di imparare",
+   "coppie": [
+    [
+     "SFT",
+     "Imitazione da soluzioni svolte"
+    ],
+    [
+     "RL",
+     "Esplorazione: solo la risposta finale, il modello trova il suo percorso"
+    ]
+   ],
+   "spiegazione": "L'RL scopre le sequenze di token che funzionano per il modello."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Nel training di DeepSeek-R1-Zero, cosa \u00e8 emerso senza essere premiato?",
+   "opzioni": [
+    "Chain of thought lunghe, ricontrolli e backtracking",
+    "Risposte in pi\u00f9 lingue",
+    "Risposte pi\u00f9 corte",
+    "Token speciali nuovi"
+   ],
+   "corretta": "A",
+   "spiegazione": "La lunghezza media delle risposte cresce durante l'RL; AIME pass@1 da 15.6% a 77.9%."
+  },
+  {
+   "tipo": "vero_falso",
+   "affermazione": "L'RLHF pu\u00f2 durare a lungo come l'RLVR senza problemi.",
+   "risposta": false,
+   "spiegazione": "L'RL impara a ingannare il reward model appreso: la reward proxy sale mentre la qualit\u00e0 vera scende. L'RLHF si ferma presto."
+  },
+  {
+   "tipo": "abbinamento",
+   "domanda": "Collega ogni tecnica di ragionamento a inference time",
+   "coppie": [
+    [
+     "Self-consistency",
+     "Molte catene campionate, voto a maggioranza"
+    ],
+    [
+     "Tree of Thoughts",
+     "Esplora passi alternativi, valuta, torna indietro"
+    ],
+    [
+     "ReAct",
+     "Thought, Action con strumento, Observation"
+    ],
+    [
+     "Reflexion",
+     "Dopo un fallimento, autocritica verbale e nuovo tentativo"
+    ]
+   ],
+   "spiegazione": "Pi\u00f9 calcolo in inferenza, senza training."
+  },
+  {
+   "tipo": "multipla",
+   "domanda": "Quale riga descrive l'RLVR?",
+   "opzioni": [
+    "Reward da un verificatore, difficile da ingannare, pu\u00f2 durare a lungo",
+    "Nessun reward",
+    "Reward da un reward model, si pu\u00f2 ingannare in fretta",
+    "Reward dato dalla perplexity"
+   ],
+   "corretta": "A",
+   "spiegazione": "Matematica, codice, puzzle; esempi DeepSeek-R1, T\u00fclu 3, Kimi K3."
+  },
+  {
+   "tipo": "aperta",
+   "domanda": "Perch\u00e9 i dati SFT dovrebbero mostrare i passi di ragionamento prima della risposta?",
+   "risposta": "Ogni forward pass fa una quantit\u00e0 fissa di calcolo per token (L layer). Se la risposta deve uscire in un solo token, tutto il ragionamento deve avvenire in quel passo, e per problemi come 123\u00d745\u00d767\u00d789 non basta. Scrivendo i passi intermedi (5535, 370 845, 33 005 205) il lavoro si distribuisce su molti token e ogni passo diventa facile; i token generati restano nel contesto come memoria di lavoro. Lo stesso modello riesce con il prompt passo per passo dove fallisce con quello immediato.",
+   "punti": [
+    "Calcolo fisso per token",
+    "Distribuire il lavoro su molti token",
+    "I passi restano nel contesto",
+    "Esempio della moltiplicazione"
+   ]
+  }
+ ]
+}
