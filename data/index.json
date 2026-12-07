@@ -11,6 +11,15 @@
   "hlt/human-language-technologies-11-word2vec.json",
   "hlt/human-language-technologies-13-neural-networks.json",
   "hlt/human-language-technologies-14-transformers-attention.json",
-  "hlt/human_language_technologies_07_multinomial_logistic_regression.json"
+  "hlt/human_language_technologies_07_multinomial_logistic_regression.json",
+  "hlt/HLT_L15_quiz_ripasso.json",
+    "hlt/HLT_L17_quiz_ripasso.json",
+    "hlt/HLT_L19_quiz_ripasso.json",
+    "hlt/HLT_L20_quiz_ripasso.json",
+    "hlt/HLT_L22_quiz_ripasso.json",
+    "hlt/HLT_L23_quiz_ripasso.json",
+    "hlt/HLT_L24_quiz_ripasso.json",
+    "hlt/HLT_L25_quiz_ripasso.json",
+    "hlt/HLT_L26_quiz_ripasso.json",
 ]
 }
